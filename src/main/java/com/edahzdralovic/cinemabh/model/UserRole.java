@@ -20,4 +20,3 @@ public class UserRole {
     private String name;
     private Timestamp createdAt;
 }
-
