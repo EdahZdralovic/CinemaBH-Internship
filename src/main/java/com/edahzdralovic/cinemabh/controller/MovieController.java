@@ -13,6 +13,7 @@ import lombok.AllArgsConstructor;
 
 import java.util.List;
 
+@CrossOrigin(origins = "http://localhost:5173") //zbog ovog crosa 3 sata sam izgubio
 @RestController
 @RequestMapping("/api/movies")
 public class MovieController {

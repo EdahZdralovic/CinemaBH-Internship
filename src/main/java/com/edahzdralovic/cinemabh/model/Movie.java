@@ -1,6 +1,7 @@
 package com.edahzdralovic.cinemabh.model;
 
 import com.edahzdralovic.cinemabh.model.enums.PgRatingEnum;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
@@ -36,12 +37,15 @@ public class Movie {
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL)
     private List<MovieMedia> media;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL)
     private List<MovieGenre> genres;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL)
     private List<MovieCrew> crew;
 }
