@@ -16,5 +16,4 @@ public class RefreshToken {
     private String tokenHash;
     private Timestamp createdAt;
     private Timestamp expiresAt;
-    private Timestamp revokedAt;
 }

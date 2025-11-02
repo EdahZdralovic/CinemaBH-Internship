@@ -27,4 +27,8 @@ public class Booking {
 
     @OneToMany(mappedBy = "booking")
     private List<Ticket> tickets;
+
+    public Long getId() {
+        return id;
+    }
 }

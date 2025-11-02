@@ -1,6 +1,7 @@
 package com.edahzdralovic.cinemabh.model;
 
 import jakarta.persistence.*;
+
 import java.sql.Timestamp;
 
 @Entity
@@ -15,9 +16,11 @@ public class Seat {
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
-    @ManyToOne @JoinColumn(name = "hall_id")
+    @ManyToOne
+    @JoinColumn(name = "hall_id")
     private CinemaHall hall;
 
-    @ManyToOne @JoinColumn(name = "type_id")
+    @ManyToOne
+    @JoinColumn(name = "type_id")
     private SeatType seatType;
 }

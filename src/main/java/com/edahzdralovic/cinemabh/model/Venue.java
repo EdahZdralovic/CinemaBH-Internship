@@ -14,7 +14,6 @@ public class Venue {
     private String name;
     private String street;
     private String phone;
-    private String email;
     private Timestamp createdAt;
     private Timestamp updatedAt;
     private Timestamp archivedAt;

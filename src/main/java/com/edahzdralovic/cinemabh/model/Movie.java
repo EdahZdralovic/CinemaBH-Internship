@@ -2,11 +2,16 @@ package com.edahzdralovic.cinemabh.model;
 
 import com.edahzdralovic.cinemabh.model.enums.PgRatingEnum;
 import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.sql.Date;
 import java.util.List;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
 
+@Data
 @Entity
 @Table(name = "movie")
 public class Movie {
@@ -16,7 +21,7 @@ public class Movie {
 
     private String title;
     private String language;
-    private String description;
+    private String synopsis;
     private Integer duration;
     private String coverImageUrl;
     private Date projectionStart;
