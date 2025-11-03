@@ -1,36 +1,57 @@
-HELP.md
+#this .gitignore was helped by this gitrepository
+#git repository: ( https://gist.github.com/fedir/cd58012d42c8c1edbb3fff611de6c2f6 )
+
+# Build output ###
 target/
-.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
 
-### STS ###
+# Maven wrapper #
+.mvn/
+.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+HELP.md
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# STS / Eclipse #
 .apt_generated
 .classpath
 .factorypath
 .project
-.settings
+.settings/
 .springBeans
 .sts4-cache
 
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
-
-### NetBeans ###
+# NetBeans
 /nbproject/private/
 /nbbuild/
 /dist/
 /nbdist/
 /.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
 
+#OS / Temp files
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+*~
+*.log
+hs_err_pid*
 
-/src/main/resources/application.properties
-/src/main/resources/application.yml
+####### Sensitive info im
+src/main/resources/application.properties
+src/main/resources/application.yml
 application.properties
 application.yml
+
+# VS Code (if used)
+.vscode/

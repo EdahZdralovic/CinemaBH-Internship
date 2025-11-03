@@ -9,6 +9,7 @@ import java.sql.Timestamp;
 import java.sql.Date;
 import java.util.ArrayList;
 import java.util.List;
+
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
@@ -33,23 +34,18 @@ public class Movie {
     private PgRatingEnum pgRating;
 
     private BigDecimal imbdRating;
-    private BigDecimal rottenTometosRating;
+    private BigDecimal rottenTomatosRating;
     private Timestamp archivedAt;
     private Timestamp createdAt;
     private Timestamp updatedAt;
-
 
     @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL)
     private List<MovieMedia> media;
 
     @JsonIgnore
     @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL)
-    private List<MovieGenre> genres;
-
-    @JsonIgnore
-    @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL)
     private List<MovieCrew> crew;
 
-    @OneToMany(mappedBy = "movie",cascade = CascadeType.ALL)//ovo mi je falilo
+    @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL)//ovo mi je falilo
     private List<MovieGenre> movieGenres = new ArrayList<>();
 }

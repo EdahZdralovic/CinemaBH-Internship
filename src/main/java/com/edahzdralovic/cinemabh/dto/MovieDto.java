@@ -10,21 +10,18 @@ import java.math.BigDecimal;
 import java.sql.Date;
 import java.util.List;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
-public class MovieDto {
-    private Long id;
-    private String title;
-    private String language;
-    private String synopsis;
-    private Integer duration;
-    private String coverImageUrl;
-    private Date projectionStart;
-    private Date projectionEnd;
-    private PgRatingEnum pgRating;
-    private BigDecimal imbdRating;
-    private BigDecimal rottenTometosRating;
-    private List<String> genres;
-}
+
+public record MovieDto(
+        Long id,
+        String title,
+        String language,
+        String synopsis,
+        Integer duration,
+        String coverImageUrl,
+        Date projectionStart,
+        Date projectionEnd,
+        PgRatingEnum pgRating,
+        BigDecimal imbdRating,
+        BigDecimal rottenTomatosRating,
+        List<String> genres
+) {}
