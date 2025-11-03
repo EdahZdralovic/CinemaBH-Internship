@@ -1,45 +1,50 @@
 package com.edahzdralovic.cinemabh.service;
 
-
 import com.edahzdralovic.cinemabh.dto.MovieDto;
 import com.edahzdralovic.cinemabh.model.Movie;
 import com.edahzdralovic.cinemabh.repository.MovieRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import java.util.*;
 
 @Service
 public class MovieService {
-
     private final MovieRepository movieRepository;
 
     public MovieService(MovieRepository movieRepository) {
         this.movieRepository = movieRepository;
     }
+    public Page<MovieDto> getAllMoviesWithPagination(int page, int size) {
+        List<Movie> movies = movieRepository.findAllMoviesWithGenres();
 
-    public Movie getMovieById(Long id) {
-        return movieRepository.findById(id).orElse(null);
-    }
-    public Page<MovieDto> getAllMovies(int page, int size) {
-        Page<Movie> movies = movieRepository.findAll(PageRequest.of(page, size));
-        return movies.map(this::convertToDto);
-    }
+        List<MovieDto> dtoList = movies.stream().map(movie -> {
+            List<String> genres = movie.getMovieGenres().stream()
+                    .map(mg -> mg.getGenre())
+                    .toList();
 
-    private MovieDto convertToDto(Movie movie) {
-        MovieDto dto = new MovieDto();
-        dto.setId(movie.getId());
-        dto.setTitle(movie.getTitle());
-        dto.setLanguage(movie.getLanguage());
-        dto.setSynopsis(movie.getSynopsis());
-        dto.setDuration(movie.getDuration());
-        dto.setCoverImageUrl(movie.getCoverImageUrl());
-        dto.setPgRating(movie.getPgRating());
-        dto.setImbdRating(movie.getImbdRating());
-        dto.setProjectionStart(movie.getProjectionStart());
-        dto.setProjectionEnd(movie.getProjectionEnd());
-        return dto;
+            return MovieDto.builder()
+                    .id(movie.getId())
+                    .title(movie.getTitle())
+                    .language(movie.getLanguage())
+                    .synopsis(movie.getSynopsis())
+                    .duration(movie.getDuration())
+                    .coverImageUrl(movie.getCoverImageUrl())
+                    .projectionStart(movie.getProjectionStart())
+                    .projectionEnd(movie.getProjectionEnd())
+                    .pgRating(movie.getPgRating())
+                    .imbdRating(movie.getImbdRating())
+                    .rottenTometosRating(movie.getRottenTometosRating())
+                    .genres(genres)
+                    .build();
+        }).toList();
+
+        int start = Math.min(page * size, dtoList.size());
+        int end = Math.min(start + size, dtoList.size());
+        List<MovieDto> paged = dtoList.subList(start, end);
+
+        return new PageImpl<>(paged, PageRequest.of(page, size), dtoList.size());
     }
 }

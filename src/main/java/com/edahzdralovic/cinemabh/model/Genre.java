@@ -11,10 +11,14 @@ public class Genre {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String genreName;
+    private String name;
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
     @OneToMany(mappedBy = "genre")
     private List<MovieGenre> movieGenres;
+
+    public String getName() {
+        return this.name;
+    }
 }

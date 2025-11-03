@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.sql.Date;
+import java.util.ArrayList;
 import java.util.List;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -37,7 +38,7 @@ public class Movie {
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
-    @JsonIgnore
+
     @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL)
     private List<MovieMedia> media;
 
@@ -48,4 +49,7 @@ public class Movie {
     @JsonIgnore
     @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL)
     private List<MovieCrew> crew;
+
+    @OneToMany(mappedBy = "movie",cascade = CascadeType.ALL)//ovo mi je falilo
+    private List<MovieGenre> movieGenres = new ArrayList<>();
 }
