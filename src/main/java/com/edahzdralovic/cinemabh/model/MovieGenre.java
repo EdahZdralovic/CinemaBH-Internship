@@ -22,4 +22,10 @@ public class MovieGenre {
     @ManyToOne
     @JoinColumn (name = "genre_id")
     private Genre genre;
+
+    //napisao rucno geter lakse mi
+
+    public String getGenre() {
+        return genre.getName();
+    }
 }
