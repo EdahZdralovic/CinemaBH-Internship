@@ -5,4 +5,5 @@ public record VenueSmallDto(
         String name,
         String street,
         String coverImageUrl
-) {}
+) { }
+

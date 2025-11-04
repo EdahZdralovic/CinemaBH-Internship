@@ -15,7 +15,7 @@ import java.util.Date;
 public interface MovieRepository extends JpaRepository<Movie, Long> {
 
     @EntityGraph(attributePaths = {"movieGenres", "movieGenres.genre"})
-    Page<Movie> findByProjectionStartBeforeAndProjectionEndAfter(LocalDate date1 , LocalDate date2 , Pageable pageable);
+    Page<Movie> findByProjectionStartBeforeAndProjectionEndAfter(LocalDate date1, LocalDate date2, Pageable pageable);
 
     @EntityGraph(attributePaths = {"movieGenres", "movieGenres.genre"})
     Page<Movie> findByProjectionStartAfter(LocalDate date1, Pageable pageable);

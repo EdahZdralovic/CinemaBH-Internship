@@ -13,4 +13,4 @@ public record VenueDto(
         Timestamp archivedAt,
         LocationDto location,
         List<CinemaHallDto> halls
-) {}
+) { }

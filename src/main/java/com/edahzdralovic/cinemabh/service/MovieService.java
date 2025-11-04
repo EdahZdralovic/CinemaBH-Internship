@@ -25,7 +25,7 @@ public class MovieService {
     LocalDate today = LocalDate.now(); //vraca kao u bazi npr. 2025-11-01
 
     public PageImpl<MovieDto> getMoviesPlayingNow(Pageable pageable) {
-        Page<Movie> movies = movieRepository.findByProjectionStartBeforeAndProjectionEndAfter(today, today,pageable);
+        Page<Movie> movies = movieRepository.findByProjectionStartBeforeAndProjectionEndAfter(today, today, pageable);
 
         List<MovieDto> dtoList = movies.stream()
                 .map(movieMapper::toDto)
@@ -33,6 +33,7 @@ public class MovieService {
 
         return new PageImpl<>(dtoList, movies.getPageable(), movies.getTotalElements());
     }
+
     public PageImpl<MovieDto> getMoviesComingSoon(Pageable pageable) {
         Page<Movie> movies = movieRepository.findByProjectionStartAfter(today, pageable);
 
