@@ -22,11 +22,9 @@ import java.util.*;
 public class MovieService {
     private final MovieRepository movieRepository;
     private final MovieMapper movieMapper;
-    LocalDate today = LocalDate.now(); //vraca kao u bazi npr. 2025-11-01
 
     public PageImpl<MovieDto> getMoviesPlayingNow(Pageable pageable) {
-        Page<Movie> movies = movieRepository.findByProjectionStartBeforeAndProjectionEndAfter(today, today, pageable);
-
+        Page<Movie> movies = movieRepository.findByProjectionStartBeforeAndProjectionEndAfter(LocalDate.now(), LocalDate.now(), pageable);
         List<MovieDto> dtoList = movies.stream()
                 .map(movieMapper::toDto)
                 .toList();
@@ -35,7 +33,7 @@ public class MovieService {
     }
 
     public PageImpl<MovieDto> getMoviesComingSoon(Pageable pageable) {
-        Page<Movie> movies = movieRepository.findByProjectionStartAfter(today, pageable);
+        Page<Movie> movies = movieRepository.findByProjectionStartAfter(LocalDate.now(), pageable);
 
         List<MovieDto> dtoList = movies.stream()
                 .map(movieMapper::toDto)

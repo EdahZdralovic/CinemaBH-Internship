@@ -19,10 +19,9 @@ import org.springframework.web.bind.annotation.RestController;
 public class VenueController {
     private final VenueService venueService;
     
-    @GetMapping("/venues-home") //nazvao sam rutu venues-home jer se renderuju na home stranici al mozda je beze ime
+    @GetMapping()
     public PageImpl<VenueSmallDto> getVenues(
-            @PageableDefault(page = 0,size = 4)
-            Pageable pageable) {
+            @PageableDefault(page = 0,size = 4) Pageable pageable) {
         return venueService.getAllVenues(pageable);
     }
 }

@@ -17,13 +17,12 @@ public class MovieController {
 
     private final MovieService movieService;
 
-    @GetMapping("/curently-showing")
+    @GetMapping("/currently-showing")
     public Page<MovieDto> getMoviesPlayingNow(
             @PageableDefault(page = 0, size = 4, sort = "projectionStart", direction = Sort.Direction.DESC)
             Pageable pageable) {
         return movieService.getMoviesPlayingNow(pageable);
     }
-
     @GetMapping("/upcoming")
     public Page<MovieDto> getMoviesComingSoon(
             @PageableDefault(page = 0, size = 4, sort = "projectionStart", direction = Sort.Direction.DESC)
