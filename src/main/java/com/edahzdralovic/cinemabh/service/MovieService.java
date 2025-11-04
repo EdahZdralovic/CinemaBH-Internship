@@ -1,29 +1,36 @@
 package com.edahzdralovic.cinemabh.service;
 
-
+import com.edahzdralovic.cinemabh.dto.MovieDto;
+import com.edahzdralovic.cinemabh.mapper.MovieMapper;
 import com.edahzdralovic.cinemabh.model.Movie;
+import com.edahzdralovic.cinemabh.model.MovieGenre;
 import com.edahzdralovic.cinemabh.repository.MovieRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import java.util.*;
+
+import static jdk.internal.jrtfs.JrtFileAttributeView.AttrID.size;
 
 @Service
+@RequiredArgsConstructor
 public class MovieService {
-
-    //no autowired - sugested that it is outdated
-
     private final MovieRepository movieRepository;
+    private final MovieMapper movieMapper;
 
-    public MovieService(MovieRepository movieRepository) {
-        this.movieRepository = movieRepository;
-    }
+    public PageImpl<MovieDto> getAllMoviesWithPagination(Pageable pageable) {
+        Page<Movie> movies = movieRepository.findAll(pageable);
 
-    public List<Movie> getAllMovies() {
-        return movieRepository.findAll();
-    }
+        List<MovieDto> dtoList = movies.stream()
+                .map(movieMapper::toDto)
+                .toList();
 
-    public Movie getMovieById(Long id) {
-        return movieRepository.findById(id).orElse(null);
+        return new PageImpl<>(dtoList, movies.getPageable(), movies.getTotalElements());
     }
 }

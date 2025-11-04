@@ -1,8 +1,11 @@
 package com.edahzdralovic.cinemabh.model;
 
 import jakarta.persistence.*;
+import lombok.Data;
+
 import java.sql.Timestamp;
 
+@Data
 @Entity
 @Table(name = "password_reset")
 public class PasswordReset {

@@ -1,9 +1,12 @@
 package com.edahzdralovic.cinemabh.model;
 
 import jakarta.persistence.*;
+import lombok.Data;
+
 import java.sql.Timestamp;
 import java.util.List;
 
+@Data
 @Entity
 @Table(name = "venue")
 public class Venue {
@@ -14,7 +17,6 @@ public class Venue {
     private String name;
     private String street;
     private String phone;
-    private String email;
     private Timestamp createdAt;
     private Timestamp updatedAt;
     private Timestamp archivedAt;

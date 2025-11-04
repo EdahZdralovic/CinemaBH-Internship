@@ -1,10 +1,13 @@
 package com.edahzdralovic.cinemabh.model;
 
 import jakarta.persistence.*;
+import lombok.Data;
+
 import java.sql.Date;
 import java.sql.Time;
 import java.sql.Timestamp;
 
+@Data
 @Entity
 @Table(name = "projection")
 public class Projection {
@@ -12,10 +15,12 @@ public class Projection {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne @JoinColumn(name = "venue_id")
-    private Venue venue;
+    @ManyToOne
+    @JoinColumn(name = "cinema_hall_id")
+    private CinemaHall cinemaHall;
 
-    @ManyToOne @JoinColumn(name = "movie_id")
+    @ManyToOne
+    @JoinColumn(name = "movie_id")
     private Movie movie;
 
     private Date dateOfProjection;
