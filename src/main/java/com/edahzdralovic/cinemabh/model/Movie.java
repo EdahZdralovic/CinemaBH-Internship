@@ -17,6 +17,8 @@ import lombok.AllArgsConstructor;
 @Data
 @Entity
 @Table(name = "movie")
+@NoArgsConstructor
+@AllArgsConstructor
 public class Movie {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -47,5 +49,5 @@ public class Movie {
     private List<MovieCrew> crew;
 
     @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL)//ovo mi je falilo
-    private List<MovieGenre> movieGenres = new ArrayList<>();
+    private List<MovieGenre>movieGenres = new ArrayList<>();
 }

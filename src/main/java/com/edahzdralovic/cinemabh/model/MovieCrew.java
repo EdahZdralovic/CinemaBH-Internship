@@ -2,13 +2,17 @@ package com.edahzdralovic.cinemabh.model;
 
 import com.edahzdralovic.cinemabh.model.enums.RoleEnum;
 import jakarta.persistence.*;
+import lombok.Data;
 
+@Data
 @Entity
 @Table(name = "movie_crew")
 public class MovieCrew {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    private String characterName;
 
     @ManyToOne @JoinColumn(name = "person_id")
     private Person person;
@@ -19,5 +23,4 @@ public class MovieCrew {
     @Enumerated(EnumType.STRING)
     private RoleEnum role;
 
-    private String characterName;
 }

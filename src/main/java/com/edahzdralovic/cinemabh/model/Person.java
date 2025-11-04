@@ -1,10 +1,12 @@
 package com.edahzdralovic.cinemabh.model;
 
 import jakarta.persistence.*;
+import lombok.Data;
 
 import java.sql.Timestamp;
 import java.util.List;
 
+@Data
 @Entity
 @Table(name = "person")
 public class Person {

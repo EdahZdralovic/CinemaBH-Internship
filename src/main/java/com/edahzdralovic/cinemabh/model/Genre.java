@@ -1,9 +1,12 @@
 package com.edahzdralovic.cinemabh.model;
 
 import jakarta.persistence.*;
+import lombok.Data;
+
 import java.sql.Timestamp;
 import java.util.List;
 
+@Data
 @Entity
 @Table(name = "genre")
 public class Genre {
@@ -18,7 +21,4 @@ public class Genre {
     @OneToMany(mappedBy = "genre")
     private List<MovieGenre> movieGenres;
 
-    public String getName() {
-        return this.name;
-    }
 }

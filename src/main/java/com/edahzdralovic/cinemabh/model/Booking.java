@@ -2,9 +2,12 @@ package com.edahzdralovic.cinemabh.model;
 
 import com.edahzdralovic.cinemabh.model.enums.BookingStatusEnum;
 import jakarta.persistence.*;
+import lombok.Data;
+
 import java.sql.Timestamp;
 import java.util.List;
 
+@Data
 @Entity
 @Table(name = "booking")
 public class Booking {
@@ -27,8 +30,4 @@ public class Booking {
 
     @OneToMany(mappedBy = "booking")
     private List<Ticket> tickets;
-
-    public Long getId() {
-        return id;
-    }
 }

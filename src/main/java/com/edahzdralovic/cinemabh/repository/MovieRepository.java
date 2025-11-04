@@ -13,7 +13,9 @@ import java.util.List;
 
 @Repository
 public interface MovieRepository extends JpaRepository<Movie, Long> {
+
     //ovaj entitygraph tek otkrio dobra stvar
     @EntityGraph(attributePaths = {"movieGenres", "movieGenres.genre"})
     Page<Movie> findAll(Pageable pageable);
 }
+

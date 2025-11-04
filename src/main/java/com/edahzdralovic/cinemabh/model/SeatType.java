@@ -2,8 +2,11 @@ package com.edahzdralovic.cinemabh.model;
 
 import com.edahzdralovic.cinemabh.model.enums.SeatTypeEnum;
 import jakarta.persistence.*;
+import lombok.Data;
+
 import java.sql.Timestamp;
 
+@Data
 @Entity
 @Table(name = "seat_type")
 public class SeatType {
