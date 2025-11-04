@@ -24,7 +24,4 @@ public class MovieGenre {
     @JoinColumn(name = "genre_id")
     private Genre genre;
 
-    public Genre getGenre() {
-        return genre;
-    }
 }

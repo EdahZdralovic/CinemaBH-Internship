@@ -16,14 +16,16 @@ import org.springframework.stereotype.Service;
 
 import java.util.*;
 
+import static jdk.internal.jrtfs.JrtFileAttributeView.AttrID.size;
+
 @Service
 @RequiredArgsConstructor
 public class MovieService {
     private final MovieRepository movieRepository;
     private final MovieMapper movieMapper;
 
-    public PageImpl<MovieDto> getAllMoviesWithPagination(int page, int size) {
-        Page<Movie> movies = movieRepository.findAll(PageRequest.of(page, size));
+    public PageImpl<MovieDto> getAllMoviesWithPagination(Pageable pageable) {
+        Page<Movie> movies = movieRepository.findAll(pageable);
 
         List<MovieDto> dtoList = movies.stream()
                 .map(movieMapper::toDto)

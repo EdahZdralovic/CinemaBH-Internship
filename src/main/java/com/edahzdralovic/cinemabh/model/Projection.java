@@ -16,8 +16,8 @@ public class Projection {
     private Long id;
 
     @ManyToOne
-    @JoinColumn(name = "venue_id")
-    private Venue venue;
+    @JoinColumn(name = "cinema_hall_id")
+    private CinemaHall cinemaHall;
 
     @ManyToOne
     @JoinColumn(name = "movie_id")
