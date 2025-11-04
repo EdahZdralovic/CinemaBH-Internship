@@ -1,6 +1,7 @@
 package com.edahzdralovic.cinemabh.dto;
 
 import java.security.Timestamp;
+import java.util.List;
 
 public record VenueDto(
         Long id,
@@ -10,6 +11,6 @@ public record VenueDto(
         Timestamp createdAt,
         Timestamp updatedAt,
         Timestamp archivedAt,
-        LocationShortDto location,
-        List<CinemaHallShortDto> halls
+        LocationDto location,
+        List<CinemaHallDto> halls
 ) {}

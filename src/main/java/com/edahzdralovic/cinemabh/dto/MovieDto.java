@@ -5,11 +5,11 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.mapstruct.Mapper;
 
 import java.math.BigDecimal;
 import java.sql.Date;
 import java.util.List;
-
 
 public record MovieDto(
         Long id,

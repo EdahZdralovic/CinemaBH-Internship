@@ -2,7 +2,7 @@ package com.edahzdralovic.cinemabh.mapper;
 
 import com.edahzdralovic.cinemabh.dto.VenueSmallDto;
 import com.edahzdralovic.cinemabh.model.Venue;
-import org.xmlunit.util.Mapper;
+import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface VenueMapper {
