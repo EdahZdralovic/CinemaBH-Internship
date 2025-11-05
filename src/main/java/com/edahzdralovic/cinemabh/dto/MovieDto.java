@@ -1,5 +1,6 @@
 package com.edahzdralovic.cinemabh.dto;
 
+import com.edahzdralovic.cinemabh.model.MovieGenre;
 import com.edahzdralovic.cinemabh.model.enums.PgRatingEnum;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -23,5 +24,5 @@ public record MovieDto(
         PgRatingEnum pgRating,
         BigDecimal imbdRating,
         BigDecimal rottenTomatosRating,
-        List<String> genres
+        List<String> movieGenres
 ) {}

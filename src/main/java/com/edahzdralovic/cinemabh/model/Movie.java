@@ -48,6 +48,6 @@ public class Movie {
     @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL)
     private List<MovieCrew> crew;
 
-    @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL)//ovo mi je falilo
-    private List<MovieGenre>movieGenres = new ArrayList<>();
+    @OneToMany(mappedBy = "movie", fetch = FetchType.EAGER)
+    private List<MovieGenre> movieGenres = new ArrayList<>();
 }

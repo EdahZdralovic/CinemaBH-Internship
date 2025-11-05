@@ -2,8 +2,9 @@ package com.edahzdralovic.cinemabh.service;
 
 
 import com.edahzdralovic.cinemabh.dto.MovieDto;
+import com.edahzdralovic.cinemabh.dto.VenueCardDto;
 import com.edahzdralovic.cinemabh.dto.VenueDto;
-import com.edahzdralovic.cinemabh.dto.VenueSmallDto;
+
 import com.edahzdralovic.cinemabh.mapper.VenueMapper;
 import com.edahzdralovic.cinemabh.model.Venue;
 import com.edahzdralovic.cinemabh.repository.VenueRepository;
@@ -21,10 +22,10 @@ public class VenueService {
     private final VenueRepository venueRepository;
     private final VenueMapper venueMapper;
 
-    public PageImpl<VenueSmallDto> getAllVenues(Pageable pageable) {
+    public PageImpl<VenueCardDto> getAllVenues(Pageable pageable) {
         Page<Venue> venues = venueRepository.findAll(pageable);
-        List<VenueSmallDto> dtoList = venues.stream()
-                .map(venueMapper::toVenueSmallDto)
+        List<VenueCardDto> dtoList = venues.stream()
+                .map(venueMapper::toVenueCardDto)
                 .toList();
 
         return new PageImpl<>(dtoList, venues.getPageable(), venues.getTotalElements());

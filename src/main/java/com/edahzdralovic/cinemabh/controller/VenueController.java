@@ -2,7 +2,7 @@ package com.edahzdralovic.cinemabh.controller;
 
 
 import com.edahzdralovic.cinemabh.dto.VenueDto;
-import com.edahzdralovic.cinemabh.dto.VenueSmallDto;
+import com.edahzdralovic.cinemabh.dto.VenueCardDto;
 import com.edahzdralovic.cinemabh.service.VenueService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -20,7 +20,7 @@ public class VenueController {
     private final VenueService venueService;
     
     @GetMapping()
-    public PageImpl<VenueSmallDto> getVenues(
+    public PageImpl<VenueCardDto> getVenues(
             @PageableDefault(page = 0,size = 4) Pageable pageable) {
         return venueService.getAllVenues(pageable);
     }
