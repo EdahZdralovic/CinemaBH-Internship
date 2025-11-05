@@ -14,9 +14,8 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.*;
-
-import static jdk.internal.jrtfs.JrtFileAttributeView.AttrID.size;
 
 @Service
 @RequiredArgsConstructor
@@ -24,8 +23,17 @@ public class MovieService {
     private final MovieRepository movieRepository;
     private final MovieMapper movieMapper;
 
-    public PageImpl<MovieDto> getAllMoviesWithPagination(Pageable pageable) {
-        Page<Movie> movies = movieRepository.findAll(pageable);
+    public PageImpl<MovieDto> getMoviesPlayingNow(Pageable pageable) {
+        Page<Movie> movies = movieRepository.findByProjectionStartBeforeAndProjectionEndAfter(LocalDate.now(), LocalDate.now(), pageable);
+        List<MovieDto> dtoList = movies.stream()
+                .map(movieMapper::toDto)
+                .toList();
+
+        return new PageImpl<>(dtoList, movies.getPageable(), movies.getTotalElements());
+    }
+
+    public PageImpl<MovieDto> getMoviesComingSoon(Pageable pageable) {
+        Page<Movie> movies = movieRepository.findByProjectionStartAfter(LocalDate.now(), pageable);
 
         List<MovieDto> dtoList = movies.stream()
                 .map(movieMapper::toDto)

@@ -1,8 +1,9 @@
 package com.edahzdralovic.cinemabh.dto;
 
-public record VenueSmallDto(
+public record VenueCardDto(
         Long id,
-        String name,
+        String title,
         String street,
         String coverImageUrl
-) {}
+) { }
+

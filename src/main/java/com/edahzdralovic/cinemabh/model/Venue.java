@@ -20,6 +20,7 @@ public class Venue {
     private Timestamp createdAt;
     private Timestamp updatedAt;
     private Timestamp archivedAt;
+    private String coverImageUrl;
 
     @ManyToOne @JoinColumn(name = "location_id")
     private Location location;
