@@ -24,9 +24,5 @@ public class CinemaHall {
     @ManyToOne @JoinColumn(name = "venue_id")
     private Venue venue;
 
-    @OneToMany(mappedBy = "cinemaHall")
-    private List<Seat> seats;
-
-    @OneToMany(mappedBy = "cinemaHall")
-    private List<Projection> projections;
+    
 }

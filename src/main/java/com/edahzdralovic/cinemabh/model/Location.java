@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.List;
 
 @Data
@@ -19,6 +20,7 @@ public class Location {
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
-    @OneToMany(mappedBy = "location")
-    private List<Venue> venues;
+    @OneToMany(mappedBy = "location", cascade = CascadeType.ALL)
+    private List<Venue> venues = new ArrayList<Venue>();
+
 }

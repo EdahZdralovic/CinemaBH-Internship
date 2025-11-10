@@ -22,9 +22,8 @@ public class Venue {
     private Timestamp archivedAt;
     private String coverImageUrl;
 
-    @ManyToOne @JoinColumn(name = "location_id")
+    @ManyToOne
+    @JoinColumn(name = "location_id")
     private Location location;
 
-    @OneToMany(mappedBy = "venue")
-    private List<CinemaHall> halls;
 }

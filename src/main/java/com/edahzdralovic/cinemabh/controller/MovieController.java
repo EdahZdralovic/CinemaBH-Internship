@@ -2,6 +2,7 @@ package com.edahzdralovic.cinemabh.controller;
 
 
 import com.edahzdralovic.cinemabh.dto.MovieDto;
+import com.edahzdralovic.cinemabh.dto.MovieFilterParams;
 import com.edahzdralovic.cinemabh.service.MovieService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -26,7 +27,18 @@ public class MovieController {
     @GetMapping("/upcoming")
     public Page<MovieDto> getMoviesComingSoon(
             @PageableDefault(page = 0, size = 4, sort = "projectionStart", direction = Sort.Direction.DESC)
+            @ModelAttribute MovieFilterParams params,
+
             Pageable pageable) {
-        return movieService.getMoviesComingSoon(pageable);
+        return movieService.getMoviesComingSoon(null,pageable); //bam i eto stari coomingsoon
     }
+
+    @GetMapping("/upcoming/filter")
+    public Page<MovieDto> getMoviesCommingSoon(
+            @ModelAttribute MovieFilterParams params,
+            @PageableDefault(size = 12, sort = "projectionStart") Pageable pageable
+    ) {
+        return movieService.getMoviesComingSoon(params,pageable);
+    }
+
 }
