@@ -41,4 +41,5 @@ public class MovieService {
 
         return new PageImpl<>(dtoList, movies.getPageable(), movies.getTotalElements());
     }
+
 }

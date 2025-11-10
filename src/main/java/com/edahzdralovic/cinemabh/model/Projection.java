@@ -6,6 +6,7 @@ import lombok.Data;
 import java.sql.Date;
 import java.sql.Time;
 import java.sql.Timestamp;
+import java.util.List;
 
 @Data
 @Entity
@@ -27,4 +28,5 @@ public class Projection {
     private Time timeOfProjection;
     private Timestamp createdAt;
     private Timestamp updatedAt;
+
 }

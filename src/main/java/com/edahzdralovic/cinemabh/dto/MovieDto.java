@@ -26,3 +26,4 @@ public record MovieDto(
         BigDecimal rottenTomatosRating,
         List<String> movieGenres
 ) {}
+
