@@ -7,14 +7,14 @@ import java.sql.Timestamp;
 
 @Data
 @Entity
-@Table(name = "seat")
+@Table(name = "seats")
 public class Seat {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Integer row;
-    private Integer collumn;
+    private String seat_row;
+    private Integer seat_column;
     private Timestamp createdAt;
     private Timestamp updatedAt;
 

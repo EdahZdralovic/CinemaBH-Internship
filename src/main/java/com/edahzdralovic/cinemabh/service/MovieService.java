@@ -36,13 +36,9 @@ public class MovieService {
         return new PageImpl<>(dtoList, movies.getPageable(), movies.getTotalElements());
     }
 
-    //iskreno ovo je meni vrh i sam skonto majke mi da ne pravim novi service samo cemo ovaj konfigurisati da gleda da li prima parametre ili
-    //ne prima i pozvat u controleru dva puta jedno za home page upcoming a drugo za upcoming sajt (koji ce primati parametre)
-    public PageImpl<MovieDto> getMoviesComingSoon( MovieFilterParams params, Pageable pageable) {
-        if (params.emptyHmm()) { // u controleru ce se koristiti za homepage upcoming
-            //skonto foru
+    public PageImpl<MovieDto> getMoviesComingSoon( MovieFilterParams params , Pageable pageable) {
+        if (params.isEmpty()) {
             Page<Movie> movies = movieRepository.findByProjectionStartAfter(LocalDate.now(), pageable);
-
             List<MovieDto> dtoList = movies.stream()
                     .map(movieMapper::toDto)
                     .toList();
@@ -50,7 +46,6 @@ public class MovieService {
             return new PageImpl<>(dtoList, movies.getPageable(), movies.getTotalElements());
         }
         else {
-
             String search = (params.q() == null || params.q().isBlank()) ? "" : params.q();
             LocalDate fromDate = params.fromDate() != null ? params.fromDate() : LocalDate.now();
             LocalDate toDate = params.toDate() != null ? params.toDate() : fromDate.plusMonths(48);
@@ -64,10 +59,5 @@ public class MovieService {
 
             return new PageImpl<>(dtoList, movies.getPageable(), movies.getTotalElements());
         }
-
     }
-
-    //mora ovo ne moze null padne sve ako aprametar po parametar ne odradis
-
-
 }

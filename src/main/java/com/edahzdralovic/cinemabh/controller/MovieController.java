@@ -26,18 +26,17 @@ public class MovieController {
     }
     @GetMapping("/upcoming")
     public Page<MovieDto> getMoviesComingSoon(
-            @PageableDefault(page = 0, size = 4, sort = "projectionStart", direction = Sort.Direction.DESC)
             @ModelAttribute MovieFilterParams params,
-
+            @PageableDefault(page = 0, size = 4, sort = "projectionStart", direction = Sort.Direction.DESC)
             Pageable pageable) {
-        return movieService.getMoviesComingSoon(null,pageable); //bam i eto stari coomingsoon
+        return movieService.getMoviesComingSoon(params,pageable);
     }
 
     @GetMapping("/upcoming/filter")
-    public Page<MovieDto> getMoviesCommingSoon(
+    public Page<MovieDto> getMoviesComingSoonWithFilters(
             @ModelAttribute MovieFilterParams params,
-            @PageableDefault(size = 12, sort = "projectionStart") Pageable pageable
-    ) {
+            @PageableDefault(size = 12, sort = "projectionStart",  direction = Sort.Direction.DESC)
+            Pageable pageable) {
         return movieService.getMoviesComingSoon(params,pageable);
     }
 

@@ -8,7 +8,7 @@ import java.sql.Timestamp;
 
 @Data
 @Entity
-@Table(name = "seat_type")
+@Table(name = "seat_types")
 public class SeatType {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -16,7 +16,7 @@ public class SeatType {
 
     @Enumerated(EnumType.STRING)
     private SeatTypeEnum type;
-    //au ovo je problem bio ne smiju se enumi isto zvati kao tabele sjebe se intelijj
+    //this shoud be type not seat_type it can make problems with database because there is table seat_types
 
     private Double price;
     private Timestamp createdAt;

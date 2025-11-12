@@ -23,7 +23,7 @@ public record MovieDto(
         Date projectionEnd,
         PgRatingEnum pgRating,
         BigDecimal imbdRating,
-        BigDecimal rottenTomatosRating,
+        BigDecimal rottenTomatoesRating,
         List<String> movieGenres
 ) {}
 

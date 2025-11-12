@@ -10,7 +10,7 @@ import java.util.List;
 
 @Data
 @Entity
-@Table(name = "projection")
+@Table(name = "projections")
 public class Projection {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

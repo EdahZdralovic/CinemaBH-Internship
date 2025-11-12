@@ -11,8 +11,8 @@ public record MovieFilterParams(
         LocalDate toDate,
         String q
 ) {
-    public boolean emptyHmm() {
-        return cityId != null || venueId != null || (genreIds != null && !genreIds.isEmpty())
-                || fromDate != null || toDate != null || (q != null && !q.isBlank());
+    public boolean isEmpty() {
+        return cityId == null || venueId == null || (genreIds == null && genreIds.isEmpty())
+                || fromDate == null || toDate == null || (q == null && q.isBlank());
               }
  }
