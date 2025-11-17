@@ -12,7 +12,7 @@ import java.util.List;
 
 public interface VenueRepository extends JpaRepository<Venue, Long> {
     Page<Venue> findAll(Pageable pageable);
-
     List<Venue> findAllByOrderByNameAsc();
+    List<Venue> findByLocationId(Long locationId);
 }
 

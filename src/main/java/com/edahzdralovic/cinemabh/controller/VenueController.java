@@ -31,6 +31,4 @@ public class VenueController {
     public List<VenueDto> getAll() {
         return venueService.getAll();
     }
-
-
 }

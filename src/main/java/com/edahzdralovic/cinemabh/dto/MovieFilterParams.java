@@ -12,7 +12,11 @@ public record MovieFilterParams(
         String q
 ) {
     public boolean isEmpty() {
-        return cityId == null || venueId == null || (genreIds == null && genreIds.isEmpty())
-                || fromDate == null || toDate == null || (q == null && q.isBlank());
-              }
+        return cityId == null
+                && venueId == null
+                && (genreIds == null || genreIds.isEmpty())
+                && fromDate == null
+                && toDate == null
+                && (q == null || q.isBlank());
+    }
  }

@@ -22,23 +22,23 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class VenueService {
-    private final VenueRepository venueRepository;
-    private final VenueMapper venueMapper;
-    private final VenueMapper movieMapper;
+  private final VenueRepository venueRepository;
+  private final VenueMapper venueMapper;
 
-    public PageImpl<VenueCardDto> getAllVenues(Pageable pageable) {
-        Page<Venue> venues = venueRepository.findAll(pageable);
-        List<VenueCardDto> dtoList = venues.stream()
-                .map(venueMapper::toVenueCardDto)
-                .toList();
 
-        return new PageImpl<>(dtoList, venues.getPageable(), venues.getTotalElements());
-    }
+  public PageImpl<VenueCardDto> getAllVenues(Pageable pageable) {
+    Page<Venue> venues = venueRepository.findAll(pageable);
+    List<VenueCardDto> dtoList = venues.stream()
+      .map(venueMapper::toVenueCardDto)
+      .toList();
 
-    public List<VenueDto> getAll() {
-        List<Venue> venues = venueRepository.findAllByOrderByNameAsc();
-        return venues.stream()
-                .map(venueMapper::toVenueDto)
-                .toList();
-    }
+    return new PageImpl<>(dtoList, venues.getPageable(), venues.getTotalElements());
+  }
+
+  public List<VenueDto> getAll() {
+    List<Venue> venues = venueRepository.findAllByOrderByNameAsc();
+    return venues.stream()
+      .map(venueMapper::toVenueDto)
+      .toList();
+  }
 }

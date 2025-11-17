@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
+import com.edahzdralovic.cinemabh.repository.specification.MovieSpecifications;
 
 @Service
 @RequiredArgsConstructor
@@ -27,7 +28,7 @@ public class MovieService {
     private final MovieMapper movieMapper;
 
     public PageImpl<MovieDto> getMoviesPlayingNow(Pageable pageable) {
-        //skontao foruu da prikaze film koji se i danas poceo emitovati sto smo imali problem --> LocalDate.now().minusDays(1)
+       //minus 1 because it needs to show mvie playing today also
         Page<Movie> movies = movieRepository.findByProjectionStartBeforeAndProjectionEndAfter(LocalDate.now().minusDays(1), LocalDate.now(), pageable);
         List<MovieDto> dtoList = movies.stream()
                 .map(movieMapper::toDto)
@@ -36,28 +37,36 @@ public class MovieService {
         return new PageImpl<>(dtoList, movies.getPageable(), movies.getTotalElements());
     }
 
-    public PageImpl<MovieDto> getMoviesComingSoon( MovieFilterParams params , Pageable pageable) {
+    public PageImpl<MovieDto> getMoviesComingSoon(MovieFilterParams params, Pageable pageable) {
         if (params.isEmpty()) {
             Page<Movie> movies = movieRepository.findByProjectionStartAfter(LocalDate.now(), pageable);
             List<MovieDto> dtoList = movies.stream()
                     .map(movieMapper::toDto)
                     .toList();
-
             return new PageImpl<>(dtoList, movies.getPageable(), movies.getTotalElements());
         }
-        else {
-            String search = (params.q() == null || params.q().isBlank()) ? "" : params.q();
-            LocalDate fromDate = params.fromDate() != null ? params.fromDate() : LocalDate.now();
-            LocalDate toDate = params.toDate() != null ? params.toDate() : fromDate.plusMonths(48);
-            Set<Long> genreIds = (params.genreIds() == null || params.genreIds().isEmpty()) ? null : params.genreIds();
-            Page<Movie> movies = movieRepository.searchMovies(params.cityId(), params.venueId(), genreIds, fromDate,
-                    toDate, search, pageable);
 
-            List<MovieDto> dtoList = movies.stream()
-                    .map(movieMapper::toDto)
-                    .toList();
+        String search = (params.q() == null || params.q().isBlank()) ? "" : params.q();
+        LocalDate fromDate = params.fromDate();
+        LocalDate toDate = params.toDate();
+        Set<Long> genreIds = params.genreIds();
 
-            return new PageImpl<>(dtoList, movies.getPageable(), movies.getTotalElements());
-        }
+
+        Page<Movie> movies = movieRepository.findAll(
+                MovieSpecifications.filter(
+                        params.cityId(),
+                        params.venueId(),
+                        genreIds,
+                        fromDate,
+                        toDate,
+                        search
+                ),
+                pageable
+        );
+        List<MovieDto> dtoList = movies.stream()
+                .map(movieMapper::toDto)
+                .toList();
+
+        return new PageImpl<>(dtoList, movies.getPageable(), movies.getTotalElements());
     }
 }

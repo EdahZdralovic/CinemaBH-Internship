@@ -17,4 +17,9 @@ public class GenreController {
     public List<GenreDto> getAll() {
         return genreService.getAll();
     }
+
+  @GetMapping("/by-venues")
+  public List<GenreDto> getGenresByVenues(@RequestParam List<Long> venueIds) {
+    return genreService.getGenresByVenues(venueIds);
+  }
 }
