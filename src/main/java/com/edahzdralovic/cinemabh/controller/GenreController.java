@@ -18,8 +18,8 @@ public class GenreController {
         return genreService.getAll();
     }
 
-  @GetMapping("/by-venues")
-  public List<GenreDto> getGenresByVenues(@RequestParam List<Long> venueIds) {
-    return genreService.getGenresByVenues(venueIds);
+  @GetMapping("/by-venues/upcoming")
+  public List<GenreDto> getGenresByVenues(@RequestParam(required = false) List<Long> venueIds) {
+      return genreService.getGenresByVenuesUpcoming(venueIds);
   }
 }

@@ -24,9 +24,10 @@ public class MovieController {
 
     @GetMapping("/currently-showing")
     public Page<MovieDto> getMoviesPlayingNow(
+            @ModelAttribute MovieFilterParams params,
             @PageableDefault(page = 0, size = 4, sort = "projectionStart", direction = Sort.Direction.DESC)
             Pageable pageable) {
-        return movieService.getMoviesPlayingNow(pageable);
+        return movieService.getMoviesPlayingNow(params,pageable);
     }
     @GetMapping("/upcoming")
     public Page<MovieDto> getMoviesComingSoon(
@@ -38,8 +39,8 @@ public class MovieController {
 
     @GetMapping("/upcoming/filter")
     public Page<MovieDto> getMoviesComingSoonWithFilters(
-            @RequestParam(required=false) Long cityId,
-            @RequestParam(required=false) Long venueId,
+            @RequestParam(required=false) List<Long> cityId,
+            @RequestParam(required=false) List<Long> venueId,
             @RequestParam(required=false) List<Long> genreIds,
             @RequestParam(required=false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fromDate,
             @RequestParam(required=false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate toDate,
@@ -49,17 +50,19 @@ public class MovieController {
 
         Set<Long> genres =
                 (genreIds == null || genreIds.isEmpty()) ? null : new HashSet<>(genreIds);
+        Set<Long> venues =
+                (venueId == null || venueId.isEmpty()) ? null : new HashSet<>(venueId);
+        Set<Long> cities =
+                (cityId== null || cityId.isEmpty()) ? null : new HashSet<>(cityId);
 
         MovieFilterParams params = new MovieFilterParams(
-                cityId,
-                venueId,
+                cities,
+                venues,
                 genres,
                 fromDate,
                 toDate,
                 q
         );
-        System.out.println("BACKEND fromDate = " + fromDate);
-        System.out.println("BACKEND toDate = " + toDate);
         return movieService.getMoviesComingSoon(params,pageable);
     }
 
