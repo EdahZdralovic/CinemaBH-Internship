@@ -1,6 +1,7 @@
 package com.edahzdralovic.cinemabh.repository;
 
 import com.edahzdralovic.cinemabh.model.Movie;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
@@ -18,4 +19,7 @@ public interface MovieRepository extends JpaRepository<Movie, Long>, JpaSpecific
 
     @EntityGraph(attributePaths = {"movieGenres", "movieGenres.genre"})
     Page<Movie> findByProjectionStartAfter(LocalDate date1, Pageable pageable);
+
+    @EntityGraph(attributePaths = {"projection"})
+    Page<Movie> findAll(Specification<Movie> spec, Pageable pageable);
 }

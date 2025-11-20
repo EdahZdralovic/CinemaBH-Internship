@@ -11,19 +11,21 @@ import java.util.List;
 
 public interface GenreRepository extends JpaRepository<Genre, Long> {
 
-  List<Genre> findAllByOrderByNameAsc();
+  List<Genre> findAll();
 
   @Query (
     """
-              SELECT DISTINCT g
-                    FROM Genre g
-                    JOIN g.movieGenres mg
-                    JOIN mg.movie m
-                    JOIN m.projection p
-                    JOIN p.cinemaHall h
-                    JOIN h.venue v
-                    WHERE v.id IN :venueIds
-      """ )
-  List<Genre> findByVenues(@Param ( "venueIds" ) List<Long> venueIds);
+                    SELECT DISTINCT g
+                          FROM Genre g
+                          JOIN g.movieGenres mg
+                          JOIN mg.movie m
+                          JOIN m.projection p
+                          JOIN p.cinemaHall h
+                          JOIN h.venue v
+                          WHERE v.id IN :venueIds
+                          AND m.projectionStart > CURRENT_DATE
+                          ORDER BY g.name ASC
+            """ )
+  List<Genre> findUpcomingMoviesByVenues(@Param ( "venueIds" ) List<Long> venueIds);
 
 }

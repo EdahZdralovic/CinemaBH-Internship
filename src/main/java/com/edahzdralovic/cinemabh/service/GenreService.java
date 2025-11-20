@@ -15,16 +15,16 @@ public class GenreService {
   private final GenreMapper genreMapper;
 
   public List<GenreDto> getAll() {
-    return genreRepository.findAllByOrderByNameAsc()
+    return genreRepository.findAll()
       .stream().map(genreMapper::toDto).toList();
   }
 
-  public List<GenreDto> getGenresByVenues(List<Long> venueIds) {
+  public List<GenreDto> getGenresByVenuesUpcoming(List<Long> venueIds) {
     if (venueIds == null || venueIds.isEmpty()) {
-      return genreRepository.findAllByOrderByNameAsc()
+      return genreRepository.findAll()
         .stream().map(genreMapper::toDto).toList();
     } else {
-      return genreRepository.findByVenues(venueIds)
+      return genreRepository.findUpcomingMoviesByVenues(venueIds)
         .stream().map(genreMapper::toDto).toList();
     }
   }
