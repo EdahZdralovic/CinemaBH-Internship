@@ -45,6 +45,7 @@ public class MovieController {
             @RequestParam(required=false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fromDate,
             @RequestParam(required=false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate toDate,
             @RequestParam(required=false) String q,
+            @RequestParam(required=false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate selectedDate,
             @PageableDefault(size = 12, sort = "projectionEnd",  direction = Sort.Direction.DESC)
             Pageable pageable) {
 
@@ -61,7 +62,8 @@ public class MovieController {
                 genres,
                 fromDate,
                 toDate,
-                q
+                q,
+                selectedDate
         );
         return movieService.getMoviesComingSoon(params,pageable);
     }

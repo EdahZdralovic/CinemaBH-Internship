@@ -28,6 +28,7 @@ public record MovieDto(
         BigDecimal imbdRating,
         BigDecimal rottenTomatoesRating,
         List<String> movieGenres,
-        List<LocalTime> projectionTimes
+        List<LocalTime> projectionTimes,
+        Date selectedDate
 ) {}
 

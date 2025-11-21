@@ -14,13 +14,14 @@ import java.util.Set;
 
 public class MovieSpecifications {
 
-    public static Specification<Movie> filter(
+    public static Specification<Movie> upcomingFilter(
             Set<Long> cityId,
             Set<Long> venueId,
             Set<Long> genreIds,
             LocalDate fromDate,
             LocalDate toDate,
             String q
+
     ) {
         return (root, query, cb) -> {
             query.distinct(true);
@@ -31,9 +32,6 @@ public class MovieSpecifications {
                         cb.like(cb.lower(root.get("title")), "%" + q.toLowerCase() + "%")
                 );
             }
-            Join<Movie, Projection> proj = root.join("projection", JoinType.LEFT);
-            predicates.add(cb.greaterThanOrEqualTo(proj.get("dateOfProjection"), LocalDate.now()));
-
 
             if (fromDate != null && toDate != null) {
                 predicates.add(
@@ -66,4 +64,54 @@ public class MovieSpecifications {
             return cb.and(predicates.toArray(new Predicate[0]));
         };
     }
+
+    public static Specification<Movie> currentlyShowingFilter(
+            Set<Long> cityId,
+            Set<Long> venueId,
+            Set<Long> genreIds,
+            String q,
+            LocalDate selectedDate
+    ) {
+        return (root, query, cb) -> {
+            query.distinct(true);
+            List<Predicate> p = new ArrayList<>();
+
+            // Search by text
+            if (q != null && !q.isBlank()) {
+                p.add(cb.like(cb.lower(root.get("title")), "%" + q.toLowerCase() + "%"));
+            }
+
+            // Join projection
+            Join<Movie, Projection> proj = root.join("projection", JoinType.LEFT);
+
+
+            if (selectedDate != null) {
+                p.add(cb.equal(proj.get("dateOfProjection"), selectedDate));
+            }
+
+            // Genres
+            if (genreIds != null && !genreIds.isEmpty()) {
+                Join<?, ?> mg = root.join("movieGenres", JoinType.LEFT);
+                p.add(mg.get("genre").get("id").in(genreIds));
+            }
+
+            // Location
+            if (cityId != null || venueId != null) {
+                Join<?, ?> hall = proj.join("cinemaHall", JoinType.LEFT);
+                Join<?, ?> venue = hall.join("venue", JoinType.LEFT);
+
+                if (cityId != null && !cityId.isEmpty()) {
+                    Join<?, ?> location = venue.join("location", JoinType.LEFT);
+                    p.add(location.get("id").in(cityId));
+                }
+
+                if (venueId != null && !venueId.isEmpty()) {
+                    p.add(venue.get("id").in(venueId));
+                }
+            }
+
+            return cb.and(p.toArray(new Predicate[0]));
+        };
+    }
+
 }

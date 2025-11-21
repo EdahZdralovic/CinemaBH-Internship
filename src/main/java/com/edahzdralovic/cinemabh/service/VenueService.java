@@ -35,11 +35,18 @@ public class VenueService {
     return new PageImpl<>(dtoList, venues.getPageable(), venues.getTotalElements());
   }
 
-  public List<VenueDto> getAll() {
-    List<Venue> venues = venueRepository.findAllByOrderByNameAsc();
-    return venues.stream()
-      .map(venueMapper::toVenueDto)
-      .toList();
+  public List<VenueDto> getAll(List<Long> cityIds) {
+      List<Venue> venues;
+
+      if (cityIds == null || cityIds.isEmpty()) {
+          venues = venueRepository.findAllByOrderByNameAsc();
+      } else {
+          venues = venueRepository.findByLocation_IdIn(cityIds);
+      }
+
+      return venues.stream()
+              .map(venueMapper::toVenueDto)
+              .toList();
   }
 
 

@@ -29,8 +29,10 @@ public class VenueController {
         return venueService.getAllVenues(pageable);
     }
     @GetMapping("/all")
-    public List<VenueDto> getAll() {
-        return venueService.getAll();
+    public List<VenueDto> getVenues(
+            @RequestParam(required = false) List<Long> cityId
+    ) {
+        return venueService.getAll(cityId);
     }
 
 }
