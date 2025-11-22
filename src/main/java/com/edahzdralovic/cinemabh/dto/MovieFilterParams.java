@@ -3,6 +3,7 @@ package com.edahzdralovic.cinemabh.dto;
 import org.hibernate.boot.jaxb.internal.stax.LocalSchemaLocator;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Set;
 
 public record MovieFilterParams(
@@ -12,7 +13,8 @@ public record MovieFilterParams(
         LocalDate fromDate,
         LocalDate toDate,
         String q,
-        LocalDate selectedDate
+        LocalDate selectedDate,
+        List<String> projectionTimes
 ) {
     public boolean isEmpty() {
         return (cityId == null || cityId.isEmpty())

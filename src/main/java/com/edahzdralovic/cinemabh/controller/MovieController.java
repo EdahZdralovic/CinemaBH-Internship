@@ -63,7 +63,8 @@ public class MovieController {
                 fromDate,
                 toDate,
                 q,
-                selectedDate
+                null,
+                null
         );
         return movieService.getMoviesComingSoon(params,pageable);
     }

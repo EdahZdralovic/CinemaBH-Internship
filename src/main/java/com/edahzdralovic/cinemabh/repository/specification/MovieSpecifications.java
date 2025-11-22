@@ -8,6 +8,7 @@ import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -21,7 +22,6 @@ public class MovieSpecifications {
             LocalDate fromDate,
             LocalDate toDate,
             String q
-
     ) {
         return (root, query, cb) -> {
             query.distinct(true);
@@ -70,32 +70,37 @@ public class MovieSpecifications {
             Set<Long> venueId,
             Set<Long> genreIds,
             String q,
-            LocalDate selectedDate
+            LocalDate selectedDate,
+            List<String> projectionTimes
     ) {
         return (root, query, cb) -> {
             query.distinct(true);
             List<Predicate> p = new ArrayList<>();
-
-            // Search by text
             if (q != null && !q.isBlank()) {
                 p.add(cb.like(cb.lower(root.get("title")), "%" + q.toLowerCase() + "%"));
             }
 
-            // Join projection
             Join<Movie, Projection> proj = root.join("projection", JoinType.LEFT);
-
-
             if (selectedDate != null) {
                 p.add(cb.equal(proj.get("dateOfProjection"), selectedDate));
             }
+            if (projectionTimes != null && !projectionTimes.isEmpty()) {
+                List<Predicate> timePredicates = new ArrayList<>();
+                for (String t : projectionTimes) {
+                    try {LocalTime parsed = LocalTime.parse(t.trim());
+                        timePredicates.add(cb.equal(proj.get("timeOfProjection"), parsed));
+                    } catch (Exception ignored) {}
+                }
+                if (!timePredicates.isEmpty()) {
+                    p.add(cb.or(timePredicates.toArray(new Predicate[0])));
+                }
+            }
 
-            // Genres
             if (genreIds != null && !genreIds.isEmpty()) {
                 Join<?, ?> mg = root.join("movieGenres", JoinType.LEFT);
                 p.add(mg.get("genre").get("id").in(genreIds));
             }
 
-            // Location
             if (cityId != null || venueId != null) {
                 Join<?, ?> hall = proj.join("cinemaHall", JoinType.LEFT);
                 Join<?, ?> venue = hall.join("venue", JoinType.LEFT);

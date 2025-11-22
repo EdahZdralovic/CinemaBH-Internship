@@ -26,7 +26,7 @@ public class MovieService {
 
     public PageImpl<MovieDto> getMoviesPlayingNow(MovieFilterParams params, Pageable pageable) {
         if (params.isEmpty()) {
-            Page<Movie> movies = movieRepository.findByProjectionStartBeforeAndProjectionEndAfter(LocalDate.now().minusDays(1), LocalDate.now(), pageable);
+            Page<Movie> movies = movieRepository.findByProjectionStartBeforeAndProjectionEndAfter(LocalDate.now().plusDays(1), LocalDate.now(), pageable);
             List<MovieDto> dtoList = movies.stream()
                     .map(movie -> movieMapper.toDto(movie, null))
                     .toList();
@@ -36,13 +36,15 @@ public class MovieService {
             String search = (params.q() == null || params.q().isBlank()) ? "" : params.q();
             Set<Long> genreIds = params.genreIds();
             LocalDate selectedDate = params.selectedDate();
+            List<String> projectionTimes = params.projectionTimes();
             Page<Movie> movies = movieRepository.findAll(
                     MovieSpecifications.currentlyShowingFilter(
                             params.cityId(),
                             params.venueId(),
                             genreIds,
                             search,
-                            selectedDate
+                            selectedDate,
+                            projectionTimes
                     ),
                     pageable
             );
@@ -67,7 +69,6 @@ public class MovieService {
         LocalDate fromDate = params.fromDate();
         LocalDate toDate = params.toDate();
         Set<Long> genreIds = params.genreIds();
-
         Page<Movie> movies = movieRepository.findAll(
                 MovieSpecifications.upcomingFilter(
                         params.cityId(),
