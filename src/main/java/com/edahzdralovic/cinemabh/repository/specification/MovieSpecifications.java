@@ -26,22 +26,18 @@ public class MovieSpecifications {
         return (root, query, cb) -> {
             query.distinct(true);
             List<Predicate> predicates = new ArrayList<>();
-
+            predicates.add(
+                    cb.greaterThan(root.get("projectionStart"), LocalDate.now())
+            );
             if (q != null && !q.isBlank()) {
                 predicates.add(
                         cb.like(cb.lower(root.get("title")), "%" + q.toLowerCase() + "%")
                 );
             }
-
             if (fromDate != null && toDate != null) {
-                predicates.add(
-                        cb.greaterThanOrEqualTo(root.get("projectionStart"), fromDate)
-                );
-                predicates.add(
-                        cb.lessThanOrEqualTo(root.get("projectionEnd"), toDate)
-                );
+                predicates.add(cb.lessThanOrEqualTo(root.get("projectionStart"), toDate));
+                predicates.add(cb.greaterThanOrEqualTo(root.get("projectionEnd"), fromDate));
             }
-
             if (genreIds != null && !genreIds.isEmpty()) {
                 Join<?, ?> mg = root.join("movieGenres", JoinType.LEFT);
                 predicates.add(mg.get("genre").get("id").in(genreIds));
@@ -87,9 +83,11 @@ public class MovieSpecifications {
             if (projectionTimes != null && !projectionTimes.isEmpty()) {
                 List<Predicate> timePredicates = new ArrayList<>();
                 for (String t : projectionTimes) {
-                    try {LocalTime parsed = LocalTime.parse(t.trim());
+                    try {
+                        LocalTime parsed = LocalTime.parse(t.trim());
                         timePredicates.add(cb.equal(proj.get("timeOfProjection"), parsed));
-                    } catch (Exception ignored) {}
+                    } catch (Exception ignored) {
+                    }
                 }
                 if (!timePredicates.isEmpty()) {
                     p.add(cb.or(timePredicates.toArray(new Predicate[0])));
