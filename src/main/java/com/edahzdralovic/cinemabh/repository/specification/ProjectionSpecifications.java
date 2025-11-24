@@ -28,6 +28,9 @@ public class ProjectionSpecifications {
             Join<?, ?> venue = hall.join("venue", JoinType.LEFT);
             Join<?, ?> location = venue.join("location", JoinType.LEFT);
 
+            if (selectedDate != null) {
+                p.add(cb.equal(root.get("dateOfProjection"), selectedDate));
+            }
             if (cityIds != null && !cityIds.isEmpty()) {
                 p.add(location.get("id").in(cityIds));
             }
@@ -37,9 +40,6 @@ public class ProjectionSpecifications {
             if (genreIds != null && !genreIds.isEmpty()) {
                 Join<?, ?> mg = movie.join("movieGenres", JoinType.LEFT);
                 p.add(mg.get("genre").get("id").in(genreIds));
-            }
-            if (selectedDate != null) {
-                p.add(cb.equal(root.get("dateOfProjection"), selectedDate));
             }
 
             return cb.and(p.toArray(new Predicate[0]));

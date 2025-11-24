@@ -1,0 +1,75 @@
+package com.edahzdralovic.cinemabh.repository.specification;
+
+import com.edahzdralovic.cinemabh.model.Genre;
+import jakarta.persistence.criteria.JoinType;
+import jakarta.persistence.criteria.Predicate;
+import org.springframework.data.jpa.domain.Specification;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+public class GenreSpecifications {
+
+    public static Specification<Genre> byVenuesUpcoming(List<Long> venueIds) {
+        return (root, query, cb) -> {
+
+            query.distinct(true);
+            var mg = root.join("movieGenres");
+            var movie = mg.join("movie");
+
+            List<Predicate> p = new ArrayList<>();
+
+            p.add(cb.greaterThan(movie.get("projectionStart"), LocalDate.now()));
+
+            if (venueIds != null && !venueIds.isEmpty()) {
+                var proj = movie.join("projection");
+                var hall = proj.join("cinemaHall");
+                var venue = hall.join("venue");
+
+                p.add(venue.get("id").in(venueIds));
+            }
+
+            return cb.and(p.toArray(new Predicate[0]));
+        };
+    }
+
+    public static Specification<Genre> byDay(
+            LocalDate selectedDate,
+            List<Long> venueIds,
+            List<Long> cityIds
+    ) {
+        return (root, query, cb) -> {
+
+            query.distinct(true);
+
+            var mg = root.join("movieGenres", JoinType.LEFT);
+            var movie = mg.join("movie", JoinType.LEFT);
+            var proj = movie.join("projection", JoinType.INNER);
+
+            List<Predicate> p = new ArrayList<>();
+
+
+            if (selectedDate != null) {
+                p.add(cb.equal(proj.get("dateOfProjection"), selectedDate));
+            }
+
+            if (venueIds != null && !venueIds.isEmpty()) {
+                var hall = proj.join("cinemaHall");
+                var venue = hall.join("venue");
+                p.add(venue.get("id").in(venueIds));
+            }
+
+            if (cityIds != null && !cityIds.isEmpty()) {
+                var hall = proj.join("cinemaHall");
+                var venue = hall.join("venue");
+                var location = venue.join("location");
+                p.add(location.get("id").in(cityIds));
+            }
+
+            return cb.and(p.toArray(new Predicate[0]));
+        };
+    }
+
+
+}
