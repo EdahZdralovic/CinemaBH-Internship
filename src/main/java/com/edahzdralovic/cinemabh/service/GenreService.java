@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 @Service
@@ -37,7 +38,8 @@ public class GenreService {
     public List<GenreDto> getGenresByDay(
             String selectedDate,
             List<Long> venueIds,
-            List<Long> cityIds
+            List<Long> cityIds,
+            List<LocalTime> projectionTimes
     ) {
 
         LocalDate sd = null;
@@ -45,7 +47,7 @@ public class GenreService {
             sd = LocalDate.parse(selectedDate);
         }
 
-        var spec = GenreSpecifications.byDay(sd, venueIds, cityIds);
+        var spec = GenreSpecifications.byDay(sd, venueIds, cityIds, projectionTimes);
 
         return genreRepository.findAll(spec)
                 .stream()
