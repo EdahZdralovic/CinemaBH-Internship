@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalTime;
+import java.util.Arrays;
 import java.util.List;
 
 @RestController
@@ -30,9 +32,20 @@ public class GenreController {
     public List<GenreDto> getGenresByDay(
             @RequestParam(required = false) String selectedDate,
             @RequestParam(required = false) List<Long> venueIds,
-            @RequestParam(required = false) List<Long> cityIds
+            @RequestParam(required = false) List<Long> cityIds,
+            @RequestParam(required = false) String projectionTimes
     ) {
-        return genreService.getGenresByDay(selectedDate, venueIds, cityIds);
+        List<LocalTime> times = null;
+
+        if (projectionTimes != null && !projectionTimes.trim().isEmpty()) {
+            times = Arrays.stream(projectionTimes.split(","))
+                    .map(String::trim)
+                    .map(LocalTime::parse)
+                    .toList();
+        }
+
+
+        return genreService.getGenresByDay(selectedDate, venueIds, cityIds, times);
     }
 
 }

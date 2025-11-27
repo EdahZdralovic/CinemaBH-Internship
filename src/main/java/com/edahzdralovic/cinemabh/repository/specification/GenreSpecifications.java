@@ -6,6 +6,7 @@ import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,8 +38,8 @@ public class GenreSpecifications {
     public static Specification<Genre> byDay(
             LocalDate selectedDate,
             List<Long> venueIds,
-            List<Long> cityIds
-    ) {
+            List<Long> cityIds,
+            List<LocalTime> projectionTimes) {
         return (root, query, cb) -> {
 
             query.distinct(true);
@@ -66,6 +67,11 @@ public class GenreSpecifications {
                 var location = venue.join("location");
                 p.add(location.get("id").in(cityIds));
             }
+
+            if (projectionTimes != null && !projectionTimes.isEmpty()) {
+                p.add(proj.get("timeOfProjection").in(projectionTimes));
+            }
+
 
             return cb.and(p.toArray(new Predicate[0]));
         };
