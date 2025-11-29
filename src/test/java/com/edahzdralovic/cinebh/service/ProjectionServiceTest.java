@@ -21,7 +21,6 @@ import static org.mockito.Mockito.times;
 
 @ExtendWith(MockitoExtension.class)
 public class ProjectionServiceTest {
-
     @Mock
     ProjectionRepository projectionRepository;
 
@@ -43,19 +42,23 @@ public class ProjectionServiceTest {
                 .thenReturn(projections);
 
         ProjectionDto dto1 = new ProjectionDto(0L, "08:00");
-        ProjectionDto dto2 = new ProjectionDto(1L, "08:00");
+        ProjectionDto dto2 = new ProjectionDto(1L, "08:00"); // duplicate name
         ProjectionDto dto3 = new ProjectionDto(2L, "21:00");
-
 
         Mockito.when(projectionMapper.toDto(Mockito.any()))
                 .thenReturn(dto1, dto2, dto3);
 
         List<ProjectionDto> result = projectionService.getProjectionsTime(
-                List.of(), List.of(), List.of(), LocalDate.now()
+                List.of(),
+                List.of(),
+                List.of(),
+                "2024-12-01"
         );
-
         assertEquals(2, result.size());
         assertEquals("08:00", result.get(0).name());
         assertEquals("21:00", result.get(1).name());
+
+        Mockito.verify(projectionRepository, times(1))
+                .findAll(Mockito.any(Specification.class));
     }
 }

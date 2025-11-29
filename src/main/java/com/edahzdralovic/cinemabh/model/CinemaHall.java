@@ -8,10 +8,10 @@ import java.util.List;
 
 @Data
 @Entity
-@Table(name = "cinema_halls")
+@Table (name = "cinema_halls")
 public class CinemaHall {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
     private Integer regularSeats;
@@ -21,10 +21,11 @@ public class CinemaHall {
     private Timestamp updatedAt;
     private Timestamp archivedAt;
 
-    @ManyToOne @JoinColumn(name = "venue_id")
+    @ManyToOne
+    @JoinColumn (name = "venue_id")
     private Venue venue;
 
-    @OneToMany(mappedBy = "hall")
-    private List<Seat> seats;
-    
+    @OneToMany (mappedBy = "hall")
+    private List <Seat> seats;
+
 }

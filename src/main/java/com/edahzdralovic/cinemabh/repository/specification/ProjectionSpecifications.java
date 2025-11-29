@@ -12,21 +12,21 @@ import java.util.List;
 
 public class ProjectionSpecifications {
 
-    public static Specification<Projection> filtered(
-            List<Long> cityIds,
-            List<Long> venueIds,
-            List<Long> genreIds,
+    public static Specification <Projection> filtered(
+            List <Long> cityIds,
+            List <Long> venueIds,
+            List <Long> genreIds,
             LocalDate selectedDate
     ) {
         return (root, query, cb) -> {
 
-            List<Predicate> p = new ArrayList<>();
+            List <Predicate> p = new ArrayList <>();
             query.distinct(true);
 
-            Join<?, ?> movie = root.join("movie", JoinType.LEFT);
-            Join<?, ?> hall = root.join("cinemaHall", JoinType.LEFT);
-            Join<?, ?> venue = hall.join("venue", JoinType.LEFT);
-            Join<?, ?> location = venue.join("location", JoinType.LEFT);
+            Join <?, ?> movie = root.join("movie", JoinType.LEFT);
+            Join <?, ?> hall = root.join("cinemaHall", JoinType.LEFT);
+            Join <?, ?> venue = hall.join("venue", JoinType.LEFT);
+            Join <?, ?> location = venue.join("location", JoinType.LEFT);
 
             if (selectedDate != null) {
                 p.add(cb.equal(root.get("dateOfProjection"), selectedDate));
@@ -38,7 +38,7 @@ public class ProjectionSpecifications {
                 p.add(venue.get("id").in(venueIds));
             }
             if (genreIds != null && !genreIds.isEmpty()) {
-                Join<?, ?> mg = movie.join("movieGenres", JoinType.LEFT);
+                Join <?, ?> mg = movie.join("movieGenres", JoinType.LEFT);
                 p.add(mg.get("genre").get("id").in(genreIds));
             }
 

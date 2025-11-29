@@ -8,5 +8,6 @@ public record VenueCardDto(
         String street,
         LocationDto location,
         String coverImageUrl
-) { }
+) {
+}
 

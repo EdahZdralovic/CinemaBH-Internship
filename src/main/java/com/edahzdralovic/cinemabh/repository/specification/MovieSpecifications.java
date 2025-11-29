@@ -2,9 +2,7 @@ package com.edahzdralovic.cinemabh.repository.specification;
 
 import com.edahzdralovic.cinemabh.model.Movie;
 import com.edahzdralovic.cinemabh.model.Projection;
-import jakarta.persistence.criteria.Join;
-import jakarta.persistence.criteria.JoinType;
-import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.*;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.time.LocalDate;
@@ -15,106 +13,142 @@ import java.util.Set;
 
 public class MovieSpecifications {
 
-    public static Specification<Movie> upcomingFilter(
-            Set<Long> cityId,
-            Set<Long> venueId,
-            Set<Long> genreIds,
+    public static Specification <Movie> upcomingFilter(
+            Set <Long> cityId,
+            Set <Long> venueId,
+            Set <Long> genreIds,
             LocalDate fromDate,
             LocalDate toDate,
             String q
     ) {
+
         return (root, query, cb) -> {
             query.distinct(true);
-            List<Predicate> predicates = new ArrayList<>();
-            predicates.add(
-                    cb.greaterThan(root.get("projectionStart"), LocalDate.now())
-            );
-            if (q != null && !q.isBlank()) {
-                predicates.add(
-                        cb.like(cb.lower(root.get("title")), "%" + q.toLowerCase() + "%")
-                );
-            }
-            if (fromDate != null && toDate != null) {
-                predicates.add(cb.lessThanOrEqualTo(root.get("projectionStart"), toDate));
-                predicates.add(cb.greaterThanOrEqualTo(root.get("projectionEnd"), fromDate));
-            }
-            if (genreIds != null && !genreIds.isEmpty()) {
-                Join<?, ?> mg = root.join("movieGenres", JoinType.LEFT);
-                predicates.add(mg.get("genre").get("id").in(genreIds));
-            }
+            List <Predicate> p = new ArrayList <>();
+            Join <Movie, ?> proj = root.join("projection", JoinType.LEFT);
 
-            if (cityId != null || venueId != null) {
-                Join<?, ?> projection = root.join("projection", JoinType.LEFT);
-                Join<?, ?> hall = projection.join("cinemaHall", JoinType.LEFT);
-                Join<?, ?> venue = hall.join("venue", JoinType.LEFT);
+            addUpcomingDateGate(p, root, cb);
+            addTitleFilter(p, root, cb, q);
+            addPeriodFilter(p, root, cb, fromDate, toDate);
+            addGenreFilter(p, root, genreIds);
+            addLocationFilter(p, proj, cityId, venueId);
 
-                if (cityId != null && !cityId.isEmpty()) {
-                    Join<?, ?> location = venue.join("location", JoinType.LEFT);
-                    predicates.add(location.get("id").in(cityId));
-                }
-
-                if (venueId != null && !venueId.isEmpty()) {
-                    predicates.add(venue.get("id").in(venueId));
-                }
-            }
-            return cb.and(predicates.toArray(new Predicate[0]));
-        };
-    }
-
-    public static Specification<Movie> currentlyShowingFilter(
-            Set<Long> cityId,
-            Set<Long> venueId,
-            Set<Long> genreIds,
-            String q,
-            LocalDate selectedDate,
-            List<String> projectionTimes
-    ) {
-        return (root, query, cb) -> {
-            query.distinct(true);
-            List<Predicate> p = new ArrayList<>();
-            if (q != null && !q.isBlank()) {
-                p.add(cb.like(cb.lower(root.get("title")), "%" + q.toLowerCase() + "%"));
-            }
-
-            Join<Movie, Projection> proj = root.join("projection", JoinType.LEFT);
-            if (selectedDate != null) {
-                p.add(cb.equal(proj.get("dateOfProjection"), selectedDate));
-            }
-            if (projectionTimes != null && !projectionTimes.isEmpty()) {
-                List<Predicate> timePredicates = new ArrayList<>();
-                for (String t : projectionTimes) {
-                    try {
-                        LocalTime parsed = LocalTime.parse(t.trim());
-                        timePredicates.add(cb.equal(proj.get("timeOfProjection"), parsed));
-                    } catch (Exception ignored) {
-                    }
-                }
-                if (!timePredicates.isEmpty()) {
-                    p.add(cb.or(timePredicates.toArray(new Predicate[0])));
-                }
-            }
-
-            if (genreIds != null && !genreIds.isEmpty()) {
-                Join<?, ?> mg = root.join("movieGenres", JoinType.LEFT);
-                p.add(mg.get("genre").get("id").in(genreIds));
-            }
-
-            if (cityId != null || venueId != null) {
-                Join<?, ?> hall = proj.join("cinemaHall", JoinType.LEFT);
-                Join<?, ?> venue = hall.join("venue", JoinType.LEFT);
-
-                if (cityId != null && !cityId.isEmpty()) {
-                    Join<?, ?> location = venue.join("location", JoinType.LEFT);
-                    p.add(location.get("id").in(cityId));
-                }
-
-                if (venueId != null && !venueId.isEmpty()) {
-                    p.add(venue.get("id").in(venueId));
-                }
-            }
 
             return cb.and(p.toArray(new Predicate[0]));
         };
     }
 
+    public static Specification <Movie> currentlyShowingFilter(
+            Set <Long> cityId,
+            Set <Long> venueId,
+            Set <Long> genreIds,
+            String q,
+            LocalDate selectedDate,
+            List <String> projectionTimes
+    ) {
+
+        return (root, query, cb) -> {
+            query.distinct(true);
+
+            List <Predicate> p = new ArrayList <>();
+            Join <Movie, Projection> proj =
+                    root.join("projection", JoinType.LEFT);
+
+            addTitleFilter(p, root, cb, q);
+            addDateFilter(p, proj, cb, selectedDate);
+            addTimeFilter(p, proj, cb, projectionTimes);
+            addGenreFilter(p, root, genreIds);
+            addLocationFilter(p, proj, cityId, venueId);
+
+            return cb.and(p.toArray(new Predicate[0]));
+        };
+    }
+
+    private static void addTitleFilter(
+            List <Predicate> p,
+            Root <Movie> root,
+            CriteriaBuilder cb,
+            String q
+    ) {
+        if (q == null || q.isBlank()) return;
+
+        p.add(cb.like(
+                cb.lower(root.get("title")),
+                "%" + q.toLowerCase() + "%"
+        ));
+    }
+
+    private static void addTimeFilter(List <Predicate> p, Join <Movie, Projection> proj, CriteriaBuilder cb, List <String> times) {
+        if (times == null || times.isEmpty()) {
+            return;
+        }
+        List <Predicate> tp = new ArrayList <>();
+        for (String t : times) {
+            try {
+                tp.add(cb.equal(proj.get("timeOfProjection"), LocalTime.parse(t.trim())));
+            } catch (Exception ignored) {
+            }
+        }
+        if (!tp.isEmpty()) {
+            p.add(cb.or(tp.toArray(new Predicate[0])));
+        }
+    }
+
+    private static void addLocationFilter(List <Predicate> p, Join <Movie, ?> proj, Set <Long> cityId, Set <Long> venueId) {
+        if ((cityId == null || cityId.isEmpty()) && (venueId == null || venueId.isEmpty())) {
+            return;
+        }
+        Join <?, ?> hall = proj.join("cinemaHall", JoinType.LEFT);
+        Join <?, ?> venue = hall.join("venue", JoinType.LEFT);
+
+        if (venueId != null && !venueId.isEmpty()) {
+            p.add(venue.get("id").in(venueId));
+        }
+        if (cityId != null && !cityId.isEmpty()) {
+            Join <?, ?> location = venue.join("location", JoinType.LEFT);
+            p.add(location.get("id").in(cityId));
+        }
+    }
+
+    private static void addGenreFilter(List <Predicate> p, Root <Movie> root, Set <Long> genreIds) {
+        if (genreIds == null || genreIds.isEmpty()) return;
+        Join <?, ?> mg = root.join("movieGenres", JoinType.LEFT);
+        p.add(mg.get("genre").get("id").in(genreIds));
+    }
+
+    private static void addDateFilter(List <Predicate> p, Join <Movie, Projection> proj, CriteriaBuilder cb, LocalDate selectedDate) {
+        if (selectedDate == null) return;
+        p.add(cb.equal(proj.get("dateOfProjection"), selectedDate));
+    }
+
+    private static void addUpcomingDateGate(
+            List <Predicate> p,
+            Root <Movie> root,
+            CriteriaBuilder cb
+    ) {
+        p.add(
+                cb.greaterThan(
+                        root.get("projectionStart"),
+                        LocalDate.now()
+                )
+        );
+    }
+
+    private static void addPeriodFilter(
+            List <Predicate> p,
+            Root <Movie> root,
+            CriteriaBuilder cb,
+            LocalDate fromDate,
+            LocalDate toDate
+    ) {
+        if (fromDate == null || toDate == null) return;
+        p.add(cb.lessThanOrEqualTo(
+                root.get("projectionStart"),
+                toDate
+        ));
+        p.add(cb.greaterThanOrEqualTo(
+                root.get("projectionEnd"),
+                fromDate
+        ));
+    }
 }

@@ -8,12 +8,11 @@ import java.sql.Timestamp;
 
 @Data
 @Entity
-@Table(name = "users")
+@Table (name = "users")
 public class User {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String email;
     private String street;
     private String imageUrl;
@@ -23,9 +22,10 @@ public class User {
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
-    @ManyToOne @JoinColumn(name = "location_id")
+    @ManyToOne
+    @JoinColumn (name = "location_id")
     private Location location;
 
-    @Enumerated(EnumType.STRING)
+    @Enumerated (EnumType.STRING)
     private UserRoleEnum role;
 }

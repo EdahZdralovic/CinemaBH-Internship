@@ -8,17 +8,16 @@ import java.util.List;
 
 @Data
 @Entity
-@Table(name = "genres")
+@Table (name = "genres")
 public class Genre {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String name;
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
-    @OneToMany(mappedBy = "genre")
-    private List<MovieGenre> movieGenres;
+    @OneToMany (mappedBy = "genre")
+    private List <MovieGenre> movieGenres;
 
 }

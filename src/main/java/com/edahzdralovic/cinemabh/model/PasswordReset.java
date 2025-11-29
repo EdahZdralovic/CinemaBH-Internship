@@ -7,15 +7,15 @@ import java.sql.Timestamp;
 
 @Data
 @Entity
-@Table(name = "password_resets")
+@Table (name = "password_resets")
 public class PasswordReset {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne @JoinColumn(name = "user_id")
+    @ManyToOne
+    @JoinColumn (name = "user_id")
     private User user;
-
     private String codeHash;
     private Timestamp expiresAt;
     private Timestamp createdAt;

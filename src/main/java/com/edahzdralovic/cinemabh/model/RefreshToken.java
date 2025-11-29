@@ -7,15 +7,15 @@ import java.sql.Timestamp;
 
 @Data
 @Entity
-@Table(name = "refresh_tokens")
+@Table (name = "refresh_tokens")
 public class RefreshToken {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne @JoinColumn(name = "user_id")
+    @ManyToOne
+    @JoinColumn (name = "user_id")
     private User user;
-
     private String tokenHash;
     private Timestamp createdAt;
     private Timestamp expiresAt;

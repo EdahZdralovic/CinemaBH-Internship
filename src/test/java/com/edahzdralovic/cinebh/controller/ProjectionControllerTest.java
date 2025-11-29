@@ -32,7 +32,10 @@ class ProjectionControllerTest {
         var dto2 = new ProjectionDto(2L, "21:00");
 
         Mockito.when(projectionService.getProjectionsTime(
-                anyList(), anyList(), anyList(), any(LocalDate.class)
+                anyList(),
+                anyList(),
+                anyList(),
+                anyString()
         )).thenReturn(List.of(dto1, dto2));
 
         mockMvc.perform(get("/api/projections/times")
@@ -48,7 +51,8 @@ class ProjectionControllerTest {
                 List.of(1L),
                 List.of(2L),
                 List.of(3L),
-                LocalDate.parse("2024-12-01")
+                "2024-12-01"
         );
     }
 }
+

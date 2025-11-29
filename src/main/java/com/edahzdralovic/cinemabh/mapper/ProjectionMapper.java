@@ -8,10 +8,10 @@ import org.mapstruct.Mapping;
 import java.sql.Time;
 import java.time.format.DateTimeFormatter;
 
-@Mapper(componentModel = "spring")
+@Mapper (componentModel = "spring")
 public interface ProjectionMapper {
 
-    @Mapping(target = "name", source = "timeOfProjection")
+    @Mapping (target = "name", source = "timeOfProjection")
     ProjectionDto toDto(Projection p);
 
     default String map(Time time) {

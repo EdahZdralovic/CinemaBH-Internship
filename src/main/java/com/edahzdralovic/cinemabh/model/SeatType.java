@@ -8,13 +8,13 @@ import java.sql.Timestamp;
 
 @Data
 @Entity
-@Table(name = "seat_types")
+@Table (name = "seat_types")
 public class SeatType {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Enumerated(EnumType.STRING)
+    @Enumerated (EnumType.STRING)
     private SeatTypeEnum type;
     //this shoud be type not seat_type it can make problems with database because there is table seat_types
 
