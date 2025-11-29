@@ -22,5 +22,4 @@ public class MovieGenre {
     @ManyToOne
     @JoinColumn (name = "genre_id")
     private Genre genre;
-
 }

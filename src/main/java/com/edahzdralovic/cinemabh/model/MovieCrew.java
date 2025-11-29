@@ -9,7 +9,7 @@ import lombok.Data;
 @Table (name = "movie_crews")
 public class MovieCrew {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
     private String characterName;
 
@@ -21,6 +21,6 @@ public class MovieCrew {
     @JoinColumn (name = "movie_id")
     private Movie movie;
 
-    @Enumerated(EnumType.STRING)
+    @Enumerated (EnumType.STRING)
     private RoleEnum role;
 }
