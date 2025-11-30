@@ -1,5 +1,6 @@
 package com.edahzdralovic.cinemabh.model;
 
+import com.edahzdralovic.cinemabh.model.enums.UserRoleEnum;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -7,12 +8,11 @@ import java.sql.Timestamp;
 
 @Data
 @Entity
-@Table(name = "user")
+@Table (name = "users")
 public class User {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String email;
     private String street;
     private String imageUrl;
@@ -22,9 +22,10 @@ public class User {
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
-    @ManyToOne @JoinColumn(name = "location_id")
+    @ManyToOne
+    @JoinColumn (name = "location_id")
     private Location location;
 
-    @ManyToOne @JoinColumn(name = "role_id")
-    private UserRole role;
+    @Enumerated (EnumType.STRING)
+    private UserRoleEnum role;
 }

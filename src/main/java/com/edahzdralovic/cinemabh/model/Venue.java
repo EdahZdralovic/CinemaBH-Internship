@@ -4,16 +4,14 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 import java.sql.Timestamp;
-import java.util.List;
 
 @Data
 @Entity
-@Table(name = "venue")
+@Table (name = "venues")
 public class Venue {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String name;
     private String street;
     private String phone;
@@ -22,9 +20,7 @@ public class Venue {
     private Timestamp archivedAt;
     private String coverImageUrl;
 
-    @ManyToOne @JoinColumn(name = "location_id")
+    @ManyToOne
+    @JoinColumn (name = "location_id")
     private Location location;
-
-    @OneToMany(mappedBy = "venue")
-    private List<CinemaHall> halls;
 }

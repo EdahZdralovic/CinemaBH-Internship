@@ -1,15 +1,10 @@
 package com.edahzdralovic.cinemabh.dto;
 
-import com.edahzdralovic.cinemabh.model.MovieGenre;
 import com.edahzdralovic.cinemabh.model.enums.PgRatingEnum;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import org.mapstruct.Mapper;
 
 import java.math.BigDecimal;
 import java.sql.Date;
+import java.time.LocalTime;
 import java.util.List;
 
 public record MovieDto(
@@ -23,6 +18,10 @@ public record MovieDto(
         Date projectionEnd,
         PgRatingEnum pgRating,
         BigDecimal imbdRating,
-        BigDecimal rottenTomatosRating,
-        List<String> movieGenres
-) {}
+        BigDecimal rottenTomatoesRating,
+        List <String> movieGenres,
+        List <LocalTime> projectionTimes,
+        Date selectedDate
+) {
+}
+

@@ -2,7 +2,8 @@ package com.edahzdralovic.cinemabh.dto;
 
 public record LocationDto(
         Long id,
-        String city,
+        String name,
         String country
-) {}
+) {
+}
 

@@ -9,16 +9,17 @@ import java.util.List;
 
 @Data
 @Entity
-@Table(name = "booking")
+@Table (name = "bookings")
 public class Booking {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne @JoinColumn(name = "user_id")
+    @ManyToOne
+    @JoinColumn (name = "user_id")
     private User user;
 
-    @Enumerated(EnumType.STRING)
+    @Enumerated (EnumType.STRING)
     private BookingStatusEnum status;
 
     private Double price;
@@ -28,6 +29,6 @@ public class Booking {
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
-    @OneToMany(mappedBy = "booking")
-    private List<Ticket> tickets;
+    @OneToMany (mappedBy = "booking")
+    private List <Ticket> tickets;
 }
