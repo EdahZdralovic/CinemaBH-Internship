@@ -1,0 +1,26 @@
+package com.edahzdralovic.cinemabh.model;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.sql.Timestamp;
+
+@Data
+@Entity
+@Table (name = "venues")
+public class Venue {
+    @Id
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String name;
+    private String street;
+    private String phone;
+    private Timestamp createdAt;
+    private Timestamp updatedAt;
+    private Timestamp archivedAt;
+    private String coverImageUrl;
+
+    @ManyToOne
+    @JoinColumn (name = "location_id")
+    private Location location;
+}
