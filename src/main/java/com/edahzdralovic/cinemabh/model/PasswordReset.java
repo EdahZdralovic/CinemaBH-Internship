@@ -15,7 +15,7 @@ public class PasswordReset {
 
     @ManyToOne
     @JoinColumn (name = "user_id")
-    private User user;
+    private Users user;
     private String codeHash;
     private Timestamp expiresAt;
     private Timestamp createdAt;

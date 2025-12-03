@@ -17,7 +17,7 @@ public class Booking {
 
     @ManyToOne
     @JoinColumn (name = "user_id")
-    private User user;
+    private Users user;
 
     @Enumerated (EnumType.STRING)
     private BookingStatusEnum status;
