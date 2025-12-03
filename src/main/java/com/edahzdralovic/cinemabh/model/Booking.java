@@ -29,6 +29,6 @@ public class Booking {
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
-    @OneToMany (mappedBy = "booking")
-    private List <Ticket> tickets;
+    @OneToMany(mappedBy = "booking")
+    private List<Ticket> tickets;
 }

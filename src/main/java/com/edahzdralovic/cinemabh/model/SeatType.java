@@ -16,7 +16,6 @@ public class SeatType {
 
     @Enumerated (EnumType.STRING)
     private SeatTypeEnum type;
-    //this shoud be type not seat_type it can make problems with database because there is table seat_types
 
     private Double price;
     private Timestamp createdAt;

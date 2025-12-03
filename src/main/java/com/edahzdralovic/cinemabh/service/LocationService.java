@@ -1,6 +1,5 @@
 package com.edahzdralovic.cinemabh.service;
 
-
 import com.edahzdralovic.cinemabh.dto.LocationDto;
 import com.edahzdralovic.cinemabh.mapper.LocationMapper;
 import com.edahzdralovic.cinemabh.repository.LocationRepository;
