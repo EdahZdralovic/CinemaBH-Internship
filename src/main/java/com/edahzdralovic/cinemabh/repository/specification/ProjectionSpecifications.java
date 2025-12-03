@@ -19,7 +19,6 @@ public class ProjectionSpecifications {
             LocalDate selectedDate
     ) {
         return (root, query, cb) -> {
-
             List <Predicate> p = new ArrayList <>();
             query.distinct(true);
 
@@ -27,7 +26,6 @@ public class ProjectionSpecifications {
             Join <?, ?> hall = root.join("cinemaHall", JoinType.LEFT);
             Join <?, ?> venue = hall.join("venue", JoinType.LEFT);
             Join <?, ?> location = venue.join("location", JoinType.LEFT);
-
             if (selectedDate != null) {
                 p.add(cb.equal(root.get("dateOfProjection"), selectedDate));
             }
