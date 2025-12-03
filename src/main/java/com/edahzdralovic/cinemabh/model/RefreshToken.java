@@ -15,7 +15,7 @@ public class RefreshToken {
 
     @ManyToOne
     @JoinColumn (name = "user_id")
-    private User user;
+    private Users user;
     private String tokenHash;
     private Timestamp createdAt;
     private Timestamp expiresAt;

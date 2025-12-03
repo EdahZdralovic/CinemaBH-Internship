@@ -9,7 +9,7 @@ import java.sql.Timestamp;
 @Data
 @Entity
 @Table (name = "users")
-public class User {
+public class Users {
     @Id
     @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
