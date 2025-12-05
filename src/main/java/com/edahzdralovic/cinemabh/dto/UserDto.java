@@ -2,7 +2,9 @@ package com.edahzdralovic.cinemabh.dto;
 
 import com.edahzdralovic.cinemabh.model.enums.UserRoleEnum;
 
-public record UsersDto(
+public record UserDto(
         String email,
         String password) {
 }
+
+

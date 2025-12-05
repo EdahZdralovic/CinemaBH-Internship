@@ -23,20 +23,20 @@ public class MovieService {
     private final MovieRepository movieRepository;
     private final MovieMapper movieMapper;
 
-    public PageImpl <MovieDto> getMoviesPlayingNow(MovieFilterParams params, Pageable pageable) {
-        if (params.isEmpty()) {
-            Page <Movie> movies = movieRepository.findByProjectionStartBeforeAndProjectionEndAfter(LocalDate.now().plusDays(1), LocalDate.now(), pageable);
-            List <MovieDto> dtoList = movies.stream()
-                    .map(movie -> movieMapper.toDto(movie, null))
+    public PageImpl < MovieDto > getMoviesPlayingNow(MovieFilterParams params, Pageable pageable) {
+        if ( params.isEmpty() ) {
+            Page < Movie > movies = movieRepository.findByProjectionStartBeforeAndProjectionEndAfter( LocalDate.now().plusDays( 1 ), LocalDate.now(), pageable );
+            List < MovieDto > dtoList = movies.stream()
+                    .map( movie -> movieMapper.toDto( movie, null ) )
                     .toList();
 
-            return new PageImpl <>(dtoList, movies.getPageable(), movies.getTotalElements());
+            return new PageImpl <>( dtoList, movies.getPageable(), movies.getTotalElements() );
         } else {
             String search = (params.q() == null || params.q().isBlank()) ? "" : params.q();
-            Set <Long> genreIds = params.genreIds();
+            Set < Long > genreIds = params.genreIds();
             LocalDate selectedDate = params.selectedDate();
-            List <String> projectionTimes = params.projectionTimes();
-            Page <Movie> movies = movieRepository.findAll(
+            List < String > projectionTimes = params.projectionTimes();
+            Page < Movie > movies = movieRepository.findAll(
                     MovieSpecifications.currentlyShowingFilter(
                             params.cityId(),
                             params.venueId(),
@@ -47,28 +47,28 @@ public class MovieService {
                     ),
                     pageable
             );
-            List <MovieDto> dtoList = movies.stream()
-                    .map(movie -> movieMapper.toDto(movie, selectedDate))
+            List < MovieDto > dtoList = movies.stream()
+                    .map( movie -> movieMapper.toDto( movie, selectedDate ) )
                     .toList();
 
-            return new PageImpl <>(dtoList, movies.getPageable(), movies.getTotalElements());
+            return new PageImpl <>( dtoList, movies.getPageable(), movies.getTotalElements() );
 
         }
     }
 
-    public PageImpl <MovieDto> getMoviesComingSoon(MovieFilterParams params, Pageable pageable) {
-        if (params.isEmpty()) {
-            Page <Movie> movies = movieRepository.findByProjectionStartAfter(LocalDate.now(), pageable);
-            List <MovieDto> dtoList = movies.stream()
-                    .map(movie -> movieMapper.toDto(movie, null))
+    public PageImpl < MovieDto > getMoviesComingSoon(MovieFilterParams params, Pageable pageable) {
+        if ( params.isEmpty() ) {
+            Page < Movie > movies = movieRepository.findByProjectionStartAfter( LocalDate.now(), pageable );
+            List < MovieDto > dtoList = movies.stream()
+                    .map( movie -> movieMapper.toDto( movie, null ) )
                     .toList();
-            return new PageImpl <>(dtoList, movies.getPageable(), movies.getTotalElements());
+            return new PageImpl <>( dtoList, movies.getPageable(), movies.getTotalElements() );
         }
         String search = (params.q() == null || params.q().isBlank()) ? "" : params.q();
         LocalDate fromDate = params.fromDate();
         LocalDate toDate = params.toDate();
-        Set <Long> genreIds = params.genreIds();
-        Page <Movie> movies = movieRepository.findAll(
+        Set < Long > genreIds = params.genreIds();
+        Page < Movie > movies = movieRepository.findAll(
                 MovieSpecifications.upcomingFilter(
                         params.cityId(),
                         params.venueId(),
@@ -79,32 +79,32 @@ public class MovieService {
                 ),
                 pageable
         );
-        List <MovieDto> dtoList = movies.stream()
-                .map(movie -> movieMapper.toDto(movie, null))
+        List < MovieDto > dtoList = movies.stream()
+                .map( movie -> movieMapper.toDto( movie, null ) )
                 .toList();
 
-        return new PageImpl <>(dtoList, movies.getPageable(), movies.getTotalElements());
+        return new PageImpl <>( dtoList, movies.getPageable(), movies.getTotalElements() );
     }
 
     //HELPERS FROM HERE TO BOTTOM
-    private Set <Long> normalize(List <Long> list) {
+    private Set < Long > normalize(List < Long > list) {
         return (list == null || list.isEmpty())
                 ? null
-                : new HashSet <>(list);
+                : new HashSet <>( list );
     }
 
     private MovieFilterParams buildFilterParams(
-            List <Long> cityId,
-            List <Long> venueId,
-            List <Long> genreIds,
+            List < Long > cityId,
+            List < Long > venueId,
+            List < Long > genreIds,
             LocalDate fromDate,
             LocalDate toDate,
             String q
     ) {
         return new MovieFilterParams(
-                normalize(cityId),
-                normalize(venueId),
-                normalize(genreIds),
+                normalize( cityId ),
+                normalize( venueId ),
+                normalize( genreIds ),
                 fromDate,
                 toDate,
                 q,
@@ -113,10 +113,10 @@ public class MovieService {
         );
     }
 
-    public Page <MovieDto> getMoviesComingSoonWithFilters(
-            List <Long> cityId,
-            List <Long> venueId,
-            List <Long> genreIds,
+    public Page < MovieDto > getMoviesComingSoonWithFilters(
+            List < Long > cityId,
+            List < Long > venueId,
+            List < Long > genreIds,
             LocalDate fromDate,
             LocalDate toDate,
             String q,
@@ -130,7 +130,7 @@ public class MovieService {
                 toDate,
                 q
         );
-        return getMoviesComingSoon(params, pageable);
+        return getMoviesComingSoon( params, pageable );
     }
 
 }

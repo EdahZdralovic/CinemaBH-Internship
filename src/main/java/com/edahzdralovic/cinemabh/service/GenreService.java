@@ -18,49 +18,49 @@ public class GenreService {
     private final GenreRepository genreRepository;
     private final GenreMapper genreMapper;
 
-    public List <GenreDto> getGenresByVenuesUpcoming(List <Long> venueIds) {
-        var spec = GenreSpecifications.byVenuesUpcoming(venueIds);
-        return genreRepository.findAll(spec)
+    public List < GenreDto > getGenresByVenuesUpcoming(List < Long > venueIds) {
+        var spec = GenreSpecifications.byVenuesUpcoming( venueIds );
+        return genreRepository.findAll( spec )
                 .stream()
-                .map(genreMapper::toDto)
+                .map( genreMapper::toDto )
                 .toList();
     }
 
-    public List <GenreDto> getAll() {
+    public List < GenreDto > getAll() {
         return genreRepository.findAll()
                 .stream()
-                .map(genreMapper::toDto)
+                .map( genreMapper::toDto )
                 .toList();
     }
 
-    public List<GenreDto> getGenresByDay(
+    public List < GenreDto > getGenresByDay(
             String selectedDate,
-            List<Long> venueIds,
-            List<Long> cityIds,
+            List < Long > venueIds,
+            List < Long > cityIds,
             String projectionTimes
     ) {
-        LocalDate sd = parseDate(selectedDate);
-        List<LocalTime> times = parseTimes(projectionTimes);
-        var spec = GenreSpecifications.byDay(sd, venueIds, cityIds, times);
+        LocalDate sd = parseDate( selectedDate );
+        List < LocalTime > times = parseTimes( projectionTimes );
+        var spec = GenreSpecifications.byDay( sd, venueIds, cityIds, times );
 
-        return genreRepository.findAll(spec)
+        return genreRepository.findAll( spec )
                 .stream()
-                .map(genreMapper::toDto)
+                .map( genreMapper::toDto )
                 .toList();
     }
 
     //helpers from here to bottom
     private LocalDate parseDate(String value) {
-        if (value == null || value.isBlank()) return null;
-        return LocalDate.parse(value);
+        if ( value == null || value.isBlank() ) return null;
+        return LocalDate.parse( value );
     }
 
-    private List<LocalTime> parseTimes(String values) {
-        if (values == null || values.isBlank()) return null;
+    private List < LocalTime > parseTimes(String values) {
+        if ( values == null || values.isBlank() ) return null;
 
-        return Arrays.stream(values.split(","))
-                .map(String::trim)
-                .map(LocalTime::parse)
+        return Arrays.stream( values.split( "," ) )
+                .map( String::trim )
+                .map( LocalTime::parse )
                 .toList();
     }
 }

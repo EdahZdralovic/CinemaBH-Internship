@@ -11,40 +11,43 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+
 import java.io.IOException;
 
 @Component
 public class JwtFilter extends OncePerRequestFilter {
-    private final JWTService jwtService;
-    private final ApplicationContext context;
+  private final JWTService jwtService;
+  private final ApplicationContext context;
 
-    public JwtFilter(JWTService jwtService, ApplicationContext context) {
-        this.jwtService = jwtService;
-        this.context = context;
+  public JwtFilter(JWTService jwtService, ApplicationContext context) {
+    this.jwtService = jwtService;
+    this.context = context;
+  }
+
+  @Override
+  protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+      throws ServletException, IOException {
+    if ( request.getServletPath().startsWith( "/api/auth" ) ) {
+      filterChain.doFilter( request, response );
+      return;
     }
-    @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
-            throws ServletException, IOException {
-        if (request.getServletPath().startsWith("/api/auth")) {
-            filterChain.doFilter(request, response);
-            return;
-        }
-        String authHeader = request.getHeader("Authorization");
-        String authToken = null;
-        String authUser = null;
-        if (authHeader != null && authHeader.startsWith("Bearer ")) {
-            authToken = authHeader.substring(7);
-            authUser = jwtService.extractEmail(authToken);
-        }
-        if (authUser!= null && SecurityContextHolder.getContext().getAuthentication() == null) {
-            UserDetails userDetails = context.getBean(MyUserDetailsService.class).loadUserByUsername(authUser);
-            if (jwtService.validateToken(authToken, userDetails)) {
-                UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
-                token.setDetails(new WebAuthenticationDetailsSource()
-                        .buildDetails(request));
-                SecurityContextHolder.getContext().setAuthentication(token);
-            }
-        }
-        filterChain.doFilter(request, response);
+    String authHeader = request.getHeader( "Authorization" );
+    String authToken = null;
+    String authUser = null;
+    if ( authHeader != null && authHeader.startsWith( "Bearer " ) ) {
+      authToken = authHeader.substring( 7 );
+      authUser = jwtService.extractEmail( authToken );
     }
+    if ( authUser != null && SecurityContextHolder.getContext().getAuthentication() == null ) {
+      UserDetails userDetails = context.getBean( MyUserDetailsService.class ).loadUserByUsername( authUser );
+      if ( jwtService.validateToken( authToken, userDetails ) ) {
+        UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken( userDetails, null,
+            userDetails.getAuthorities() );
+        token.setDetails( new WebAuthenticationDetailsSource()
+            .buildDetails( request ) );
+        SecurityContextHolder.getContext().setAuthentication( token );
+      }
+    }
+    filterChain.doFilter( request, response );
+  }
 }
