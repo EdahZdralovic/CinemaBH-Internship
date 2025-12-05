@@ -10,3 +10,4 @@ public record AuthResponse(
         this(accessToken, refreshToken, "Bearer", 10000); //10min duration of token
     }
 }
+
