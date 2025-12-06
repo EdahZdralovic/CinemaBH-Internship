@@ -1,5 +1,7 @@
 package com.edahzdralovic.cinemabh.security;
 
+import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -25,8 +27,11 @@ public class JwtFilter extends OncePerRequestFilter {
   }
 
   @Override
-  protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+  protected void doFilterInternal(HttpServletRequest request,
+                                  HttpServletResponse response,
+                                  FilterChain filterChain)
       throws ServletException, IOException {
+
     if ( request.getServletPath().startsWith( "/api/auth" ) ) {
       filterChain.doFilter( request, response );
       return;
@@ -34,20 +39,32 @@ public class JwtFilter extends OncePerRequestFilter {
     String authHeader = request.getHeader( "Authorization" );
     String authToken = null;
     String authUser = null;
+
     if ( authHeader != null && authHeader.startsWith( "Bearer " ) ) {
       authToken = authHeader.substring( 7 );
-      authUser = jwtService.extractEmail( authToken );
+      try {
+        authUser = jwtService.extractEmail( authToken );
+      } catch ( JwtException e ) {
+        authUser = null;
+      }
     }
     if ( authUser != null && SecurityContextHolder.getContext().getAuthentication() == null ) {
-      UserDetails userDetails = context.getBean( MyUserDetailsService.class ).loadUserByUsername( authUser );
+      UserDetails userDetails =
+          context.getBean( MyUserDetailsService.class ).loadUserByUsername( authUser );
       if ( jwtService.validateToken( authToken, userDetails ) ) {
-        UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken( userDetails, null,
-            userDetails.getAuthorities() );
-        token.setDetails( new WebAuthenticationDetailsSource()
-            .buildDetails( request ) );
+        UsernamePasswordAuthenticationToken token =
+            new UsernamePasswordAuthenticationToken(
+                userDetails,
+                null,
+                userDetails.getAuthorities()
+            );
+        token.setDetails(
+            new WebAuthenticationDetailsSource().buildDetails( request )
+        );
         SecurityContextHolder.getContext().setAuthentication( token );
       }
     }
+
     filterChain.doFilter( request, response );
   }
 }

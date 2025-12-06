@@ -1,10 +1,10 @@
 package com.edahzdralovic.cinemabh.security;
 
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
@@ -74,8 +74,12 @@ public class JWTService {
   }
 
   public boolean validateToken(String token, UserDetails userDetails) {
-    final String userName = extractEmail( token );
-    return (userName.equals( userDetails.getUsername() ) && !isTokenExpired( token ));
+    try {
+      final String userName = extractEmail( token );
+      return userName.equals( userDetails.getUsername() ) && !isTokenExpired( token );
+    } catch ( JwtException e ) {
+      return false;
+    }
   }
 
   private boolean isTokenExpired(String token) {
@@ -87,7 +91,6 @@ public class JWTService {
   }
 
   public long extractExpirationUnix(String token) {
-    return extractExpiration(token).getTime() / 1000;
+    return extractExpiration( token ).getTime() / 1000;
   }
 }
-
