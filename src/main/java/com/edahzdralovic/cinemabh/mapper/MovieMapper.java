@@ -15,30 +15,31 @@ import java.util.List;
 
 @Mapper (componentModel = "spring")
 public interface MovieMapper {
-    @Mapping (source = "movieGenres", target = "movieGenres")
-    @Mapping (
-            source = "projection",
-            target = "projectionTimes",
-            qualifiedByName = "mapProjectionTimes"
-    )
-    MovieDto toDto(Movie movie, @Context LocalDate selectedDate);
-    default List <String> mapGenres(List <MovieGenre> movieGenres) {
-        if (movieGenres == null) return null;
-        return movieGenres.stream()
-                .map(mg -> mg.getGenre().getName())
-                .toList();
-    }
+   @Mapping (source = "movieGenres", target = "movieGenres")
+   @Mapping (
+      source = "projection",
+      target = "projectionTimes",
+      qualifiedByName = "mapProjectionTimes"
+   )
+   MovieDto toDto(Movie movie, @Context LocalDate selectedDate);
 
-    @Named ("mapProjectionTimes")
-    default List <LocalTime> mapProjectionTimes(List <Projection> projections, @Context LocalDate selectedDate) {
-        if (projections == null || projections.isEmpty()) return List.of();
-        if (selectedDate == null) return List.of(); // important for upcoming movies
+   default List <String> mapGenres(List <MovieGenre> movieGenres) {
+      if (movieGenres == null) return null;
+      return movieGenres.stream()
+         .map(mg -> mg.getGenre().getName())
+         .toList();
+   }
 
-        return projections.stream()
-                .filter(p -> p.getDateOfProjection().toLocalDate().equals(selectedDate))
-                .map(p -> p.getTimeOfProjection().toLocalTime())
-                .distinct()
-                .sorted()
-                .toList();
-    }
+   @Named ("mapProjectionTimes")
+   default List <LocalTime> mapProjectionTimes(List <Projection> projections, @Context LocalDate selectedDate) {
+      if (projections == null || projections.isEmpty()) return List.of();
+      if (selectedDate == null) return List.of(); // important for upcoming movies
+
+      return projections.stream()
+         .filter(p -> p.getDateOfProjection().toLocalDate().equals(selectedDate))
+         .map(p -> p.getTimeOfProjection().toLocalTime())
+         .distinct()
+         .sorted()
+         .toList();
+   }
 }

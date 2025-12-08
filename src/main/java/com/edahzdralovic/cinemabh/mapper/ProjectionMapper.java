@@ -11,11 +11,11 @@ import java.time.format.DateTimeFormatter;
 @Mapper (componentModel = "spring")
 public interface ProjectionMapper {
 
-    @Mapping (target = "name", source = "timeOfProjection")
-    ProjectionDto toDto(Projection p);
+   @Mapping (target = "name", source = "timeOfProjection")
+   ProjectionDto toDto(Projection p);
 
-    default String map(Time time) {
-        if (time == null) return null;
-        return time.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm"));
-    }
+   default String map(Time time) {
+      if (time == null) return null;
+      return time.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm"));
+   }
 }

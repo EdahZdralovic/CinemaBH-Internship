@@ -8,6 +8,6 @@ import org.mapstruct.Mapping;
 @Mapper (componentModel = "spring")
 public interface LocationMapper {
 
-    @Mapping (source = "city", target = "name")
-    LocationDto toDto(Location l);
+   @Mapping (source = "city", target = "name")
+   LocationDto toDto(Location l);
 }

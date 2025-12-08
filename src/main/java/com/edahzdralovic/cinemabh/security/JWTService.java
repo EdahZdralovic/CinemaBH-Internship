@@ -18,79 +18,79 @@ import java.util.function.Function;
 
 @Service
 public class JWTService {
-  private static final long ACCESS_TOKEN_VALIDITY = 10 * 60 * 1000;
-  private static final long REFRESH_TOKEN_VALIDITY = 30 * 24 * 60 * 60 * 1000;
+   private static final long ACCESS_TOKEN_VALIDITY = 10 * 60 * 1000;
+   private static final long REFRESH_TOKEN_VALIDITY = 30 * 24 * 60 * 60 * 1000;
 
-  @Value ( "${jwt.secret}" )
-  private String secretKey;
+   @Value ("${jwt.secret}")
+   private String secretKey;
 
-  private SecretKey getSigningKey() {
-    return Keys.hmacShaKeyFor( secretKey.getBytes( StandardCharsets.UTF_8 ) );
-  }
+   private SecretKey getSigningKey() {
+      return Keys.hmacShaKeyFor(secretKey.getBytes(StandardCharsets.UTF_8));
+   }
 
-  public String generateAccessToken(String email) {
-    Map < String, Object > claims = new HashMap <>();
-    claims.put( "type", "access" );
-    return Jwts.builder()
-        .claims()
-        .add( claims )
-        .subject( email )
-        .issuedAt( new Date( System.currentTimeMillis() ) )
-        .expiration( new Date( System.currentTimeMillis() + ACCESS_TOKEN_VALIDITY ) )
-        .and()
-        .signWith( getSigningKey(), SignatureAlgorithm.HS256 )
-        .compact();
-  }
+   public String generateAccessToken(String email) {
+      Map <String, Object> claims = new HashMap <>();
+      claims.put("type", "access");
+      return Jwts.builder()
+         .claims()
+         .add(claims)
+         .subject(email)
+         .issuedAt(new Date(System.currentTimeMillis()))
+         .expiration(new Date(System.currentTimeMillis() + ACCESS_TOKEN_VALIDITY))
+         .and()
+         .signWith(getSigningKey(), SignatureAlgorithm.HS256)
+         .compact();
+   }
 
-  public String generateRefreshToken(String email) {
-    Map < String, Object > claims = new HashMap <>();
-    claims.put( "type", "refresh" );
-    return Jwts.builder()
-        .claims()
-        .add( claims )
-        .subject( email )
-        .issuedAt( new Date( System.currentTimeMillis() ) )
-        .expiration( new Date( System.currentTimeMillis() + REFRESH_TOKEN_VALIDITY ) )
-        .and()
-        .signWith( getSigningKey(), SignatureAlgorithm.HS256 )
-        .compact();
-  }
+   public String generateRefreshToken(String email) {
+      Map <String, Object> claims = new HashMap <>();
+      claims.put("type", "refresh");
+      return Jwts.builder()
+         .claims()
+         .add(claims)
+         .subject(email)
+         .issuedAt(new Date(System.currentTimeMillis()))
+         .expiration(new Date(System.currentTimeMillis() + REFRESH_TOKEN_VALIDITY))
+         .and()
+         .signWith(getSigningKey(), SignatureAlgorithm.HS256)
+         .compact();
+   }
 
-  public String extractEmail(String token) {
-    return extractClaim( token, Claims::getSubject );
-  }
+   public String extractEmail(String token) {
+      return extractClaim(token, Claims::getSubject);
+   }
 
-  private < T > T extractClaim(String token, Function < Claims, T > claimResolver) {
-    final Claims claims = extractAllClaims( token );
-    return claimResolver.apply( claims );
-  }
+   private <T> T extractClaim(String token, Function <Claims, T> claimResolver) {
+      final Claims claims = extractAllClaims(token);
+      return claimResolver.apply(claims);
+   }
 
-  private Claims extractAllClaims(String token) {
-    return Jwts.parser()
-        .verifyWith( getSigningKey() )
-        .build()
-        .parseSignedClaims( token )
-        .getPayload();
-  }
+   private Claims extractAllClaims(String token) {
+      return Jwts.parser()
+         .verifyWith(getSigningKey())
+         .build()
+         .parseSignedClaims(token)
+         .getPayload();
+   }
 
-  public boolean validateToken(String token, UserDetails userDetails) {
-    try {
-      final String userName = extractEmail( token );
-      return userName.equals( userDetails.getUsername() ) && !isTokenExpired( token );
-    } catch ( JwtException e ) {
-      return false;
-    }
-  }
+   public boolean validateToken(String token, UserDetails userDetails) {
+      try {
+         final String userName = extractEmail(token);
+         return userName.equals(userDetails.getUsername()) && !isTokenExpired(token);
+      } catch (JwtException e) {
+         return false;
+      }
+   }
 
-  private boolean isTokenExpired(String token) {
-    return extractExpiration( token ).before( new Date() );
-  }
+   private boolean isTokenExpired(String token) {
+      return extractExpiration(token).before(new Date());
+   }
 
-  private Date extractExpiration(String token) {
-    return extractClaim( token, Claims::getExpiration );
-  }
+   private Date extractExpiration(String token) {
+      return extractClaim(token, Claims::getExpiration);
+   }
 
-  public long extractExpirationUnix(String token) {
-    return extractExpiration( token ).getTime() / 1000;
-  }
+   public long extractExpirationUnix(String token) {
+      return extractExpiration(token).getTime() / 1000;
+   }
 }

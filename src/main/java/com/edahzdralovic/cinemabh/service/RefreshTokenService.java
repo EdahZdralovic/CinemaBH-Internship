@@ -12,44 +12,44 @@ import java.util.Optional;
 
 @Service
 public class RefreshTokenService {
-    private final RefreshTokenRepository refreshTokenRepository;
-    private final JWTService jwtService;
+   private final RefreshTokenRepository refreshTokenRepository;
+   private final JWTService jwtService;
 
-    public RefreshTokenService(RefreshTokenRepository refreshTokenRepository,
-                               JWTService jwtService) {
-        this.refreshTokenRepository = refreshTokenRepository;
-        this.jwtService = jwtService;
-    }
+   public RefreshTokenService(RefreshTokenRepository refreshTokenRepository,
+                              JWTService jwtService) {
+      this.refreshTokenRepository = refreshTokenRepository;
+      this.jwtService = jwtService;
+   }
 
-    @Transactional
-    public RefreshToken createRefreshToken(User user) {
-        refreshTokenRepository.findByUser( user )
-                .ifPresent( refreshTokenRepository::delete );
+   @Transactional
+   public RefreshToken createRefreshToken(User user) {
+      refreshTokenRepository.findByUser(user)
+         .ifPresent(refreshTokenRepository::delete);
 
-        String tokenString = jwtService.generateRefreshToken( user.getEmail() );
-        RefreshToken refreshToken = new RefreshToken();
-        refreshToken.setUser( user );
-        refreshToken.setTokenHash( tokenString );
-        refreshToken.setCreatedAt( new Timestamp( System.currentTimeMillis() ) );
-        refreshToken.setExpiresAt( new Timestamp( System.currentTimeMillis() + 7 * 24 * 60 * 60 * 1000L ) ); // 7 days
+      String tokenString = jwtService.generateRefreshToken(user.getEmail());
+      RefreshToken refreshToken = new RefreshToken();
+      refreshToken.setUser(user);
+      refreshToken.setTokenHash(tokenString);
+      refreshToken.setCreatedAt(new Timestamp(System.currentTimeMillis()));
+      refreshToken.setExpiresAt(new Timestamp(System.currentTimeMillis() + 7 * 24 * 60 * 60 * 1000L)); // 7 days
 
-        return refreshTokenRepository.save( refreshToken );
-    }
+      return refreshTokenRepository.save(refreshToken);
+   }
 
-    public Optional < RefreshToken > findByToken(String token) {
-        return refreshTokenRepository.findByTokenHash( token );
-    }
+   public Optional <RefreshToken> findByToken(String token) {
+      return refreshTokenRepository.findByTokenHash(token);
+   }
 
-    public RefreshToken verifyExpiration(RefreshToken token) {
-        if ( token.getExpiresAt().before( new Timestamp( System.currentTimeMillis() ) ) ) {
-            refreshTokenRepository.delete( token );
-            throw new RuntimeException( "Session expired. Please log in again." );
-        }
-        return token;
-    }
+   public RefreshToken verifyExpiration(RefreshToken token) {
+      if (token.getExpiresAt().before(new Timestamp(System.currentTimeMillis()))) {
+         refreshTokenRepository.delete(token);
+         throw new RuntimeException("Session expired. Please log in again.");
+      }
+      return token;
+   }
 
-    @Transactional
-    public void deleteByUser(User user) {
-        refreshTokenRepository.deleteByUser( user );
-    }
+   @Transactional
+   public void deleteByUser(User user) {
+      refreshTokenRepository.deleteByUser(user);
+   }
 }

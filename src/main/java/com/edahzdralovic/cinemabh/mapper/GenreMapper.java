@@ -6,5 +6,5 @@ import org.mapstruct.Mapper;
 
 @Mapper (componentModel = "spring")
 public interface GenreMapper {
-    GenreDto toDto(Genre g);
+   GenreDto toDto(Genre g);
 }

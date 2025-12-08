@@ -7,37 +7,38 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
 import java.util.List;
 
 @RestController
 @RequestMapping ("/api/genres")
 @RequiredArgsConstructor
 public class GenreController {
-    private final GenreService genreService;
+   private final GenreService genreService;
 
-    @GetMapping
-    public List <GenreDto> getAll() {
-        return genreService.getAll();
-    }
+   @GetMapping
+   public List <GenreDto> getAll() {
+      return genreService.getAll();
+   }
 
-    @GetMapping ("/by-venues/upcoming")
-    public List <GenreDto> getGenresByVenues(@RequestParam (required = false) List <Long> venueIds) {
-        return genreService.getGenresByVenuesUpcoming(venueIds);
-    }
+   @GetMapping ("/by-venues/upcoming")
+   public List <GenreDto> getGenresByVenues(@RequestParam (required = false) List <Long> venueIds) {
+      return genreService.getGenresByVenuesUpcoming(venueIds);
+   }
 
-    @GetMapping("/by-day")
-    public List<GenreDto> getGenresByDay(
-            @RequestParam(required = false) String selectedDate,
-            @RequestParam(required = false) List<Long> venueIds,
-            @RequestParam(required = false) List<Long> cityIds,
-            @RequestParam(required = false) String projectionTimes
-    ) {
-        return genreService.getGenresByDay(
-                selectedDate,
-                venueIds,
-                cityIds,
-                projectionTimes
-        );
-    }
+   @GetMapping ("/by-day")
+   public List <GenreDto> getGenresByDay(
+      @RequestParam (required = false) String selectedDate,
+      @RequestParam (required = false) List <Long> venueIds,
+      @RequestParam (required = false) List <Long> cityIds,
+      @RequestParam (required = false) String projectionTimes
+   ) {
+      return genreService.getGenresByDay(
+         selectedDate,
+         venueIds,
+         cityIds,
+         projectionTimes
+      );
+   }
 }
 

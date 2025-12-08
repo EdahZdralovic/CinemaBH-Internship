@@ -17,28 +17,29 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class VenueService {
-    private final VenueRepository venueRepository;
-    private final VenueMapper venueMapper;
+   private final VenueRepository venueRepository;
+   private final VenueMapper venueMapper;
 
-    public PageImpl < VenueCardDto > getAllVenues(Pageable pageable) {
-        Page < Venue > venues = venueRepository.findAll( pageable );
-        List < VenueCardDto > dtoList = venues.stream()
-                .map( venueMapper::toVenueCardDto )
-                .toList();
+   public PageImpl <VenueCardDto> getAllVenues(Pageable pageable) {
+      Page <Venue> venues = venueRepository.findAll(pageable);
+      List <VenueCardDto> dtoList = venues.stream()
+         .map(venueMapper::toVenueCardDto)
+         .toList();
 
-        return new PageImpl <>( dtoList, venues.getPageable(), venues.getTotalElements() );
-    }
+      return new PageImpl <>(dtoList, venues.getPageable(), venues.getTotalElements());
+   }
 
-    public List < VenueDto > getAll(List < Long > cityIds) {
-        List < Venue > venues;
+   public List <VenueDto> getAll(List <Long> cityIds) {
+      List <Venue> venues;
 
-        if ( cityIds == null || cityIds.isEmpty() ) {
-            venues = venueRepository.findAllByOrderByNameAsc();
-        } else {
-            venues = venueRepository.findByLocation_IdIn( cityIds );
-        }
-        return venues.stream()
-                .map( venueMapper::toVenueDto )
-                .toList();
-    }
+      if (cityIds == null || cityIds.isEmpty()) {
+         venues = venueRepository.findAllByOrderByNameAsc();
+      }
+      else {
+         venues = venueRepository.findByLocation_IdIn(cityIds);
+      }
+      return venues.stream()
+         .map(venueMapper::toVenueDto)
+         .toList();
+   }
 }

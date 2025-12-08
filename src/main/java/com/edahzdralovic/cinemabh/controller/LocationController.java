@@ -13,10 +13,10 @@ import java.util.List;
 @RequestMapping ("/api/locations")
 @RequiredArgsConstructor
 public class LocationController {
-    private final LocationService locationService;
+   private final LocationService locationService;
 
-    @GetMapping
-    public List <LocationDto> getAllLocations() {
-        return locationService.getAll();
-    }
+   @GetMapping
+   public List <LocationDto> getAllLocations() {
+      return locationService.getAll();
+   }
 }

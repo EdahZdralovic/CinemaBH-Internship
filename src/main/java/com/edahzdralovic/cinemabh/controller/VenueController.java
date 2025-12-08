@@ -19,19 +19,19 @@ import java.util.List;
 @RequestMapping ("/api/venues")
 @RequiredArgsConstructor
 public class VenueController {
-    private final VenueService venueService;
+   private final VenueService venueService;
 
-    @GetMapping ("/pageable")
-    public PageImpl <VenueCardDto> getVenues(
-            @PageableDefault (page = 0, size = 4) Pageable pageable) {
-        return venueService.getAllVenues(pageable);
-    }
+   @GetMapping ("/pageable")
+   public PageImpl <VenueCardDto> getVenues(
+      @PageableDefault (page = 0, size = 4) Pageable pageable) {
+      return venueService.getAllVenues(pageable);
+   }
 
-    @GetMapping ("/all")
-    public List <VenueDto> getVenues(
-            @RequestParam (required = false) List <Long> cityId
-    ) {
-        return venueService.getAll(cityId);
-    }
+   @GetMapping ("/all")
+   public List <VenueDto> getVenues(
+      @RequestParam (required = false) List <Long> cityId
+   ) {
+      return venueService.getAll(cityId);
+   }
 
 }

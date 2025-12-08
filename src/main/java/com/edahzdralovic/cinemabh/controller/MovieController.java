@@ -19,69 +19,69 @@ import java.util.List;
 @RequestMapping ("/api/movies")
 @RequiredArgsConstructor
 public class MovieController {
-    private final MovieService movieService;
+   private final MovieService movieService;
 
-    @GetMapping ("/currently-showing")
-    public Page <MovieDto> getMoviesPlayingNow(
-            @ModelAttribute MovieFilterParams params,
-            @PageableDefault (
-                    page = 0,
-                    size = 4,
-                    sort = "projectionStart",
-                    direction = Sort.Direction.DESC
-            )
-            Pageable pageable
-    ) {
-        return movieService.getMoviesPlayingNow(params, pageable);
-    }
+   @GetMapping ("/currently-showing")
+   public Page <MovieDto> getMoviesPlayingNow(
+      @ModelAttribute MovieFilterParams params,
+      @PageableDefault (
+         page = 0,
+         size = 4,
+         sort = "projectionStart",
+         direction = Sort.Direction.DESC
+      )
+      Pageable pageable
+   ) {
+      return movieService.getMoviesPlayingNow(params, pageable);
+   }
 
-    @GetMapping ("/upcoming")
-    public Page <MovieDto> getMoviesComingSoon(
-            @ModelAttribute MovieFilterParams params,
-            @PageableDefault (
-                    page = 0,
-                    size = 4,
-                    sort = "projectionStart",
-                    direction = Sort.Direction.DESC
-            )
-            Pageable pageable
-    ) {
-        return movieService.getMoviesComingSoon(params, pageable);
-    }
+   @GetMapping ("/upcoming")
+   public Page <MovieDto> getMoviesComingSoon(
+      @ModelAttribute MovieFilterParams params,
+      @PageableDefault (
+         page = 0,
+         size = 4,
+         sort = "projectionStart",
+         direction = Sort.Direction.DESC
+      )
+      Pageable pageable
+   ) {
+      return movieService.getMoviesComingSoon(params, pageable);
+   }
 
-    @GetMapping ("/upcoming/filter")
-    public Page <MovieDto> getMoviesComingSoonWithFilters(
-            @RequestParam (required = false) List <Long> cityId,
-            @RequestParam (required = false) List <Long> venueId,
-            @RequestParam (required = false) List <Long> genreIds,
+   @GetMapping ("/upcoming/filter")
+   public Page <MovieDto> getMoviesComingSoonWithFilters(
+      @RequestParam (required = false) List <Long> cityId,
+      @RequestParam (required = false) List <Long> venueId,
+      @RequestParam (required = false) List <Long> genreIds,
 
-            @RequestParam (required = false)
-            @DateTimeFormat (iso = DateTimeFormat.ISO.DATE)
-            LocalDate fromDate,
+      @RequestParam (required = false)
+      @DateTimeFormat (iso = DateTimeFormat.ISO.DATE)
+      LocalDate fromDate,
 
-            @RequestParam (required = false)
-            @DateTimeFormat (iso = DateTimeFormat.ISO.DATE)
-            LocalDate toDate,
+      @RequestParam (required = false)
+      @DateTimeFormat (iso = DateTimeFormat.ISO.DATE)
+      LocalDate toDate,
 
-            @RequestParam (required = false)
-            String q,
+      @RequestParam (required = false)
+      String q,
 
-            @PageableDefault (
-                    size = 12,
-                    sort = "projectionEnd",
-                    direction = Sort.Direction.DESC
-            )
-            Pageable pageable
-    ) {
-        return movieService.getMoviesComingSoonWithFilters(
-                cityId,
-                venueId,
-                genreIds,
-                fromDate,
-                toDate,
-                q,
-                pageable
-        );
-    }
+      @PageableDefault (
+         size = 12,
+         sort = "projectionEnd",
+         direction = Sort.Direction.DESC
+      )
+      Pageable pageable
+   ) {
+      return movieService.getMoviesComingSoonWithFilters(
+         cityId,
+         venueId,
+         genreIds,
+         fromDate,
+         toDate,
+         q,
+         pageable
+      );
+   }
 }
 
