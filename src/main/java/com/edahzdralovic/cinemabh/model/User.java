@@ -8,24 +8,27 @@ import java.sql.Timestamp;
 
 @Data
 @Entity
-@Table (name = "users")
+@Table ( name = "users" )
 public class User {
-    @Id
-    @GeneratedValue (strategy = GenerationType.IDENTITY)
-    private Long id;
-    private String email;
-    private String street;
-    private String imageUrl;
-    private String passwordHash;
-    private String fullName;
-    private String phone;
-    private Timestamp createdAt;
-    private Timestamp updatedAt;
+  @Id
+  @GeneratedValue ( strategy = GenerationType.IDENTITY )
+  private Long id;
+  private String email;
+  private String street;
+  private String imageUrl;
+  private String passwordHash;
+  private String fullName;
+  private String phone;
+  private Timestamp createdAt;
+  private Timestamp updatedAt;
 
-    @ManyToOne
-    @JoinColumn (name = "location_id")
-    private Location location;
+  @Column ( nullable = false )
+  private boolean emailVerified = false;
 
-    @Enumerated (EnumType.STRING)
-    private UserRoleEnum role;
+  @ManyToOne
+  @JoinColumn ( name = "location_id" )
+  private Location location;
+
+  @Enumerated ( EnumType.STRING )
+  private UserRoleEnum role;
 }
