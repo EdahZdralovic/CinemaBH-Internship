@@ -10,13 +10,13 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping ("/api/locations")
+@RequestMapping("/api/locations")
 @RequiredArgsConstructor
-public class LocationController {
+public class LocationController{
    private final LocationService locationService;
 
    @GetMapping
-   public List <LocationDto> getAllLocations() {
+   public List <LocationDto> getAllLocations(){
       return locationService.getAll();
    }
 }

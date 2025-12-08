@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface VenueRepository extends JpaRepository <Venue, Long> {
+public interface VenueRepository extends JpaRepository <Venue, Long>{
    Page <Venue> findAll(Pageable pageable);
 
    List <Venue> findAllByOrderByNameAsc();

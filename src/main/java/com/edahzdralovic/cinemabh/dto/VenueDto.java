@@ -10,5 +10,5 @@ public record VenueDto(
    String coverImageUrl,
    LocationDto location,
    List <CinemaHallDto> halls
-) {
+){
 }

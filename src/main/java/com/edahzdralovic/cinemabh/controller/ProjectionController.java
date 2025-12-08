@@ -11,18 +11,18 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping ("/api/projections")
+@RequestMapping("/api/projections")
 @RequiredArgsConstructor
-public class ProjectionController {
+public class ProjectionController{
    private final ProjectionService projectionService;
 
-   @GetMapping ("/times")
+   @GetMapping("/times")
    public List <ProjectionDto> getProjectionTimes(
-      @RequestParam (required = false) List <Long> cityId,
-      @RequestParam (required = false) List <Long> venueId,
-      @RequestParam (required = false) List <Long> genreIds,
-      @RequestParam (required = false) String selectedDate
-   ) {
+      @RequestParam(required = false) List <Long> cityId,
+      @RequestParam(required = false) List <Long> venueId,
+      @RequestParam(required = false) List <Long> genreIds,
+      @RequestParam(required = false) String selectedDate
+   ){
       return projectionService.getProjectionsTime(
          cityId,
          venueId,

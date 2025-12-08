@@ -8,6 +8,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.Collections;
 
+import static com.edahzdralovic.cinemabh.util.StringConstants.COSTUMER;
+
 public class UserPrincipal implements UserDetails {
    private final User user;
 
@@ -17,9 +19,8 @@ public class UserPrincipal implements UserDetails {
 
    @Override
    public Collection <? extends GrantedAuthority> getAuthorities() {
-      return Collections.singleton(new SimpleGrantedAuthority("CUSTOMER"));
+      return Collections.singleton(new SimpleGrantedAuthority(COSTUMER));
    }
-
    @Override
    public String getPassword() {
       return user.getPasswordHash();

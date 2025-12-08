@@ -1,5 +1,6 @@
 package com.edahzdralovic.cinemabh.service;
 
+import com.edahzdralovic.cinemabh.exception.AuthException;
 import com.edahzdralovic.cinemabh.model.RefreshToken;
 import com.edahzdralovic.cinemabh.model.User;
 import com.edahzdralovic.cinemabh.repository.RefreshTokenRepository;
@@ -11,18 +12,18 @@ import java.sql.Timestamp;
 import java.util.Optional;
 
 @Service
-public class RefreshTokenService {
+public class RefreshTokenService{
    private final RefreshTokenRepository refreshTokenRepository;
    private final JWTService jwtService;
 
    public RefreshTokenService(RefreshTokenRepository refreshTokenRepository,
-                              JWTService jwtService) {
+                              JWTService jwtService){
       this.refreshTokenRepository = refreshTokenRepository;
       this.jwtService = jwtService;
    }
 
    @Transactional
-   public RefreshToken createRefreshToken(User user) {
+   public RefreshToken createRefreshToken(User user){
       refreshTokenRepository.findByUser(user)
          .ifPresent(refreshTokenRepository::delete);
 
@@ -36,20 +37,20 @@ public class RefreshTokenService {
       return refreshTokenRepository.save(refreshToken);
    }
 
-   public Optional <RefreshToken> findByToken(String token) {
+   public Optional <RefreshToken> findByToken(String token){
       return refreshTokenRepository.findByTokenHash(token);
    }
 
-   public RefreshToken verifyExpiration(RefreshToken token) {
-      if (token.getExpiresAt().before(new Timestamp(System.currentTimeMillis()))) {
+   public RefreshToken verifyExpiration(RefreshToken token){
+      if(token.getExpiresAt().before(new Timestamp(System.currentTimeMillis()))){
          refreshTokenRepository.delete(token);
-         throw new RuntimeException("Session expired. Please log in again.");
+         throw AuthException.sessionExpired();
       }
       return token;
    }
 
    @Transactional
-   public void deleteByUser(User user) {
+   public void deleteByUser(User user){
       refreshTokenRepository.deleteByUser(user);
    }
 }

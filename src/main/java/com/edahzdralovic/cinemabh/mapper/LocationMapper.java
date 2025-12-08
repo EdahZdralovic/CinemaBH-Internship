@@ -5,9 +5,9 @@ import com.edahzdralovic.cinemabh.model.Location;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
-@Mapper (componentModel = "spring")
-public interface LocationMapper {
+@Mapper(componentModel = "spring")
+public interface LocationMapper{
 
-   @Mapping (source = "city", target = "name")
+   @Mapping(source = "city", target = "name")
    LocationDto toDto(Location l);
 }

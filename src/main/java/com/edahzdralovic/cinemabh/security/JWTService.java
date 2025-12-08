@@ -16,6 +16,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 
+import static com.edahzdralovic.cinemabh.util.StringConstants.*;
+
 @Service
 public class JWTService {
    private static final long ACCESS_TOKEN_VALIDITY = 10 * 60 * 1000;
@@ -30,7 +32,7 @@ public class JWTService {
 
    public String generateAccessToken(String email) {
       Map <String, Object> claims = new HashMap <>();
-      claims.put("type", "access");
+      claims.put(TYPE, ACCESS);
       return Jwts.builder()
          .claims()
          .add(claims)
@@ -44,7 +46,7 @@ public class JWTService {
 
    public String generateRefreshToken(String email) {
       Map <String, Object> claims = new HashMap <>();
-      claims.put("type", "refresh");
+      claims.put(TYPE, REFRESH);
       return Jwts.builder()
          .claims()
          .add(claims)

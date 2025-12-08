@@ -12,14 +12,14 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDate;
 
 @Repository
-public interface MovieRepository extends JpaRepository <Movie, Long>, JpaSpecificationExecutor <Movie> {
-   @EntityGraph (attributePaths = {"movieGenres", "movieGenres.genre"})
+public interface MovieRepository extends JpaRepository <Movie, Long>, JpaSpecificationExecutor <Movie>{
+   @EntityGraph(attributePaths = {"movieGenres", "movieGenres.genre"})
    Page <Movie> findByProjectionStartBeforeAndProjectionEndAfter(LocalDate date1, LocalDate date2, Pageable pageable);
 
-   @EntityGraph (attributePaths = {"movieGenres", "movieGenres.genre"})
+   @EntityGraph(attributePaths = {"movieGenres", "movieGenres.genre"})
    Page <Movie> findByProjectionStartAfter(LocalDate date1, Pageable pageable);
 
-   @EntityGraph (attributePaths = {"projection"})
+   @EntityGraph(attributePaths = {"projection"})
    Page <Movie> findAll(Specification <Movie> spec, Pageable pageable);
 }
 

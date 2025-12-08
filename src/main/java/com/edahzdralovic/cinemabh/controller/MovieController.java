@@ -16,63 +16,63 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping ("/api/movies")
+@RequestMapping("/api/movies")
 @RequiredArgsConstructor
-public class MovieController {
+public class MovieController{
    private final MovieService movieService;
 
-   @GetMapping ("/currently-showing")
+   @GetMapping("/currently-showing")
    public Page <MovieDto> getMoviesPlayingNow(
       @ModelAttribute MovieFilterParams params,
-      @PageableDefault (
+      @PageableDefault(
          page = 0,
          size = 4,
          sort = "projectionStart",
          direction = Sort.Direction.DESC
       )
       Pageable pageable
-   ) {
+   ){
       return movieService.getMoviesPlayingNow(params, pageable);
    }
 
-   @GetMapping ("/upcoming")
+   @GetMapping("/upcoming")
    public Page <MovieDto> getMoviesComingSoon(
       @ModelAttribute MovieFilterParams params,
-      @PageableDefault (
+      @PageableDefault(
          page = 0,
          size = 4,
          sort = "projectionStart",
          direction = Sort.Direction.DESC
       )
       Pageable pageable
-   ) {
+   ){
       return movieService.getMoviesComingSoon(params, pageable);
    }
 
-   @GetMapping ("/upcoming/filter")
+   @GetMapping("/upcoming/filter")
    public Page <MovieDto> getMoviesComingSoonWithFilters(
-      @RequestParam (required = false) List <Long> cityId,
-      @RequestParam (required = false) List <Long> venueId,
-      @RequestParam (required = false) List <Long> genreIds,
+      @RequestParam(required = false) List <Long> cityId,
+      @RequestParam(required = false) List <Long> venueId,
+      @RequestParam(required = false) List <Long> genreIds,
 
-      @RequestParam (required = false)
-      @DateTimeFormat (iso = DateTimeFormat.ISO.DATE)
+      @RequestParam(required = false)
+      @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
       LocalDate fromDate,
 
-      @RequestParam (required = false)
-      @DateTimeFormat (iso = DateTimeFormat.ISO.DATE)
+      @RequestParam(required = false)
+      @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
       LocalDate toDate,
 
-      @RequestParam (required = false)
+      @RequestParam(required = false)
       String q,
 
-      @PageableDefault (
+      @PageableDefault(
          size = 12,
          sort = "projectionEnd",
          direction = Sort.Direction.DESC
       )
       Pageable pageable
-   ) {
+   ){
       return movieService.getMoviesComingSoonWithFilters(
          cityId,
          venueId,

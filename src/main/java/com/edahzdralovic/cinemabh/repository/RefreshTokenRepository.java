@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface RefreshTokenRepository extends JpaRepository <RefreshToken, Long> {
+public interface RefreshTokenRepository extends JpaRepository <RefreshToken, Long>{
    Optional <RefreshToken> findByTokenHash(String tokenHash);
 
    Optional <RefreshToken> findByUser(User user);

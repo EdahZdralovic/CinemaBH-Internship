@@ -19,12 +19,12 @@ import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
-public class MovieService {
+public class MovieService{
    private final MovieRepository movieRepository;
    private final MovieMapper movieMapper;
 
-   public PageImpl <MovieDto> getMoviesPlayingNow(MovieFilterParams params, Pageable pageable) {
-      if (params.isEmpty()) {
+   public PageImpl <MovieDto> getMoviesPlayingNow(MovieFilterParams params, Pageable pageable){
+      if(params.isEmpty()){
          Page <Movie> movies =
             movieRepository.findByProjectionStartBeforeAndProjectionEndAfter(LocalDate.now().plusDays(1),
                LocalDate.now(), pageable);
@@ -34,7 +34,7 @@ public class MovieService {
 
          return new PageImpl <>(dtoList, movies.getPageable(), movies.getTotalElements());
       }
-      else {
+      else{
          String search = (params.q() == null || params.q().isBlank()) ? "" : params.q();
          Set <Long> genreIds = params.genreIds();
          LocalDate selectedDate = params.selectedDate();
@@ -59,8 +59,8 @@ public class MovieService {
       }
    }
 
-   public PageImpl <MovieDto> getMoviesComingSoon(MovieFilterParams params, Pageable pageable) {
-      if (params.isEmpty()) {
+   public PageImpl <MovieDto> getMoviesComingSoon(MovieFilterParams params, Pageable pageable){
+      if(params.isEmpty()){
          Page <Movie> movies = movieRepository.findByProjectionStartAfter(LocalDate.now(), pageable);
          List <MovieDto> dtoList = movies.stream()
             .map(movie -> movieMapper.toDto(movie, null))
@@ -90,7 +90,7 @@ public class MovieService {
    }
 
    //HELPERS FROM HERE TO BOTTOM
-   private Set <Long> normalize(List <Long> list) {
+   private Set <Long> normalize(List <Long> list){
       return (list == null || list.isEmpty())
          ? null
          : new HashSet <>(list);
@@ -103,7 +103,7 @@ public class MovieService {
       LocalDate fromDate,
       LocalDate toDate,
       String q
-   ) {
+   ){
       return new MovieFilterParams(
          normalize(cityId),
          normalize(venueId),
@@ -124,7 +124,7 @@ public class MovieService {
       LocalDate toDate,
       String q,
       Pageable pageable
-   ) {
+   ){
       MovieFilterParams params = buildFilterParams(
          cityId,
          venueId,

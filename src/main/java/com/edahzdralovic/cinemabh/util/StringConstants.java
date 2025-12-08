@@ -1,0 +1,29 @@
+package com.edahzdralovic.cinemabh.util;
+
+
+import lombok.RequiredArgsConstructor;
+
+
+@RequiredArgsConstructor
+public final class StringConstants{
+   public static final String ERROR_INTERNAL = "Internal Server Error";
+   public static final String INVALID_CREDENTIALS = "Invalid Credentials";
+   public static final String USER_ALREADY_EXISTS = "User already exists";
+   public static final String EMAIL_NOT_VERIFIED = "Email is not verified";
+   public static final String USER_NOT_FOUND = "User not found";
+   public static final String UNAUTHORIZED = "Invalid user or password";
+   public static final String UNEXPECTED_ERROR = "Unexpected error";
+   public static final String TIMESTAMP = "timestamp";
+   public static final String ERROR = "error";
+   public static final String MESSAGE = "message";
+   public static final String AUTHORIZATION = "Authorization";
+   public static final String BEARER = "Bearer ";
+   public static final String ACCESS = "access";
+   public static final String REFRESH = "refresh";
+   public static final String AUTH_URL = "/api/auth";
+   public static final String TYPE = "type";
+   public static final String COSTUMER = "COSTUMER";
+   public static final String INVALID_REFRESH_TOKEN = "Invalid refresh token";
+   public static final String SESSION_EXPIRED = "Session expired";
+
+}

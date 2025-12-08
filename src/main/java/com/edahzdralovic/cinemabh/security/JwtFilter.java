@@ -15,6 +15,9 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
+import static com.edahzdralovic.cinemabh.util.StringConstants.AUTHORIZATION;
+import static com.edahzdralovic.cinemabh.util.StringConstants.BEARER;
+
 @Component
 public class JwtFilter extends OncePerRequestFilter {
    private final JWTService jwtService;
@@ -35,11 +38,11 @@ public class JwtFilter extends OncePerRequestFilter {
          filterChain.doFilter(request, response);
          return;
       }
-      String authHeader = request.getHeader("Authorization");
+      String authHeader = request.getHeader(AUTHORIZATION);
       String authToken = null;
       String authUser = null;
 
-      if (authHeader != null && authHeader.startsWith("Bearer ")) {
+      if (authHeader != null && authHeader.startsWith(BEARER)) {
          authToken = authHeader.substring(7);
          try {
             authUser = jwtService.extractEmail(authToken);

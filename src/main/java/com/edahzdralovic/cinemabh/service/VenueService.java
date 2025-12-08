@@ -16,11 +16,11 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class VenueService {
+public class VenueService{
    private final VenueRepository venueRepository;
    private final VenueMapper venueMapper;
 
-   public PageImpl <VenueCardDto> getAllVenues(Pageable pageable) {
+   public PageImpl <VenueCardDto> getAllVenues(Pageable pageable){
       Page <Venue> venues = venueRepository.findAll(pageable);
       List <VenueCardDto> dtoList = venues.stream()
          .map(venueMapper::toVenueCardDto)
@@ -29,13 +29,13 @@ public class VenueService {
       return new PageImpl <>(dtoList, venues.getPageable(), venues.getTotalElements());
    }
 
-   public List <VenueDto> getAll(List <Long> cityIds) {
+   public List <VenueDto> getAll(List <Long> cityIds){
       List <Venue> venues;
 
-      if (cityIds == null || cityIds.isEmpty()) {
+      if(cityIds == null || cityIds.isEmpty()){
          venues = venueRepository.findAllByOrderByNameAsc();
       }
-      else {
+      else{
          venues = venueRepository.findByLocation_IdIn(cityIds);
       }
       return venues.stream()

@@ -4,47 +4,39 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
 import java.util.Map;
 
+import static com.edahzdralovic.cinemabh.util.StringConstants.*;
+
 @RestControllerAdvice
-public class GlobalExceptionHandler {
+public class GlobalExceptionHandler{
 
-   @ExceptionHandler (InvalidCredentialsException.class)
-   public ResponseEntity <?> handleInvalidCredentials(
-      InvalidCredentialsException ex
-   ) {
-      return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+   @ExceptionHandler(ResponseStatusException.class)
+   public ResponseEntity <?> handleHttpExceptions(ResponseStatusException ex){
+
+      return ResponseEntity.status(ex.getStatusCode())
          .body(Map.of(
-            "timestamp", Instant.now(),
-            "error", "Unauthorized",
-            "message", ex.getMessage()
+            TIMESTAMP, Instant.now(),
+            ERROR, ex.getStatusCode().toString(),
+            MESSAGE, ex.getReason()
          ));
    }
 
-   @ExceptionHandler (UserAlreadyExistsException.class)
-   public ResponseEntity <?> handleUserExists(
-      UserAlreadyExistsException ex
-   ) {
-      return ResponseEntity.status(HttpStatus.CONFLICT)
-         .body(Map.of(
-            "timestamp", Instant.now(),
-            "error", "Conflict",
-            "message", ex.getMessage()
-         ));
-   }
+   @ExceptionHandler(Exception.class)
+   public ResponseEntity <?> handleUnknownErrors(Exception ex){
 
-   @ExceptionHandler (AuthException.class)
-   public ResponseEntity <?> handleAuthError(
-      AuthException ex
-   ) {
-      return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+      ex.printStackTrace();
+
+      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
          .body(Map.of(
-            "timestamp", Instant.now(),
-            "error", "Bad request",
-            "message", ex.getMessage()
+            TIMESTAMP, Instant.now(),
+            ERROR, ERROR_INTERNAL,
+            MESSAGE, UNEXPECTED_ERROR
          ));
    }
 }
+
 

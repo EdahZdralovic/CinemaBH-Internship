@@ -15,31 +15,31 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping ("/api/auth")
+@RequestMapping("/api/auth")
 @RequiredArgsConstructor
-public class AuthController {
+public class AuthController{
    private final AuthService authService;
    private final UserRepository userRepository;
 
 
-   @PostMapping ("/register")
-   public ResponseEntity <UserResponseDto> register(@RequestBody AuthRequestDto request) {
+   @PostMapping("/register")
+   public ResponseEntity <UserResponseDto> register(@RequestBody AuthRequestDto request){
       return ResponseEntity.ok(authService.register(request));
    }
 
-   @PostMapping ("/login")
-   public ResponseEntity <AuthResponse> login(@RequestBody AuthRequestDto request) {
+   @PostMapping("/login")
+   public ResponseEntity <AuthResponse> login(@RequestBody AuthRequestDto request){
       return ResponseEntity.ok(authService.login(request));
    }
 
-   @PostMapping ("/refresh")
-   public ResponseEntity <AuthResponse> refresh(@RequestBody RefreshTokenRequest request) {
+   @PostMapping("/refresh")
+   public ResponseEntity <AuthResponse> refresh(@RequestBody RefreshTokenRequest request){
       return ResponseEntity.ok(authService.refreshToken(request.refreshToken()));
    }
 
-   @PostMapping ("/logout")
-   public ResponseEntity <String> logout(Authentication authentication) {
-      if (authentication != null) {
+   @PostMapping("/logout")
+   public ResponseEntity <String> logout(Authentication authentication){
+      if(authentication != null){
          authService.logout(authentication.getName());
       }
       return ResponseEntity.ok("Logged out successfully");

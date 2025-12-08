@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
-public class ProjectionService {
+public class ProjectionService{
    private final ProjectionRepository projectionRepository;
    private final ProjectionMapper projectionMapper;
 
@@ -24,7 +24,7 @@ public class ProjectionService {
       List <Long> venueIds,
       List <Long> genreIds,
       String selectedDate
-   ) {
+   ){
       LocalDate sd = parseDate(selectedDate);
       var spec = ProjectionSpecifications.filtered(
          cityIds,
@@ -50,8 +50,8 @@ public class ProjectionService {
    }
 
    //helpers from here to bottom
-   private LocalDate parseDate(String value) {
-      if (value == null || value.isBlank()) return null;
+   private LocalDate parseDate(String value){
+      if(value == null || value.isBlank()) return null;
       return LocalDate.parse(value.trim());
    }
 }

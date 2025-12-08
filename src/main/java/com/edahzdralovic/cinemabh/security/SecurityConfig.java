@@ -1,5 +1,6 @@
 package com.edahzdralovic.cinemabh.security;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -25,6 +26,10 @@ import java.util.Arrays;
 public class SecurityConfig {
    private final UserDetailsService userDetailsService;
    private final JwtFilter jwtFilter;
+   @Value ("${FRONT_BASE_URL}")
+   private String FRONT_BASE_URL;
+   @Value ("${FRONT_DEV_URL}")
+   private String FRONT_DEV_URL;
 
    public SecurityConfig(UserDetailsService userDetailsService,
                          JwtFilter jwtFilter) {
@@ -56,9 +61,8 @@ public class SecurityConfig {
    @Bean
    public CorsConfigurationSource corsConfigurationSource() {
       CorsConfiguration configuration = new CorsConfiguration();
-      configuration.setAllowedOrigins(Arrays.asList("http://localhost:3000", "http://localhost:5173", "http" +
-         "://localhost:4200"));
-      configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+      configuration.setAllowedOrigins(Arrays.asList(FRONT_DEV_URL, FRONT_BASE_URL));
+      configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
       configuration.setAllowedHeaders(Arrays.asList("*"));
       configuration.setAllowCredentials(true);
       UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

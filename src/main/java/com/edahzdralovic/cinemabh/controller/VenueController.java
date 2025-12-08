@@ -16,21 +16,21 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping ("/api/venues")
+@RequestMapping("/api/venues")
 @RequiredArgsConstructor
-public class VenueController {
+public class VenueController{
    private final VenueService venueService;
 
-   @GetMapping ("/pageable")
+   @GetMapping("/pageable")
    public PageImpl <VenueCardDto> getVenues(
-      @PageableDefault (page = 0, size = 4) Pageable pageable) {
+      @PageableDefault(page = 0, size = 4) Pageable pageable){
       return venueService.getAllVenues(pageable);
    }
 
-   @GetMapping ("/all")
+   @GetMapping("/all")
    public List <VenueDto> getVenues(
-      @RequestParam (required = false) List <Long> cityId
-   ) {
+      @RequestParam(required = false) List <Long> cityId
+   ){
       return venueService.getAll(cityId);
    }
 

@@ -7,6 +7,6 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface ProjectionRepository extends JpaRepository <Projection, Long>, JpaSpecificationExecutor <Projection> {
+public interface ProjectionRepository extends JpaRepository <Projection, Long>, JpaSpecificationExecutor <Projection>{
 }
 

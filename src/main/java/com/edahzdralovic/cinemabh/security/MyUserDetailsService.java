@@ -1,5 +1,6 @@
 package com.edahzdralovic.cinemabh.security;
 
+import com.edahzdralovic.cinemabh.exception.AuthException;
 import com.edahzdralovic.cinemabh.model.User;
 import com.edahzdralovic.cinemabh.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -18,8 +19,7 @@ public class MyUserDetailsService implements UserDetailsService {
       throws UsernameNotFoundException {
       User user = userRepository.findByEmail(email);
       if (user == null) {
-         System.out.println("User Not Found");
-         throw new UsernameNotFoundException("user not found");
+         throw AuthException.userNotFound();
       }
       return new UserPrincipal(user);
    }

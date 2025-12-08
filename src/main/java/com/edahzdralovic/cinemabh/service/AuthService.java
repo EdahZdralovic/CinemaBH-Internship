@@ -3,8 +3,7 @@ package com.edahzdralovic.cinemabh.service;
 import com.edahzdralovic.cinemabh.dto.AuthRequestDto;
 import com.edahzdralovic.cinemabh.dto.AuthResponse;
 import com.edahzdralovic.cinemabh.dto.UserResponseDto;
-import com.edahzdralovic.cinemabh.exception.InvalidCredentialsException;
-import com.edahzdralovic.cinemabh.exception.UserAlreadyExistsException;
+import com.edahzdralovic.cinemabh.exception.AuthException;
 import com.edahzdralovic.cinemabh.model.RefreshToken;
 import com.edahzdralovic.cinemabh.model.User;
 import com.edahzdralovic.cinemabh.model.enums.UserRoleEnum;
@@ -20,16 +19,16 @@ import java.sql.Timestamp;
 
 @Service
 @RequiredArgsConstructor
-public class AuthService {
+public class AuthService{
    private final UserRepository userRepository;
    private final JWTService jwtService;
    private final AuthenticationManager authenticationManager;
    private final RefreshTokenService refreshTokenService;
    private final BCryptPasswordEncoder passwordEncoder;
 
-   public UserResponseDto register(AuthRequestDto request) {
-      if (userRepository.findByEmail(request.email()) != null) {
-         throw new UserAlreadyExistsException(request.email());
+   public UserResponseDto register(AuthRequestDto request){
+      if(userRepository.findByEmail(request.email()) != null){
+         throw AuthException.userAlreadyExists();
       }
       User user = new User();
       String fullName = request.email().substring(0, request.email().indexOf("@"));
@@ -44,45 +43,46 @@ public class AuthService {
       return new UserResponseDto(saved.getEmail());
    }
 
-   public AuthResponse login(AuthRequestDto request) {
-      try {
+   public AuthResponse login(AuthRequestDto request){
+      try{
          authenticationManager.authenticate(
             new UsernamePasswordAuthenticationToken(request.email(), request.password())
          );
-      } catch (Exception e) {
-         throw new InvalidCredentialsException();
+      } catch(Exception e){
+         throw AuthException.invalidCredentials();
       }
-
       User user = userRepository.findByEmail(request.email());
       String accessToken = jwtService.generateAccessToken(user.getEmail());
       RefreshToken refreshToken = refreshTokenService.createRefreshToken(user);
-      long expiresAt = jwtService.extractExpirationUnix(accessToken);
+
+      if(!passwordEncoder.matches(request.password(), user.getPasswordHash())){
+         throw AuthException.invalidCredentials();
+      }
+
       return new AuthResponse(
          accessToken,
-         refreshToken.getTokenHash(),
-         expiresAt
+         refreshToken.getTokenHash()
       );
    }
 
-   public AuthResponse refreshToken(String refreshTokenString) {
+   public AuthResponse refreshToken(String refreshTokenString){
       return refreshTokenService.findByToken(refreshTokenString)
          .map(refreshTokenService::verifyExpiration)
          .map(RefreshToken::getUser)
          .map(user -> {
             String accessToken = jwtService.generateAccessToken(user.getEmail());
-            long expiresAt = jwtService.extractExpirationUnix(accessToken);
+
             return new AuthResponse(
                accessToken,
-               refreshTokenString,
-               expiresAt
+               refreshTokenString
             );
          })
-         .orElseThrow(() -> new RuntimeException("Invalid refresh token"));
+         .orElseThrow(AuthException::sessionExpired);
    }
 
-   public void logout(String email) {
+   public void logout(String email){
       User user = userRepository.findByEmail(email);
-      if (user != null) {
+      if(user != null){
          refreshTokenService.deleteByUser(user);
       }
    }

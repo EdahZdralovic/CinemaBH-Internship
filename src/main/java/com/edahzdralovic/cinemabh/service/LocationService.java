@@ -11,11 +11,11 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class LocationService {
+public class LocationService{
    private final LocationRepository locationRepository;
    private final LocationMapper locationMapper;
 
-   public List <LocationDto> getAll() {
+   public List <LocationDto> getAll(){
       return locationRepository.findAllByOrderByCityAsc()
          .stream().map(locationMapper::toDto).toList();
    }
