@@ -5,6 +5,7 @@ import com.edahzdralovic.cinemabh.dto.AuthResponse;
 import com.edahzdralovic.cinemabh.dto.ResetPasswordDto;
 import com.edahzdralovic.cinemabh.dto.UserResponseDto;
 import com.edahzdralovic.cinemabh.exception.AuthException;
+import com.edahzdralovic.cinemabh.exception.AuthException;
 import com.edahzdralovic.cinemabh.exception.InvalidCredentialsException;
 import com.edahzdralovic.cinemabh.exception.UserAlreadyExistsException;
 import com.edahzdralovic.cinemabh.model.RefreshToken;
@@ -31,63 +32,59 @@ public class AuthService {
   private final BCryptPasswordEncoder passwordEncoder;
   private final VerificationService verificationService;
 
-  public UserResponseDto register(AuthRequestDto request) {
+   public UserResponseDto register(AuthRequestDto request){
+      if(userRepository.findByEmail(request.email()) != null){
+         throw AuthException.userAlreadyExists();
+      }
+      User user = new User();
+      String fullName = request.email().substring(0, request.email().indexOf("@"));
 
-    if ( userRepository.findByEmail( request.email() ) != null )
-      throw new UserAlreadyExistsException( request.email() );
+      user.setEmail(request.email());
+      user.setFullName(fullName);
+      user.setPasswordHash(passwordEncoder.encode(request.password()));
+      user.setRole(UserRoleEnum.CUSTOMER);
+      user.setCreatedAt(new Timestamp(System.currentTimeMillis()));
+      user.setUpdatedAt(new Timestamp(System.currentTimeMillis()));
+      User saved = userRepository.save(user);
+      return new UserResponseDto(saved.getEmail());
+   }
 
-    User user = new User();
-    String fullName = request.email().substring( 0, request.email().indexOf( "@" ) );
-    user.setEmail( request.email() );
-    user.setFullName( fullName );
-    user.setPasswordHash( passwordEncoder.encode( request.password() ) );
-    user.setRole( UserRoleEnum.CUSTOMER );
-    user.setEmailVerified( false );
-    user.setCreatedAt( new Timestamp( System.currentTimeMillis() ) );
-    user.setUpdatedAt( new Timestamp( System.currentTimeMillis() ) );
-    User saved = userRepository.save( user );
-    verificationService.generate( user, VerificationType.EMAIL_VERIFY );
+   public AuthResponse login(AuthRequestDto request){
+      try{
+         authenticationManager.authenticate(
+            new UsernamePasswordAuthenticationToken(request.email(), request.password())
+         );
+      } catch(Exception e){
+         throw AuthException.invalidCredentials();
+      }
+      User user = userRepository.findByEmail(request.email());
+      String accessToken = jwtService.generateAccessToken(user.getEmail());
+      RefreshToken refreshToken = refreshTokenService.createRefreshToken(user);
 
-    return new UserResponseDto( saved.getEmail() );
-  }
+      if(!passwordEncoder.matches(request.password(), user.getPasswordHash())){
+         throw AuthException.invalidCredentials();
+      }
 
-  public AuthResponse login(AuthRequestDto request) {
-    User user = userRepository.findByEmail( request.email() );
+      return new AuthResponse(
+         accessToken,
+         refreshToken.getTokenHash()
+      );
+   }
 
-    if(user == null)
-      throw new InvalidCredentialsException();
+   public AuthResponse refreshToken(String refreshTokenString){
+      return refreshTokenService.findByToken(refreshTokenString)
+         .map(refreshTokenService::verifyExpiration)
+         .map(RefreshToken::getUser)
+         .map(user -> {
+            String accessToken = jwtService.generateAccessToken(user.getEmail());
 
-    if(!passwordEncoder.matches(request.password(), user.getPasswordHash()))
-      throw new InvalidCredentialsException();
-
-    if(!user.isEmailVerified())
-      throw new AuthException("EMAIL_NOT_VERIFIED");
-
-    String accessToken = jwtService.generateAccessToken( user.getEmail() );
-    RefreshToken refreshToken = refreshTokenService.createRefreshToken( user );
-    long expiresAt = jwtService.extractExpirationUnix( accessToken );
-    return new AuthResponse(
-        accessToken,
-        refreshToken.getTokenHash(),
-        expiresAt
-    );
-  }
-
-  public AuthResponse refreshToken(String refreshTokenString) {
-    return refreshTokenService.findByToken( refreshTokenString )
-        .map( refreshTokenService::verifyExpiration )
-        .map( RefreshToken::getUser )
-        .map( user -> {
-          String accessToken = jwtService.generateAccessToken( user.getEmail() );
-          long expiresAt = jwtService.extractExpirationUnix( accessToken );
-          return new AuthResponse(
-              accessToken,
-              refreshTokenString,
-              expiresAt
-          );
-        } )
-        .orElseThrow( () -> new RuntimeException( "Invalid refresh token" ) );
-  }
+            return new AuthResponse(
+               accessToken,
+               refreshTokenString
+            );
+         })
+         .orElseThrow(AuthException::sessionExpired);
+   }
 
   public void logout(String email) {
     User user = userRepository.findByEmail( email );

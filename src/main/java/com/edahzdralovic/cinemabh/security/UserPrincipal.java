@@ -8,32 +8,33 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.Collections;
 
+import static com.edahzdralovic.cinemabh.util.StringConstants.COSTUMER;
+
 public class UserPrincipal implements UserDetails {
-  private final User user;
+   private final User user;
 
-  public UserPrincipal(User user) {
-    this.user = user;
-  }
+   public UserPrincipal(User user) {
+      this.user = user;
+   }
 
-  @Override
-  public Collection < ? extends GrantedAuthority > getAuthorities() {
-    return Collections.singleton( new SimpleGrantedAuthority( "CUSTOMER" ) );
-  }
+   @Override
+   public Collection <? extends GrantedAuthority> getAuthorities() {
+      return Collections.singleton(new SimpleGrantedAuthority(COSTUMER));
+   }
+   @Override
+   public String getPassword() {
+      return user.getPasswordHash();
+   }
 
-  @Override
-  public String getPassword() {
-    return user.getPasswordHash();
-  }
+   @Override
+   public String getUsername() {
+      return user.getEmail();
+   }
 
-  @Override
-  public String getUsername() {
-    return user.getEmail();
-  }
-
-  @Override
-  public boolean isAccountNonExpired() {
-    return true;
-  }
+   @Override
+   public boolean isAccountNonExpired() {
+      return true;
+   }
 
   @Override
   public boolean isEnabled() {return user.isEmailVerified();}
@@ -43,9 +44,8 @@ public class UserPrincipal implements UserDetails {
     return true;
   }
 
-  @Override
-  public boolean isCredentialsNonExpired() {
-    return true;
-  }
-
+   @Override
+   public boolean isCredentialsNonExpired() {
+      return true;
+   }
 }
