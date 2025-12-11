@@ -28,7 +28,7 @@ public class VerificationService {
 
    private final PasswordResetRepository repo;
    private final BCryptPasswordEncoder encoder;
-   private final EmailService emailService;   // ← KORISTIMO SAMO RESEND
+   private final EmailService emailService;
    private final JWTService jwtService;
    private final RefreshTokenService refreshTokenService;
    private final UserRepository userRepository;
