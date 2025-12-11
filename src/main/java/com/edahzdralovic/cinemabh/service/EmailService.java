@@ -22,11 +22,11 @@ public class EmailService {
         : "Reset your password";
 
     String message = type == VerificationType.EMAIL_VERIFY
-        ? " Welcome to Cinebh. Your verification code is: " + code
-        : "Your password reset code is: " + code;
+        ? " Welcome to Cinebh. Your verification code is: " + code + ". Code is valid for next 10 minutes."
+        : "Your password reset code is: " + code + ". Code is valid for next 10 minutes.";
 
     SimpleMailMessage mail = new SimpleMailMessage();
-    mail.setFrom("CinemaBH <donotreply.cinebh@gmail.com>");
+    mail.setFrom("Cinebh <donotreply.cinebh@gmail.com>");
     mail.setTo(to);
     mail.setSubject(subject);
     mail.setText(message);

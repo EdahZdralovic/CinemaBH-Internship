@@ -1,6 +1,6 @@
 package com.edahzdralovic.cinemabh.service;
 
-import com.edahzdralovic.cinemabh.exception.AuthException;
+import com.edahzdralovic.cinemabh.exception.unauthorized.SessionExpiredException;
 import com.edahzdralovic.cinemabh.model.RefreshToken;
 import com.edahzdralovic.cinemabh.model.User;
 import com.edahzdralovic.cinemabh.repository.RefreshTokenRepository;
@@ -44,7 +44,7 @@ public class RefreshTokenService{
    public RefreshToken verifyExpiration(RefreshToken token){
       if(token.getExpiresAt().before(new Timestamp(System.currentTimeMillis()))){
          refreshTokenRepository.delete(token);
-         throw AuthException.sessionExpired();
+         throw new SessionExpiredException();
       }
       return token;
    }
