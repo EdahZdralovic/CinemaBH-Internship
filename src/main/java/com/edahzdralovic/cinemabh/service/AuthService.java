@@ -51,12 +51,8 @@ public class AuthService{
    public AuthResponse login(AuthRequestDto request){
       User user = userRepository.findByEmail(request.email());
 
-      if (user == null || !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
-         try{
-            throw new InvalidCredentialsException();
-         } catch(InvalidCredentialsException e){
-            throw new RuntimeException(e);
-         }
+      if(user == null || !passwordEncoder.matches(request.password(), user.getPasswordHash())){
+         throw new InvalidCredentialsException();
       }
 
       if(!user.isEmailVerified()){
@@ -64,12 +60,9 @@ public class AuthService{
       }
 
       if(!passwordEncoder.matches(request.password(), user.getPasswordHash())){
-         try{
-            throw new InvalidCredentialsException();
-         } catch(InvalidCredentialsException e){
-            throw new RuntimeException(e);
-         }
+         throw new InvalidCredentialsException();
       }
+
       String accessToken = jwtService.generateAccessToken(user.getEmail());
       RefreshToken refreshToken = refreshTokenService.createRefreshToken(user);
 
