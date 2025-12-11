@@ -2,37 +2,47 @@ package com.edahzdralovic.cinemabh.service;
 
 import com.edahzdralovic.cinemabh.model.enums.VerificationType;
 import lombok.RequiredArgsConstructor;
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
+
+import java.util.Map;
 
 @Service
-@RequiredArgsConstructor
 public class EmailService {
-  private final JavaMailSender mailSender;
 
-  public void send(
-      String to,
-      String code,
-      VerificationType type
-  ) {
+   private final WebClient webClient;
 
-    String subject = type == VerificationType.EMAIL_VERIFY
-        ? "Verify your email"
-        : "Reset your password";
+   public EmailService(@Value("${RESEND_API_KEY}") String apiKey) {
+      this.webClient = WebClient.builder()
+         .baseUrl("https://api.resend.com")
+         .defaultHeader("Authorization", "Bearer " + apiKey)
+         .defaultHeader("Content-Type", "application/json")
+         .build();
+   }
 
-    String message = type == VerificationType.EMAIL_VERIFY
-        ? " Welcome to Cinebh. Your verification code is: " + code + ". Code is valid for next 10 minutes."
-        : "Your password reset code is: " + code + ". Code is valid for next 10 minutes.";
+   public void send(String to, String code, VerificationType type) {
 
-    SimpleMailMessage mail = new SimpleMailMessage();
-    mail.setFrom("Cinebh <donotreply.cinebh@gmail.com>");
-    mail.setTo(to);
-    mail.setSubject(subject);
-    mail.setText(message);
+      String subject = type == VerificationType.EMAIL_VERIFY
+         ? "Verify your email"
+         : "Reset your password";
 
-    mailSender.send(mail);
-  }
+      String message = type == VerificationType.EMAIL_VERIFY
+         ? "Welcome to Cinebh. Your verification code is: " + code + ". Code is valid for next 10 minutes."
+         : "Your password reset code is: " + code + ". Code is valid for next 10 minutes.";
+
+      Map<String, Object> body = Map.of(
+         "from", "onboarding@resend.dev",
+         "to", to,
+         "subject", subject,
+         "text", message
+      );
+
+      webClient.post()
+         .uri("/emails")
+         .bodyValue(body)
+         .retrieve()
+         .bodyToMono(String.class)
+         .block();
+   }
 }
-
-

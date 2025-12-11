@@ -30,6 +30,7 @@ public class AuthService{
    private final BCryptPasswordEncoder passwordEncoder;
    private final VerificationService verificationService;
 
+
    public UserResponseDto register(AuthRequestDto request){
       if(userRepository.findByEmail(request.email()) != null){
          throw new UserAlreadyExistsException();

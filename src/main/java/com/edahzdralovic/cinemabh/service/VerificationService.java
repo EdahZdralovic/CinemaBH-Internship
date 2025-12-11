@@ -25,25 +25,25 @@ import java.sql.Timestamp;
 @Transactional
 @RequiredArgsConstructor
 public class VerificationService {
-  private final PasswordResetRepository repo;
-  private final BCryptPasswordEncoder encoder;
-  private final EmailService emailService;
-  private final JWTService jwtService;
-  private final RefreshTokenService refreshTokenService;
-  private final UserRepository userRepository;
 
-  private String generateCode(){
-    return String.valueOf(new SecureRandom().nextInt(9000) + 1000);
-  }
+   private final PasswordResetRepository repo;
+   private final BCryptPasswordEncoder encoder;
+   private final EmailService emailService;   // ← KORISTIMO SAMO RESEND
+   private final JWTService jwtService;
+   private final RefreshTokenService refreshTokenService;
+   private final UserRepository userRepository;
 
-  private Timestamp now(){
-    return new Timestamp(System.currentTimeMillis());
-  }
+   private String generateCode() {
+      return String.valueOf(new SecureRandom().nextInt(9000) + 1000);
+   }
 
-  private Timestamp expire(){
-    return new Timestamp(System.currentTimeMillis() + 10*60*1000);
-  }
+   private Timestamp now() {
+      return new Timestamp(System.currentTimeMillis());
+   }
 
+   private Timestamp expire() {
+      return new Timestamp(System.currentTimeMillis() + 10 * 60 * 1000);
+   }
 
    public void generate(User user, VerificationType type) {
       String code = generateCode();
@@ -62,11 +62,8 @@ public class VerificationService {
       try {
          emailService.send(user.getEmail(), code, type);
       } catch (Exception e) {
-         e.printStackTrace();
-         throw new  MailSendFailedException();
+         throw new MailSendFailedException();
       }
-
-      System.out.println("RESET CODE (" + type + ") → " + code);
    }
 
    public AuthResponse verify(VerifyDto dto){
@@ -84,6 +81,7 @@ public class VerificationService {
       if(dto.type() == VerificationType.EMAIL_VERIFY){
          user.setEmailVerified(true);
          userRepository.save(user);
+
          String token = jwtService.generateAccessToken(user.getEmail());
          RefreshToken rt = refreshTokenService.createRefreshToken(user);
          repo.delete(vr);
@@ -94,6 +92,7 @@ public class VerificationService {
       repo.delete(vr);
       return null;
    }
+
    public void resendCode(VerifyDto dto){
       User user = userRepository.findByEmail(dto.email());
       if(user == null)
@@ -102,4 +101,3 @@ public class VerificationService {
       generate(user, dto.type());
    }
 }
-
