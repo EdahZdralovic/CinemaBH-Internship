@@ -23,7 +23,7 @@ public class JWTService {
    private static final long ACCESS_TOKEN_VALIDITY = 10 * 60 * 1000;
    private static final long REFRESH_TOKEN_VALIDITY = 30 * 24 * 60 * 60 * 1000;
 
-   @Value ("${jwt.secret}")
+   @Value ("${JWT_SECRET}")
    private String secretKey;
 
    private SecretKey getSigningKey() {
