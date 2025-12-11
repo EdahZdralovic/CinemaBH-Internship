@@ -4,7 +4,6 @@ import com.edahzdralovic.cinemabh.dto.AuthRequestDto;
 import com.edahzdralovic.cinemabh.dto.AuthResponse;
 import com.edahzdralovic.cinemabh.dto.ResetPasswordDto;
 import com.edahzdralovic.cinemabh.dto.UserResponseDto;
-
 import com.edahzdralovic.cinemabh.exception.badrequest.InvalidCredentialsException;
 import com.edahzdralovic.cinemabh.exception.conflict.UserAlreadyExistsException;
 import com.edahzdralovic.cinemabh.exception.forbidden.EmailNotVerifiedException;
@@ -49,7 +48,7 @@ public class AuthService{
       return new UserResponseDto(saved.getEmail());
    }
 
-   public AuthResponse login(AuthRequestDto request) {
+   public AuthResponse login(AuthRequestDto request){
       User user = userRepository.findByEmail(request.email());
 
       if (user == null || !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
@@ -64,6 +63,13 @@ public class AuthService{
          throw new EmailNotVerifiedException();
       }
 
+      if(!passwordEncoder.matches(request.password(), user.getPasswordHash())){
+         try{
+            throw new InvalidCredentialsException();
+         } catch(InvalidCredentialsException e){
+            throw new RuntimeException(e);
+         }
+      }
       String accessToken = jwtService.generateAccessToken(user.getEmail());
       RefreshToken refreshToken = refreshTokenService.createRefreshToken(user);
 
