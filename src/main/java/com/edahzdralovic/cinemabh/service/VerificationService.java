@@ -63,7 +63,7 @@ public class VerificationService {
          emailService.send(user.getEmail(), code, type);
       } catch (Exception e) {
          e.printStackTrace();
-         throw new MailSendFailedException();
+         throw new  MailSendFailedException();
       }
 
       System.out.println("RESET CODE (" + type + ") → " + code);
@@ -102,3 +102,4 @@ public class VerificationService {
       generate(user, dto.type());
    }
 }
+

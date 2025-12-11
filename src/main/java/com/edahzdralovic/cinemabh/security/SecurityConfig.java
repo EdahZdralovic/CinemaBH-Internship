@@ -61,7 +61,7 @@ public class SecurityConfig {
    @Bean
    public CorsConfigurationSource corsConfigurationSource() {
       CorsConfiguration configuration = new CorsConfiguration();
-      configuration.setAllowedOrigins(Arrays.asList(FRONT_DEV_URL, FRONT_BASE_URL));
+      configuration.setAllowedOrigins(Arrays.asList(FRONT_DEV_URL, FRONT_BASE_URL, "https://cinebh-frontend.vercel.app"));
       configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
       configuration.setAllowedHeaders(Arrays.asList("*"));
       configuration.setAllowCredentials(true);

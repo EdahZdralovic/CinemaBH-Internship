@@ -16,4 +16,11 @@ public class GlobalExceptionHandler {
          .status(ex.getStatus())
          .body(Map.of("message", ex.getMessage()));
    }
+
+   @ExceptionHandler(Exception.class)
+   public ResponseEntity<?> handleOther(Exception e) {
+      return ResponseEntity
+         .status(500)
+         .body(Map.of("message", "Internal server error"));
+   }
 }
