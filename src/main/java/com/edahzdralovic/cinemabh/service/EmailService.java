@@ -32,7 +32,7 @@ public class EmailService {
          : "Your password reset code is: " + code + ". Code is valid for next 10 minutes.";
 
       Map<String, Object> body = Map.of(
-         "from", "onboarding@resend.dev",
+         "from", "CineBH <onboarding@resend.dev>",
          "to", to,
          "subject", subject,
          "text", message
@@ -42,7 +42,12 @@ public class EmailService {
          .uri("/emails")
          .bodyValue(body)
          .retrieve()
+         .onStatus(status -> status.isError(), response ->
+            response.bodyToMono(String.class)
+               .map(msg -> new RuntimeException("EMAIL ERROR: " + msg))
+         )
          .bodyToMono(String.class)
+         .doOnNext(res -> System.out.println("EMAIL SENT RESPONSE: " + res))
          .block();
    }
 }
