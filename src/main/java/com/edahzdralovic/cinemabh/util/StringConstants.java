@@ -9,7 +9,7 @@ public final class StringConstants{
    public static final String ERROR_INTERNAL = "Internal Server Error";
    public static final String USER_ALREADY_EXISTS = "User with this email already exists";
    public static final String EMAIL_NOT_VERIFIED = "Your email is not verified, please verify your email";
-   public static final String USER_NOT_FOUND = "User not found";
+   public static final String USER_NOT_FOUND = "User with this email does not exist";
    public static final String INVALID_CREDENTIALS= "mail or password";
    public static final String UNEXPECTED_ERROR = "Unexpected error";
    public static final String TIMESTAMP = "timestamp";
@@ -25,6 +25,6 @@ public final class StringConstants{
    public static final String INVALID_REFRESH_TOKEN = "Invalid refresh token";
    public static final String SESSION_EXPIRED = "Session expired";
    public static final String CODE_NOT_FOUND = "Code not found";
-   public static final String INVALID_CODE = "Invalid code";
+   public static final String INVALID_CODE = "Invalid code, please check your email";
    public static final String MAILER_FAILED = "Mail service is not available";
 }
