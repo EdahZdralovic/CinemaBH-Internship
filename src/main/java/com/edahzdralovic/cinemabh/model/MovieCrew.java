@@ -3,9 +3,11 @@ package com.edahzdralovic.cinemabh.model;
 import com.edahzdralovic.cinemabh.model.enums.RoleEnum;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.Getter;
 
 @Data
 @Entity
+@Getter
 @Table (name = "movie_crews")
 public class MovieCrew {
     @Id

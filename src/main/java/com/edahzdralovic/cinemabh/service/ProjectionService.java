@@ -49,6 +49,35 @@ public class ProjectionService{
          .toList();
    }
 
+   public List<ProjectionDto> getProjectionsForMovie(
+      Long movieId,
+      List<Long> cityIds,
+      List<Long> venueIds,
+      String selectedDate
+   ) {
+      LocalDate sd = parseDate(selectedDate);
+      var spec = ProjectionSpecifications.filteredForMovieDetails(
+         movieId,
+         cityIds,
+         venueIds,
+         sd
+      );
+      var list = projectionRepository.findAll(spec).stream()
+         .map(projectionMapper::toDto)
+         .toList();
+
+      return list.stream()
+         .collect(Collectors.toMap(
+            ProjectionDto::name,
+            dto -> dto,
+            (a, b) -> a,
+            LinkedHashMap::new
+         ))
+         .values().stream()
+         .sorted(Comparator.comparing(ProjectionDto::name))
+         .toList();
+   }
+
    //helpers from here to bottom
    private LocalDate parseDate(String value){
       if(value == null || value.isBlank()) return null;

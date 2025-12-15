@@ -30,4 +30,20 @@ public class ProjectionController{
          selectedDate
       );
    }
+
+   @GetMapping("/movie")
+   public List<ProjectionDto> getProjectionsForMovie(
+      @RequestParam Long movieId,
+      @RequestParam(required = false) List<Long> cityId,
+      @RequestParam(required = false) List<Long> venueId,
+      @RequestParam(required = false) String selectedDate
+   ) {
+      return projectionService.getProjectionsForMovie(
+         movieId,
+         cityId,
+         venueId,
+         selectedDate
+      );
+   }
+
 }

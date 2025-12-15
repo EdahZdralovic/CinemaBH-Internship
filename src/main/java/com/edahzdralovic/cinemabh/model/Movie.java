@@ -1,11 +1,13 @@
 package com.edahzdralovic.cinemabh.model;
 
 import com.edahzdralovic.cinemabh.model.enums.PgRatingEnum;
-import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
 
 import java.math.BigDecimal;
 import java.sql.Date;
@@ -34,8 +36,8 @@ public class Movie {
     private Date projectionStart;
     private Date projectionEnd;
 
-    @Enumerated (EnumType.STRING)
-    private PgRatingEnum pgRating;
+   @Enumerated(EnumType.STRING)
+   private com.edahzdralovic.cinemabh.model.enums.PgRatingEnum pgRating;
 
     private BigDecimal imbdRating;
     private BigDecimal rottenTomatoesRating;
@@ -43,12 +45,13 @@ public class Movie {
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
-    @OneToMany (mappedBy = "movie", cascade = CascadeType.ALL)
-    private List <MovieMedia> media = new ArrayList <>();
+   @OneToMany(mappedBy = "movie", fetch = FetchType.LAZY)
+   @Fetch(FetchMode.SUBSELECT)
+   private List<MovieMedia> media = new ArrayList<>();
 
-    @JsonIgnore
-    @OneToMany (mappedBy = "movie", cascade = CascadeType.ALL)
-    private List <MovieCrew> crew = new ArrayList <>();
+   @OneToMany(mappedBy = "movie", fetch = FetchType.LAZY)
+   @Fetch(FetchMode.SUBSELECT)
+   private List<MovieCrew> crew = new ArrayList<>();
 
     @OneToMany (mappedBy = "movie", fetch = FetchType.LAZY)
     private List <Projection> projection = new ArrayList <>();
