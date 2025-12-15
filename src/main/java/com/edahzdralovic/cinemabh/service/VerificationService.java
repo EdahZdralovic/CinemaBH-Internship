@@ -24,7 +24,7 @@ import java.sql.Timestamp;
 @Service
 @Transactional
 @RequiredArgsConstructor
-public class VerificationService {
+public class VerificationService{
 
    private final PasswordResetRepository repo;
    private final BCryptPasswordEncoder encoder;
@@ -33,19 +33,19 @@ public class VerificationService {
    private final RefreshTokenService refreshTokenService;
    private final UserRepository userRepository;
 
-   private String generateCode() {
+   private String generateCode(){
       return String.valueOf(new SecureRandom().nextInt(9000) + 1000);
    }
 
-   private Timestamp now() {
+   private Timestamp now(){
       return new Timestamp(System.currentTimeMillis());
    }
 
-   private Timestamp expire() {
+   private Timestamp expire(){
       return new Timestamp(System.currentTimeMillis() + 10 * 60 * 1000);
    }
 
-   public void generate(User user, VerificationType type) {
+   public void generate(User user, VerificationType type){
       String code = generateCode();
       String hash = encoder.encode(code);
 
@@ -59,11 +59,11 @@ public class VerificationService {
       vr.setExpiresAt(expire());
       repo.save(vr);
 
-//      try {
-//         emailService.send(user.getEmail(), code, type);
-//      } catch (Exception e) {
-//         throw new MailSendFailedException();
-//      }
+      try{
+         emailService.send(user.getEmail(), code, type);
+      } catch(Exception e){
+         throw new MailSendFailedException();
+      }
    }
 
    public AuthResponse verify(VerifyDto dto){
@@ -75,8 +75,8 @@ public class VerificationService {
          .findByUserAndType(user, dto.type())
          .orElseThrow(CodeNotFoundException::new);
 
-//      if(!encoder.matches(dto.code(), vr.getCodeHash()))
-//         throw new InvalidCodeException();
+      if(!encoder.matches(dto.code(), vr.getCodeHash()))
+         throw new InvalidCodeException();
 
       if(dto.type() == VerificationType.EMAIL_VERIFY){
          user.setEmailVerified(true);
