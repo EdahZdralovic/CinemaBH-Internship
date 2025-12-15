@@ -32,7 +32,7 @@ public class EmailService {
          : "Your password reset code is: " + code + ". Code is valid for next 10 minutes.";
 
       Map<String, Object> body = Map.of(
-         "from", "CineBH <onboarding@resend.dev>",
+         "from", "CineBH <noreply@mail.edahzdralovic.life>",
          "to", to,
          "subject", subject,
          "text", message
