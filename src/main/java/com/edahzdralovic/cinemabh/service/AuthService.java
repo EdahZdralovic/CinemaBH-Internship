@@ -5,6 +5,8 @@ import com.edahzdralovic.cinemabh.dto.AuthResponse;
 import com.edahzdralovic.cinemabh.dto.ResetPasswordDto;
 import com.edahzdralovic.cinemabh.dto.UserResponseDto;
 import com.edahzdralovic.cinemabh.exception.badrequest.InvalidCredentialsException;
+import com.edahzdralovic.cinemabh.exception.badrequest.InvalidEmailException;
+import com.edahzdralovic.cinemabh.exception.badrequest.InvalidPasswordException;
 import com.edahzdralovic.cinemabh.exception.conflict.UserAlreadyExistsException;
 import com.edahzdralovic.cinemabh.exception.forbidden.EmailNotVerifiedException;
 import com.edahzdralovic.cinemabh.exception.notfound.UserNotFoundException;
@@ -15,6 +17,8 @@ import com.edahzdralovic.cinemabh.model.enums.UserRoleEnum;
 import com.edahzdralovic.cinemabh.model.enums.VerificationType;
 import com.edahzdralovic.cinemabh.repository.UserRepository;
 import com.edahzdralovic.cinemabh.security.JWTService;
+import com.edahzdralovic.cinemabh.util.EmailValidator;
+import com.edahzdralovic.cinemabh.util.PasswordValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -32,6 +36,14 @@ public class AuthService{
 
 
    public UserResponseDto register(AuthRequestDto request){
+      if (!EmailValidator.isValid(request.email())) {
+         throw new InvalidEmailException();
+      }
+
+      if (!PasswordValidator.isValid(request.password())) {
+         throw new InvalidPasswordException();
+      }
+
       if(userRepository.findByEmail(request.email()) != null){
          throw new UserAlreadyExistsException();
       }
