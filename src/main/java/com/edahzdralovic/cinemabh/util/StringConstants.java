@@ -31,4 +31,6 @@ public final class StringConstants{
    public static final String PASSWORD_NOT_VALID = "Password needs to contain at least eight characters, one number and one uppercase letter.";
    public static final String EMAIL_REGEX = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
    public static final String PASSWORD_REGEX = "^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*()_+=]).{8,}$";
+   public static final String REFRESH_TOKEN_KEY_WORD = "refresh_token";
+   public static final String ACCESS_TOKEN_KEY_WORD = "access_token";
 }

@@ -82,11 +82,7 @@ public class VerificationService{
          user.setEmailVerified(true);
          userRepository.save(user);
 
-         String token = jwtService.generateAccessToken(user.getEmail());
-         RefreshToken rt = refreshTokenService.createRefreshToken(user);
          repo.delete(vr);
-
-         return new AuthResponse(token, rt.getTokenHash());
       }
 
       repo.delete(vr);

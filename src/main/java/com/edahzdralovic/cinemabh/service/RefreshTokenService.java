@@ -53,4 +53,10 @@ public class RefreshTokenService{
    public void deleteByUser(User user){
       refreshTokenRepository.deleteByUser(user);
    }
+
+   @Transactional
+   public void delete(RefreshToken token) {
+      refreshTokenRepository.delete(token);
+   }
+
 }

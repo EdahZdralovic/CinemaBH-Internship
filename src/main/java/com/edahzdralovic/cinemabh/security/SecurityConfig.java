@@ -49,6 +49,7 @@ public class SecurityConfig {
             .requestMatchers(HttpMethod.GET, "/api/projections/**").permitAll()
             .requestMatchers(HttpMethod.GET, "/api/venues/**").permitAll()
             .requestMatchers(HttpMethod.GET, "/api/locations/**").permitAll()
+            .requestMatchers(HttpMethod.GET, "/api/users/**").permitAll()
             .anyRequest().authenticated()
          )
          .sessionManagement(session ->
