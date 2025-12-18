@@ -91,7 +91,7 @@ public class AuthService{
          .httpOnly(true)
          .secure(cookieSecure)
          .path("/")
-         .sameSite("Lax")
+         .sameSite(cookieSecure ? "None" : "Lax")
          .maxAge(accessMaxAge)
          .build();
 
@@ -99,7 +99,7 @@ public class AuthService{
          .httpOnly(true)
          .secure(cookieSecure)
          .path("/")
-         .sameSite("Lax")
+         .sameSite(cookieSecure ? "None" : "Lax")
          .maxAge(refreshMaxAge)
          .build();
 
@@ -134,7 +134,7 @@ public class AuthService{
          .httpOnly(true)
          .secure(cookieSecure)
          .path("/")
-         .sameSite("Lax")
+         .sameSite(cookieSecure ? "None" : "Lax")
          .maxAge(10 * 60)
          .build();
 

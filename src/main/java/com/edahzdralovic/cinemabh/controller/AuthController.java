@@ -16,7 +16,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
@@ -69,7 +68,7 @@ public class AuthController{
          .httpOnly(true)
          .secure(cookieSecure)
          .path("/")
-         .sameSite("Lax")
+         .sameSite(cookieSecure ? "None" : "Lax")
          .maxAge(0)
          .build();
 
@@ -77,7 +76,7 @@ public class AuthController{
          .httpOnly(true)
          .secure(cookieSecure)
          .path("/")
-         .sameSite("Lax")
+         .sameSite(cookieSecure ? "None" : "Lax")
          .maxAge(0)
          .build();
 
