@@ -59,7 +59,7 @@ public class AuthController{
       String refreshToken = extractCookie(request, REFRESH_TOKEN_KEY_WORD);
 
       if(refreshToken != null){
-         authService.logoutByRefreshToken(refreshToken);
+         authService.logout(refreshToken);
       }
       ResponseCookie clearAccess = CookieUtils.clearCookie(ACCESS_TOKEN_KEY_WORD, cookieSecure);
       ResponseCookie clearRefresh = CookieUtils.clearCookie(REFRESH_TOKEN_KEY_WORD, cookieSecure);
@@ -73,6 +73,7 @@ public class AuthController{
    @PostMapping("/verify")
    public ResponseEntity <?> verify(@RequestBody VerifyDto dto){
       verificationService.verify(dto);
+
       return ResponseEntity.ok().build();
    }
 
@@ -98,8 +99,6 @@ public class AuthController{
 
    @GetMapping("/username")
    public ResponseEntity <?> username(Authentication auth){
-      Authentication ctxAuth =
-         SecurityContextHolder.getContext().getAuthentication();
       if(auth == null){
          return ResponseEntity.ok(Map.of(AUTH, NULL));
       }

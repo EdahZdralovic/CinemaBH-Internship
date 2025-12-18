@@ -28,4 +28,19 @@ public class CookieUtils{
          .maxAge(0)
          .build();
    }
+
+   public static ResponseCookie buildCookie(
+      String name,
+      String value,
+      long maxAge,
+      boolean secure
+   ) {
+      return ResponseCookie.from(name, value)
+         .httpOnly(true)
+         .secure(secure)
+         .sameSite(secure ? "None" : "Lax")
+         .path("/")
+         .maxAge(maxAge)
+         .build();
+   }
 }

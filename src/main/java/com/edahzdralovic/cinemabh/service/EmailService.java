@@ -8,6 +8,8 @@ import org.springframework.web.reactive.function.client.WebClient;
 
 import java.util.Map;
 
+import static com.edahzdralovic.cinemabh.util.StringConstants.*;
+
 @Service
 public class EmailService{
 
@@ -17,7 +19,7 @@ public class EmailService{
 
    public EmailService(@Value("${RESEND_API_KEY}") String apiKey){
       this.webClient = WebClient.builder()
-         .baseUrl("https://api.resend.com")
+         .baseUrl(RESEND_URL)
          .defaultHeader("Authorization", "Bearer " + apiKey)
          .defaultHeader("Content-Type", "application/json")
          .build();
@@ -25,17 +27,17 @@ public class EmailService{
 
    public void send(String to, String code, VerificationType type){
       String subject = type == VerificationType.EMAIL_VERIFY
-         ? "Verify your email"
-         : "Reset your password";
+         ? EMAIL_SUBJECT_VERIFY
+         : EMAIL_SUBJECT_RESET;
 
       String textMessage = type == VerificationType.EMAIL_VERIFY
-         ? "Welcome to CineBH. Your verification code is: " + code + ". Code is valid for next 10 minutes."
-         : "Your password reset code is: " + code + ". Code is valid for next 10 minutes.";
+         ? EMAIL_MESSAGE_VERIFY(code)
+         : EMAIL_MESSAGE_RESET(code);
 
       String html = emailTemplate.buildHtml(code, type);
 
       Map <String, Object> body = Map.of(
-         "from", "CineBH <noreply@mail.edahzdralovic.life>",
+         "from", EMAIL_FROM,
          "to", to,
          "subject", subject,
          "text", textMessage,
@@ -43,7 +45,7 @@ public class EmailService{
       );
 
       webClient.post()
-         .uri("/emails")
+         .uri(EMAIL_URL)
          .bodyValue(body)
          .retrieve()
          .onStatus(status -> status.isError(), response ->
@@ -51,7 +53,6 @@ public class EmailService{
                .map(msg -> new RuntimeException("EMAIL ERROR: " + msg))
          )
          .bodyToMono(String.class)
-         .doOnNext(res -> System.out.println("EMAIL SENT RESPONSE: " + res))
          .block();
    }
 

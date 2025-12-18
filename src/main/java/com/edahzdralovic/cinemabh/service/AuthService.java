@@ -17,6 +17,7 @@ import com.edahzdralovic.cinemabh.model.enums.UserRoleEnum;
 import com.edahzdralovic.cinemabh.model.enums.VerificationType;
 import com.edahzdralovic.cinemabh.repository.UserRepository;
 import com.edahzdralovic.cinemabh.security.JWTService;
+import com.edahzdralovic.cinemabh.util.CookieUtils;
 import com.edahzdralovic.cinemabh.util.EmailValidator;
 import com.edahzdralovic.cinemabh.util.PasswordValidator;
 import lombok.RequiredArgsConstructor;
@@ -29,6 +30,8 @@ import org.springframework.stereotype.Service;
 
 import java.sql.Timestamp;
 
+import static com.edahzdralovic.cinemabh.util.NumberConstants.ACCESS_TOKEN_MAX_AGE_SECONDS;
+import static com.edahzdralovic.cinemabh.util.NumberConstants.REFRESH_TOKEN_MAX_AGE_SECONDS;
 import static com.edahzdralovic.cinemabh.util.StringConstants.ACCESS_TOKEN_KEY_WORD;
 import static com.edahzdralovic.cinemabh.util.StringConstants.REFRESH_TOKEN_KEY_WORD;
 
@@ -56,6 +59,7 @@ public class AuthService{
       if(userRepository.findByEmail(request.email()) != null){
          throw new UserAlreadyExistsException();
       }
+
       User user = new User();
       String fullName = request.email().substring(0, request.email().indexOf("@"));
       user.setEmail(request.email());
@@ -81,27 +85,25 @@ public class AuthService{
          throw new EmailNotVerifiedException();
       }
 
-      String access = jwtService.generateAccessToken(user.getEmail());
+      String access = jwtService.generateAccessToken(user.getEmail(), user.getRole());
       RefreshToken rt = refreshTokenService.createRefreshToken(user);
 
-      long accessMaxAge = 10 * 60;
-      long refreshMaxAge = request.rememberMe() ? 30 * 24 * 60 * 60 : -1;
 
-      ResponseCookie accessCookie = ResponseCookie.from(ACCESS_TOKEN_KEY_WORD, access)
-         .httpOnly(true)
-         .secure(cookieSecure)
-         .path("/")
-         .sameSite(cookieSecure ? "None" : "Lax")
-         .maxAge(accessMaxAge)
-         .build();
+      long refreshMaxAge = request.rememberMe() ? REFRESH_TOKEN_MAX_AGE_SECONDS : -1;
 
-      ResponseCookie refreshCookie = ResponseCookie.from(REFRESH_TOKEN_KEY_WORD, rt.getTokenHash())
-         .httpOnly(true)
-         .secure(cookieSecure)
-         .path("/")
-         .sameSite(cookieSecure ? "None" : "Lax")
-         .maxAge(refreshMaxAge)
-         .build();
+      ResponseCookie accessCookie = CookieUtils.buildCookie(
+         ACCESS_TOKEN_KEY_WORD,
+         access,
+         ACCESS_TOKEN_MAX_AGE_SECONDS,
+         cookieSecure
+      );
+
+      ResponseCookie refreshCookie = CookieUtils.buildCookie(
+         REFRESH_TOKEN_KEY_WORD,
+         rt.getTokenHash(),
+         refreshMaxAge,
+         cookieSecure
+      );
 
       return ResponseEntity.ok()
          .header(HttpHeaders.SET_COOKIE, accessCookie.toString())
@@ -115,7 +117,7 @@ public class AuthService{
          .map(refreshTokenService::verifyExpiration)
          .map(RefreshToken::getUser)
          .map(user -> {
-            String accessToken = jwtService.generateAccessToken(user.getEmail());
+            String accessToken = jwtService.generateAccessToken(user.getEmail(), user.getRole());
 
             return new AuthResponse(
                accessToken,
@@ -130,25 +132,16 @@ public class AuthService{
 
       String newAccess = response.accessToken();
 
-      ResponseCookie accessCookie = ResponseCookie.from(ACCESS_TOKEN_KEY_WORD, newAccess)
-         .httpOnly(true)
-         .secure(cookieSecure)
-         .path("/")
-         .sameSite(cookieSecure ? "None" : "Lax")
-         .maxAge(10 * 60)
-         .build();
+      ResponseCookie accessCookie = CookieUtils.buildCookie(
+         ACCESS_TOKEN_KEY_WORD,
+         newAccess,
+         ACCESS_TOKEN_MAX_AGE_SECONDS,
+         cookieSecure
+      );
 
       return ResponseEntity.ok()
          .header(HttpHeaders.SET_COOKIE, accessCookie.toString())
          .build();
-   }
-
-   public void logout(String email){
-      User user = userRepository.findByEmail(email);
-
-      if(user != null){
-         refreshTokenService.deleteByUser(user);
-      }
    }
 
    public void forgotPassword(String email){
@@ -172,7 +165,7 @@ public class AuthService{
       userRepository.save(user);
    }
 
-   public void logoutByRefreshToken(String refreshToken) {
+   public void logout(String refreshToken){
       refreshTokenService.findByToken(refreshToken)
          .ifPresent(refreshTokenService::delete);
    }
