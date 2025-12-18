@@ -7,7 +7,6 @@ import com.edahzdralovic.cinemabh.exception.internal.MailSendFailedException;
 import com.edahzdralovic.cinemabh.exception.notfound.CodeNotFoundException;
 import com.edahzdralovic.cinemabh.exception.notfound.UserNotFoundException;
 import com.edahzdralovic.cinemabh.model.PasswordReset;
-import com.edahzdralovic.cinemabh.model.RefreshToken;
 import com.edahzdralovic.cinemabh.model.User;
 import com.edahzdralovic.cinemabh.model.enums.VerificationType;
 import com.edahzdralovic.cinemabh.repository.PasswordResetRepository;
@@ -36,11 +35,9 @@ public class VerificationService{
    private String generateCode(){
       return String.valueOf(new SecureRandom().nextInt(9000) + 1000);
    }
-
    private Timestamp now(){
       return new Timestamp(System.currentTimeMillis());
    }
-
    private Timestamp expire(){
       return new Timestamp(System.currentTimeMillis() + 10 * 60 * 1000);
    }
@@ -89,11 +86,9 @@ public class VerificationService{
       return null;
    }
 
-   public void resendCode(VerifyDto dto){
-      User user = userRepository.findByEmail(dto.email());
-      if(user == null)
-         throw new UserNotFoundException();
-
-      generate(user, dto.type());
+   public void resendCode(String email, VerificationType type){
+      User user = userRepository.findByEmail(email);
+      if(user == null) throw new UserNotFoundException();
+      generate(user, type);
    }
 }

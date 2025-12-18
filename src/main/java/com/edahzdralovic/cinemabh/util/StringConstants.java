@@ -6,22 +6,14 @@ import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 public final class StringConstants{
+
+   //ERRORS
    public static final String ERROR_INTERNAL = "Internal Server Error";
    public static final String USER_ALREADY_EXISTS = "User with this email already exists.";
    public static final String EMAIL_NOT_VERIFIED = "Your email is not verified, please verify your email";
    public static final String USER_NOT_FOUND = "User with this email does not exist";
    public static final String INVALID_CREDENTIALS = "Wrong email or password, please try again";
    public static final String UNEXPECTED_ERROR = "Unexpected error";
-   public static final String TIMESTAMP = "timestamp";
-   public static final String ERROR = "error";
-   public static final String MESSAGE = "message";
-   public static final String AUTHORIZATION = "Authorization";
-   public static final String BEARER = "Bearer ";
-   public static final String ACCESS = "access";
-   public static final String REFRESH = "refresh";
-   public static final String AUTH_URL = "/api/auth";
-   public static final String TYPE = "type";
-   public static final String COSTUMER = "COSTUMER";
    public static final String INVALID_REFRESH_TOKEN = "Invalid refresh token";
    public static final String SESSION_EXPIRED = "Session expired";
    public static final String CODE_NOT_FOUND = "Code not found";
@@ -29,8 +21,33 @@ public final class StringConstants{
    public static final String MAILER_FAILED = "Mail service is not available";
    public static final String EMAIL_NOT_VALID = "Your email format is not valid. ";
    public static final String PASSWORD_NOT_VALID = "Password needs to contain at least eight characters, one number and one uppercase letter.";
+
+   //REGEX
    public static final String EMAIL_REGEX = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
    public static final String PASSWORD_REGEX = "^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*()_+=]).{8,}$";
+
+   //KEYWORDS
    public static final String REFRESH_TOKEN_KEY_WORD = "refresh_token";
    public static final String ACCESS_TOKEN_KEY_WORD = "access_token";
+   public static final String EMAIL_KEY_WORD = "email";
+
+
+   //ROUTES
+   public static final String AUTH_URL = "/api/auth";
+
+   //SINGLE WORDS
+   public static final String TIMESTAMP = "timestamp";
+   public static final String ERROR = "error";
+   public static final String MESSAGE = "message";
+   public static final String AUTHORIZATION = "Authorization";
+   public static final String BEARER = "Bearer ";
+   public static final String ACCESS = "access";
+   public static final String REFRESH = "refresh";
+   public static final String TYPE = "type";
+   public static final String NULL = "null";
+   public static final String AUTH = "auth";
+
+   //AUTHENTIFICATION KEYWORDS
+   public static final String COSTUMER = "COSTUMER";
+
 }

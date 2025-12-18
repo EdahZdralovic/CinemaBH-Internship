@@ -10,6 +10,7 @@ import com.edahzdralovic.cinemabh.model.User;
 import com.edahzdralovic.cinemabh.repository.UserRepository;
 import com.edahzdralovic.cinemabh.service.AuthService;
 import com.edahzdralovic.cinemabh.service.VerificationService;
+import com.edahzdralovic.cinemabh.util.CookieUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -23,6 +24,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
 import static com.edahzdralovic.cinemabh.util.CookieUtils.extractCookie;
+import static com.edahzdralovic.cinemabh.util.StringConstants.*;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -31,9 +33,8 @@ public class AuthController{
    private final AuthService authService;
    private final UserRepository userRepository;
    private final VerificationService verificationService;
-   @Value("${COOKIE_SECURE}")
+   @Value("${COOKIE_SECURE}") // for deployment this is true on local it is false
    private boolean cookieSecure;
-
 
    @PostMapping("/register")
    public ResponseEntity <UserResponseDto> register(@RequestBody AuthRequestDto request){
@@ -47,38 +48,21 @@ public class AuthController{
 
    @PostMapping("/refresh")
    public ResponseEntity <?> refresh(HttpServletRequest request){
-
-      String refreshToken = extractCookie(request, "refresh_token");
-
+      String refreshToken = extractCookie(request, REFRESH_TOKEN_KEY_WORD);
       if(refreshToken == null)
          throw new SessionExpiredException();
-
       return authService.refresh(refreshToken);
    }
 
    @PostMapping("/logout")
    public ResponseEntity <?> logout(HttpServletRequest request){
-      String refreshToken = extractCookie(request, "refresh_token");
+      String refreshToken = extractCookie(request, REFRESH_TOKEN_KEY_WORD);
 
       if(refreshToken != null){
          authService.logoutByRefreshToken(refreshToken);
       }
-
-      ResponseCookie clearAccess = ResponseCookie.from("access_token", "")
-         .httpOnly(true)
-         .secure(cookieSecure)
-         .path("/")
-         .sameSite(cookieSecure ? "None" : "Lax")
-         .maxAge(0)
-         .build();
-
-      ResponseCookie clearRefresh = ResponseCookie.from("refresh_token", "")
-         .httpOnly(true)
-         .secure(cookieSecure)
-         .path("/")
-         .sameSite(cookieSecure ? "None" : "Lax")
-         .maxAge(0)
-         .build();
+      ResponseCookie clearAccess = CookieUtils.clearCookie(ACCESS_TOKEN_KEY_WORD, cookieSecure);
+      ResponseCookie clearRefresh = CookieUtils.clearCookie(REFRESH_TOKEN_KEY_WORD, cookieSecure);
 
       return ResponseEntity.ok()
          .header(HttpHeaders.SET_COOKIE, clearAccess.toString())
@@ -107,26 +91,20 @@ public class AuthController{
    }
 
    @PostMapping("/resend-verification")
-   public ResponseEntity <Void> resend(@RequestBody VerifyDto dto){
-      User user = userRepository.findByEmail(dto.email());
-      if(user == null)
-         throw new UserNotFoundException();
-      verificationService.generate(user, dto.type());
+   public ResponseEntity<Void> resend(@RequestBody VerifyDto dto){
+      verificationService.resendCode(dto.email(), dto.type());
       return ResponseEntity.ok().build();
    }
 
    @GetMapping("/username")
    public ResponseEntity <?> username(Authentication auth){
-      System.out.println("AUTH = " + auth);
       Authentication ctxAuth =
          SecurityContextHolder.getContext().getAuthentication();
-      System.out.println("CTX AUTH = " + ctxAuth);
-
       if(auth == null){
-         return ResponseEntity.ok(Map.of("auth", "null"));
+         return ResponseEntity.ok(Map.of(AUTH, NULL));
       }
       return ResponseEntity.ok(Map.of(
-         "email", auth.getName()
+         EMAIL_KEY_WORD, auth.getName()
       ));
    }
 }

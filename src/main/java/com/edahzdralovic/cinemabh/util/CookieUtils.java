@@ -1,6 +1,7 @@
 package com.edahzdralovic.cinemabh.util;
 
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.ResponseCookie;
 
 public class CookieUtils{
 
@@ -13,5 +14,18 @@ public class CookieUtils{
          }
       }
       return null;
+   }
+
+   public static ResponseCookie clearCookie(
+      String name,
+      boolean secure
+   ) {
+      return ResponseCookie.from(name, "")
+         .httpOnly(true)
+         .secure(secure)
+         .sameSite(secure ? "None" : "Lax")
+         .path("/")
+         .maxAge(0)
+         .build();
    }
 }
