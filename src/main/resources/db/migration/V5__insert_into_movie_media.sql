@@ -4,7 +4,7 @@ BEGIN;
 TRUNCATE TABLE movie_media RESTART IDENTITY CASCADE;
 
 
-INSERT INTO movie_media (created_at, media_type, url, movie_id)
+INSERT INTO movie_media (created_at, media_type, media_url, movie_id)
 VALUES (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg', 1),
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/87IVlclAfWL6mdicU1DDuxdwXwe.jpg', 1),
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/eZ239CUp1d6OryZEBPnO2n87gMG.jpg', 1),
@@ -52,11 +52,27 @@ VALUES (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/xOMo8BRK7PfcJv9JCnx7s5
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/pu6twJJq87vzYvtu0OftcN0AkNU.jpg', 8),
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/x0kI3Tbaqe6OqHXrOJDJ4c4SycM.jpg', 8),
 
+       -- my secret santa  (movie_id = 9)
+       (NOW(), 'PHOTO', 'https://media.themoviedb.org/t/p/w533_and_h300_face/bXZcSDQoyXlzzUw9qxjZjiUSYov.jpg', 9),
+       (NOW(), 'PHOTO',
+        'https://m.media-amazon.com/images/M/MV5BNTRkMTMyNGEtODg0NC00NjE3LWI5YTEtNWY4MmYyNmZiYmY3XkEyXkFqcGc@._V1_.jpg',
+        9),
+       (NOW(), 'PHOTO',
+        'https://m.media-amazon.com/images/M/MV5BOGU0YzFjYjYtMDVmZS00M2Y1LTk3MDEtMWIxMDcxODg3ZGZkXkEyXkFqcGc@._V1_.jpg',
+        9),
+       (NOW(), 'PHOTO', 'https://metadata-static.plex.tv/extras/iva/885488/66b5d96a0db91458d5d129de53af6907.jpg', 9),
+
 -- The Beekeeper (movie_id = 10)
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/4MCKNAc6AbWjEsM2h9Xc29owo4z.jpg', 10),
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/tL8fzn7JaBzRJKsE1W6GrVxmMQj.jpg', 10),
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/f0ACHVpV707zqu4etZrXnWNdSgL.jpg', 10),
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/33dpR3rGKhzrdtciwQiMFbH9Nqn.jpg', 10),
+
+       -- The Beekeeper (movie_id = 10)
+       (NOW(), 'PHOTO', 'https://media.brate.com/images/ameryka-poludniowa/chile/santiago/santiago.jpg?tr=n-hero', 11),
+       (NOW(), 'PHOTO', 'https://media.themoviedb.org/t/p/w780/dE0NoGwzU81sYTLY9gUGEzLjozG.jpg', 11),
+       (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/uC8MdBCpRinph7QnIXiej8d4vUR.jpg', 11),
+       (NOW(), 'PHOTO', 'https://kwavesandbeyond.com/wp-content/uploads/2025/05/Off-Track-2-Review-Still-2-1024x576.jpg', 11),
 
 -- Bad Boys: Ride or Die (movie_id = 12)
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/gRApXuxWmO2forYTuTmcz5RaNUV.jpg', 12),
@@ -82,6 +98,16 @@ VALUES (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/xOMo8BRK7PfcJv9JCnx7s5
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/mkxGpqh4yOYqtENv01IrDcesFRf.jpg', 15),
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/tqXEXZDiX0xBmQe32fT7CrwRqxK.jpg', 15),
 
+       -- Apocalypse Z: The Beginning of the End -- id 16
+       (NOW(), 'PHOTO', 'https://media.themoviedb.org/t/p/w780/lTYGtgDRygku7iiFLWyiEc4wLzz.jpg', 16),
+       (NOW(), 'PHOTO',
+        'https://i0.wp.com/bloody-disgusting.com/wp-content/uploads/2024/11/apocalypse-z-screenshot-e1732259587554-1024x594.png?resize=740%2C429&ssl=1',
+        16),
+       (NOW(), 'PHOTO',
+        'https://i0.wp.com/bloody-disgusting.com/wp-content/uploads/2024/11/apocalypse-z-2.jpg?resize=740%2C494&ssl=1',
+        16),
+       (NOW(), 'PHOTO', 'https://images.justwatch.com/backdrop/321986224/s640/apocalypse-z-el-principio-del-fin', 16),
+
 -- Migration (movie_id = 17)
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/ptz5ETMxDoRRiE69BVuIxJzyTEO.jpg', 17),
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/2KGxQFV9Wp1MshPBf8BuqWUgVAz.jpg', 17),
@@ -95,10 +121,10 @@ VALUES (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/xOMo8BRK7PfcJv9JCnx7s5
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/mKmyp4apmgx9U2merll0jih2Pgi.jpg', 18),
 
 -- Speak No Evil (movie_id = 19)
-       (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/oBIQDKcqNxKckjugtmzpIIOgoc4.jpg', 19),
-       (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/zPnoxlil17dCcmXGpZLa8n5mEEj.jpg', 19),
-       (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/szOk1IEzXFBP3eLIQLW3hpWveXj.jpg', 19),
-       (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/qVrS8bu1B7G1tgLTlCZQi4CFsTh.jpg', 19),
+       (NOW(), 'PHOTO', 'https://i0.wp.com/bloody-disgusting.com/wp-content/uploads/2024/10/SPeak-No-Evil-Drill.png?fit=1605%2C796&ssl=1', 19),
+       (NOW(), 'PHOTO', 'https://www.joblo.com/wp-content/uploads/2023/07/the-good-nurse.jpg', 19),
+       (NOW(), 'PHOTO', 'https://static0.srcdn.com/wordpress/wp-content/uploads/2024/04/speak-no-evil-_-official-trailer-2-29-screenshot.jpg', 19),
+       (NOW(), 'PHOTO', 'https://media-cldnry.s-nbcnews.com/image/upload/t_social_share_1024x512_center,f_auto,q_auto:best/rockcms/2024-09/james-mcavoy-speak-no-evil-zz-240912-6d38ec.jpg', 19),
 
 -- The Wild Robot (movie_id = 20)
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/v9acaWVVFdZT5yAU7J2QjwfhXyD.jpg', 20),
