@@ -1,7 +1,10 @@
 package com.edahzdralovic.cinemabh.service;
 
+import com.edahzdralovic.cinemabh.dto.MovieDetailsDto;
 import com.edahzdralovic.cinemabh.dto.MovieDto;
 import com.edahzdralovic.cinemabh.dto.MovieFilterParams;
+import com.edahzdralovic.cinemabh.exception.notfound.MovieNotFoundException;
+import com.edahzdralovic.cinemabh.mapper.MovieDetailsMapper;
 import com.edahzdralovic.cinemabh.mapper.MovieMapper;
 import com.edahzdralovic.cinemabh.model.Movie;
 import com.edahzdralovic.cinemabh.repository.MovieRepository;
@@ -22,6 +25,7 @@ import java.util.Set;
 public class MovieService{
    private final MovieRepository movieRepository;
    private final MovieMapper movieMapper;
+   private final MovieDetailsMapper movieDetailsMapper;
 
    public PageImpl <MovieDto> getMoviesPlayingNow(MovieFilterParams params, Pageable pageable){
       if(params.isEmpty()){
@@ -134,6 +138,14 @@ public class MovieService{
          q
       );
       return getMoviesComingSoon(params, pageable);
+   }
+
+   public MovieDetailsDto getMovieDetails(Long id) {
+
+      Movie movie = movieRepository.findMovieDetails(id)
+         .orElseThrow(MovieNotFoundException::new);
+
+      return movieDetailsMapper.toDto(movie);
    }
 
 }

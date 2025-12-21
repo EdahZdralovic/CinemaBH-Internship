@@ -10,11 +10,11 @@ VALUES (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/xOMo8BRK7PfcJv9JCnx7s5
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/eZ239CUp1d6OryZEBPnO2n87gMG.jpg', 1),
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/uhUO7vQQKvCTfQWubOt5MAKokbL.jpg', 1),
 
--- Deadpool & Wolverine (movie_id = 2)
-       (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/dvBCdCohwWbsP5qAaglOXagDMtk.jpg', 2),
-       (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/yDHYTfA3R0jFYba16jBB1ef8oIt.jpg', 2),
-       (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/9l1eZiJHmhr5jIlthMdJN5WYoff.jpg', 2),
-       (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/nbq3LfgLXnL5ixZ1Q74jTJmhmTS.jpg', 2),
+-- one battle ather another id :  9
+       (NOW(), 'PHOTO', 'https://discussingfilm.net/wp-content/uploads/2025/09/Leonardo-DiCaprio-One-Battle-After-1024x576.jpg.webp', 9),
+       (NOW(), 'PHOTO', 'https://www.ruthlessreviews.com/wp-content/uploads/2025/09/sean-penn-1024x480.jpg', 9),
+       (NOW(), 'PHOTO', 'https://miro.medium.com/1*7fYEqiWvwR8EDKcrX9ofHA.jpeg', 9),
+       (NOW(), 'PHOTO', 'https://static0.srcdn.com/wordpress/wp-content/uploads/2025/09/one-battle-after-another-pta-movie-5.jpg?q=70&fit=crop&w=825&dpr=1', 9),
 
 -- Kingdom of the Planet of the Apes (movie_id = 3)
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/fqv8v6AycXKsivp1T5yKtLbGXce.jpg', 3),
@@ -52,15 +52,15 @@ VALUES (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/xOMo8BRK7PfcJv9JCnx7s5
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/pu6twJJq87vzYvtu0OftcN0AkNU.jpg', 8),
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/x0kI3Tbaqe6OqHXrOJDJ4c4SycM.jpg', 8),
 
-       -- my secret santa  (movie_id = 9)
-       (NOW(), 'PHOTO', 'https://media.themoviedb.org/t/p/w533_and_h300_face/bXZcSDQoyXlzzUw9qxjZjiUSYov.jpg', 9),
+       -- my secret santa  (movie_id = 2)
+       (NOW(), 'PHOTO', 'https://media.themoviedb.org/t/p/w533_and_h300_face/bXZcSDQoyXlzzUw9qxjZjiUSYov.jpg', 2),
        (NOW(), 'PHOTO',
         'https://m.media-amazon.com/images/M/MV5BNTRkMTMyNGEtODg0NC00NjE3LWI5YTEtNWY4MmYyNmZiYmY3XkEyXkFqcGc@._V1_.jpg',
-        9),
+        2),
        (NOW(), 'PHOTO',
         'https://m.media-amazon.com/images/M/MV5BOGU0YzFjYjYtMDVmZS00M2Y1LTk3MDEtMWIxMDcxODg3ZGZkXkEyXkFqcGc@._V1_.jpg',
-        9),
-       (NOW(), 'PHOTO', 'https://metadata-static.plex.tv/extras/iva/885488/66b5d96a0db91458d5d129de53af6907.jpg', 9),
+        2),
+       (NOW(), 'PHOTO', 'https://metadata-static.plex.tv/extras/iva/885488/66b5d96a0db91458d5d129de53af6907.jpg', 2),
 
 -- The Beekeeper (movie_id = 10)
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/4MCKNAc6AbWjEsM2h9Xc29owo4z.jpg', 10),
@@ -68,11 +68,11 @@ VALUES (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/xOMo8BRK7PfcJv9JCnx7s5
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/f0ACHVpV707zqu4etZrXnWNdSgL.jpg', 10),
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/33dpR3rGKhzrdtciwQiMFbH9Nqn.jpg', 10),
 
-       -- The Beekeeper (movie_id = 10)
-       (NOW(), 'PHOTO', 'https://media.brate.com/images/ameryka-poludniowa/chile/santiago/santiago.jpg?tr=n-hero', 11),
-       (NOW(), 'PHOTO', 'https://media.themoviedb.org/t/p/w780/dE0NoGwzU81sYTLY9gUGEzLjozG.jpg', 11),
-       (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/uC8MdBCpRinph7QnIXiej8d4vUR.jpg', 11),
-       (NOW(), 'PHOTO', 'https://kwavesandbeyond.com/wp-content/uploads/2025/05/Off-Track-2-Review-Still-2-1024x576.jpg', 11),
+       -- PAVILJON (movie_id = 11)
+       (NOW(), 'PHOTO', 'https://www.zenicablog.com/wp-content/uploads/2025/09/paviljon-3-990x501.jpg', 11),
+       (NOW(), 'PHOTO', 'https://img.24sata.hr/YNOBn064On-l64n8sGFoQgUQ_Hw=/1280x720/smart/media/images/2025-38/paviljon-07-1-1536x726-1.jpg', 11),
+       (NOW(), 'PHOTO', 'https://static.klix.ba/media/images/vijesti/250925018.2_xl.jpg?v=1758780645', 11),
+       (NOW(), 'PHOTO', 'https://havc.hr/img/newsItem/image/vylajm7603p1n4w105j12lci0pd.jpg', 11),
 
 -- Bad Boys: Ride or Die (movie_id = 12)
        (NOW(), 'PHOTO', 'https://image.tmdb.org/t/p/w1280/gRApXuxWmO2forYTuTmcz5RaNUV.jpg', 12),
