@@ -45,7 +45,7 @@ public class Movie {
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
-   @OneToMany(mappedBy = "movie", fetch = FetchType.LAZY)
+   @OneToMany(mappedBy = "movie", fetch = FetchType.EAGER)
    @Fetch(FetchMode.SUBSELECT)
    private List<MovieMedia> media = new ArrayList<>();
 
