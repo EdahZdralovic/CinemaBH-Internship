@@ -22,6 +22,7 @@ public final class StringConstants{
    public static final String EMAIL_NOT_VALID = "Your email format is not valid. ";
    public static final String PASSWORD_NOT_VALID = "Password needs to contain at least eight characters, one number " +
       "and one uppercase letter edahhh.";
+   public static final String MOVIE_NOT_FOUND = "This movie is not added yet, please try another movie.";
 
    //REGEX
    public static final String EMAIL_REGEX = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
