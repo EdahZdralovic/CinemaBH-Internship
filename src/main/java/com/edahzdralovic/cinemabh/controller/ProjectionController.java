@@ -1,12 +1,11 @@
 package com.edahzdralovic.cinemabh.controller;
 
 import com.edahzdralovic.cinemabh.dto.ProjectionDto;
+import com.edahzdralovic.cinemabh.dto.ProjectionSeatLayoutDto;
+import com.edahzdralovic.cinemabh.service.ProjectionSeatService;
 import com.edahzdralovic.cinemabh.service.ProjectionService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -15,6 +14,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ProjectionController{
    private final ProjectionService projectionService;
+   private final ProjectionSeatService projectionSeatService;
 
    @GetMapping("/times")
    public List <ProjectionDto> getProjectionTimes(
@@ -44,6 +44,13 @@ public class ProjectionController{
          venueId,
          selectedDate
       );
+   }
+
+   @GetMapping("/{projectionId}/seats")
+   public ProjectionSeatLayoutDto getSeatLayout(
+      @PathVariable Long projectionId
+   ) {
+      return projectionSeatService.getSeatLayoutForProjection(projectionId);
    }
 
 }

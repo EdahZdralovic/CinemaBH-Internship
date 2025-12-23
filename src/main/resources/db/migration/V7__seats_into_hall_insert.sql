@@ -1,0 +1,3 @@
+DELETE FROM seats WHERE hall_id BETWEEN 1 AND 14;
+
+

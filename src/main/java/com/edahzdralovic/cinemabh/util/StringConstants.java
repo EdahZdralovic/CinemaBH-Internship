@@ -21,9 +21,9 @@ public final class StringConstants{
    public static final String MAILER_FAILED = "Mail service is not available";
    public static final String EMAIL_NOT_VALID = "Your email format is not valid. ";
    public static final String PASSWORD_NOT_VALID = "Password needs to contain at least eight characters, one number " +
-      "and one uppercase letter edahhh.";
+      "and one uppercase letter.";
    public static final String MOVIE_NOT_FOUND = "This movie is not added yet, please try another movie.";
-
+   public static final String PROJECTION_NOT_FOUND = "This projection does not exist.";
    //REGEX
    public static final String EMAIL_REGEX = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
    public static final String PASSWORD_REGEX = "^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).{8,}$";

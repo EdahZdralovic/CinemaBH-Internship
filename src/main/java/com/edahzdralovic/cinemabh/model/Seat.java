@@ -7,21 +7,26 @@ import java.sql.Timestamp;
 
 @Data
 @Entity
-@Table (name = "seats")
-public class Seat {
-    @Id
-    @GeneratedValue (strategy = GenerationType.IDENTITY)
-    private Long id;
-    private String seat_row;
-    private Integer seat_column;
-    private Timestamp createdAt;
-    private Timestamp updatedAt;
+@Table(name = "seats")
+public class Seat{
+   @Id
+   @GeneratedValue(strategy = GenerationType.IDENTITY)
+   private Long id;
 
-    @ManyToOne
-    @JoinColumn (name = "hall_id")
-    private CinemaHall hall;
+   @Column(name = "seat_row", nullable = false)
+   private String seatRow;
 
-    @ManyToOne
-    @JoinColumn (name = "type_id")
-    private SeatType seatType;
+   @Column(name = "seat_column", nullable = false)
+   private Integer seatColumn;
+   private Timestamp createdAt;
+   private Timestamp updatedAt;
+
+   @ManyToOne
+   @JoinColumn(name = "hall_id")
+   private CinemaHall hall;
+
+
+   @ManyToOne
+   @JoinColumn(name = "type_id", nullable = false)
+   private SeatType seatType;
 }
