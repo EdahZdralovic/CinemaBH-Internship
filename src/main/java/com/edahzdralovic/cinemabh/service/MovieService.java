@@ -142,7 +142,7 @@ public class MovieService{
 
    public MovieDetailsDto getMovieDetails(Long id) {
 
-      Movie movie = movieRepository.findMovieDetails(id)
+      Movie movie = movieRepository.findById(id)
          .orElseThrow(MovieNotFoundException::new);
 
       return movieDetailsMapper.toDto(movie);
