@@ -25,7 +25,7 @@ public class UserController{
             .stream()
             .map(GrantedAuthority::getAuthority)
             .findFirst()
-            .orElse(COSTUMER)
+            .orElse(CUSTOMER)
       ));
    }
 }

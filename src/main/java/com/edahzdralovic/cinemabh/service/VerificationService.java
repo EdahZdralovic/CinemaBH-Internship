@@ -3,7 +3,7 @@ package com.edahzdralovic.cinemabh.service;
 import com.edahzdralovic.cinemabh.dto.AuthResponse;
 import com.edahzdralovic.cinemabh.dto.VerifyDto;
 import com.edahzdralovic.cinemabh.exception.badrequest.InvalidCodeException;
-import com.edahzdralovic.cinemabh.exception.internal.MailSendFailedException;
+import com.edahzdralovic.cinemabh.exception.extarnal.MailSendFailedException;
 import com.edahzdralovic.cinemabh.exception.notfound.CodeNotFoundException;
 import com.edahzdralovic.cinemabh.exception.notfound.UserNotFoundException;
 import com.edahzdralovic.cinemabh.model.PasswordReset;

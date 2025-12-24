@@ -43,6 +43,7 @@ public class SecurityConfig {
          .cors(cors -> cors.configurationSource(corsConfigurationSource()))
          .csrf(customizer -> customizer.disable())
          .authorizeHttpRequests(auth -> auth
+            .requestMatchers(HttpMethod.GET, "/api/projections/*/seats").authenticated()
             .requestMatchers("/api/auth/**").permitAll()
             .requestMatchers(HttpMethod.GET, "/api/movies/**").permitAll()
             .requestMatchers(HttpMethod.GET, "/api/genres/**").permitAll()

@@ -51,7 +51,7 @@ public final class StringConstants{
    public static final String AUTH = "auth";
 
    //AUTHENTIFICATION KEYWORDS
-   public static final String COSTUMER = "COSTUMER";
+   public static final String CUSTOMER = "CUSTOMER";
 
    //EMAIL STRINGS
    public static final String EMAIL_FROM = "CineBH <noreply@mail.edahzdralovic.life>";
