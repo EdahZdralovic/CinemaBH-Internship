@@ -1,18 +1,30 @@
 package com.edahzdralovic.cinemabh.controller;
 
 import com.edahzdralovic.cinemabh.dto.AuthRequestDto;
-import com.edahzdralovic.cinemabh.dto.AuthResponse;
-import com.edahzdralovic.cinemabh.dto.RefreshTokenRequest;
+import com.edahzdralovic.cinemabh.dto.ResetPasswordDto;
 import com.edahzdralovic.cinemabh.dto.UserResponseDto;
+import com.edahzdralovic.cinemabh.dto.VerifyDto;
+import com.edahzdralovic.cinemabh.exception.notfound.UserNotFoundException;
+import com.edahzdralovic.cinemabh.exception.unauthorized.SessionExpiredException;
+import com.edahzdralovic.cinemabh.model.User;
 import com.edahzdralovic.cinemabh.repository.UserRepository;
 import com.edahzdralovic.cinemabh.service.AuthService;
+import com.edahzdralovic.cinemabh.service.VerificationService;
+import com.edahzdralovic.cinemabh.util.CookieUtils;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
+
+import static com.edahzdralovic.cinemabh.util.CookieUtils.extractCookie;
+import static com.edahzdralovic.cinemabh.util.StringConstants.*;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -20,7 +32,9 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController{
    private final AuthService authService;
    private final UserRepository userRepository;
-
+   private final VerificationService verificationService;
+   @Value("${COOKIE_SECURE}") // for deployment this is true on local it is false
+   private boolean cookieSecure;
 
    @PostMapping("/register")
    public ResponseEntity <UserResponseDto> register(@RequestBody AuthRequestDto request){
@@ -28,20 +42,68 @@ public class AuthController{
    }
 
    @PostMapping("/login")
-   public ResponseEntity <AuthResponse> login(@RequestBody AuthRequestDto request){
-      return ResponseEntity.ok(authService.login(request));
+   public ResponseEntity <?> login(@RequestBody AuthRequestDto request){
+      return authService.login(request);
    }
 
    @PostMapping("/refresh")
-   public ResponseEntity <AuthResponse> refresh(@RequestBody RefreshTokenRequest request){
-      return ResponseEntity.ok(authService.refreshToken(request.refreshToken()));
+   public ResponseEntity <?> refresh(HttpServletRequest request){
+      String refreshToken = extractCookie(request, REFRESH_TOKEN_KEY_WORD);
+      if(refreshToken == null)
+         throw new SessionExpiredException();
+      return authService.refresh(refreshToken);
    }
 
    @PostMapping("/logout")
-   public ResponseEntity <String> logout(Authentication authentication){
-      if(authentication != null){
-         authService.logout(authentication.getName());
+   public ResponseEntity <?> logout(HttpServletRequest request){
+      String refreshToken = extractCookie(request, REFRESH_TOKEN_KEY_WORD);
+
+      if(refreshToken != null){
+         authService.logout(refreshToken);
       }
-      return ResponseEntity.ok("Logged out successfully");
+      ResponseCookie clearAccess = CookieUtils.clearCookie(ACCESS_TOKEN_KEY_WORD, cookieSecure);
+      ResponseCookie clearRefresh = CookieUtils.clearCookie(REFRESH_TOKEN_KEY_WORD, cookieSecure);
+
+      return ResponseEntity.ok()
+         .header(HttpHeaders.SET_COOKIE, clearAccess.toString())
+         .header(HttpHeaders.SET_COOKIE, clearRefresh.toString())
+         .build();
+   }
+
+   @PostMapping("/verify")
+   public ResponseEntity <?> verify(@RequestBody VerifyDto dto){
+      verificationService.verify(dto);
+
+      return ResponseEntity.ok().build();
+   }
+
+   @PostMapping("/forgot-password")
+   public ResponseEntity <Void> forgot(@RequestBody UserResponseDto dto){
+      authService.forgotPassword(dto.email());
+
+      return ResponseEntity.ok().build();
+   }
+
+   @PostMapping("/reset-password")
+   public ResponseEntity <Void> reset(@RequestBody ResetPasswordDto dto){
+      authService.resetPassword(dto);
+
+      return ResponseEntity.ok().build();
+   }
+
+   @PostMapping("/resend-verification")
+   public ResponseEntity<Void> resend(@RequestBody VerifyDto dto){
+      verificationService.resendCode(dto.email(), dto.type());
+      return ResponseEntity.ok().build();
+   }
+
+   @GetMapping("/username")
+   public ResponseEntity <?> username(Authentication auth){
+      if(auth == null){
+         return ResponseEntity.ok(Map.of(AUTH, NULL));
+      }
+      return ResponseEntity.ok(Map.of(
+         EMAIL_KEY_WORD, auth.getName()
+      ));
    }
 }

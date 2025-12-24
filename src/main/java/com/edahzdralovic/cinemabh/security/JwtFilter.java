@@ -3,6 +3,7 @@ package com.edahzdralovic.cinemabh.security;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.ApplicationContext;
@@ -15,15 +16,15 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
-import static com.edahzdralovic.cinemabh.util.StringConstants.AUTHORIZATION;
-import static com.edahzdralovic.cinemabh.util.StringConstants.BEARER;
+import static com.edahzdralovic.cinemabh.util.StringConstants.ACCESS_TOKEN_KEY_WORD;
+import static com.edahzdralovic.cinemabh.util.StringConstants.AUTH_URL;
 
 @Component
-public class JwtFilter extends OncePerRequestFilter {
+public class JwtFilter extends OncePerRequestFilter{
    private final JWTService jwtService;
    private final ApplicationContext context;
 
-   public JwtFilter(JWTService jwtService, ApplicationContext context) {
+   public JwtFilter(JWTService jwtService, ApplicationContext context){
       this.jwtService = jwtService;
       this.context = context;
    }
@@ -32,41 +33,53 @@ public class JwtFilter extends OncePerRequestFilter {
    protected void doFilterInternal(HttpServletRequest request,
                                    HttpServletResponse response,
                                    FilterChain filterChain)
-      throws ServletException, IOException {
+      throws ServletException, IOException{
 
-      if (request.getServletPath().startsWith("/api/auth")) {
+      if(request.getServletPath().startsWith(AUTH_URL)){
          filterChain.doFilter(request, response);
          return;
       }
-      String authHeader = request.getHeader(AUTHORIZATION);
-      String authToken = null;
-      String authUser = null;
 
-      if (authHeader != null && authHeader.startsWith(BEARER)) {
-         authToken = authHeader.substring(7);
-         try {
-            authUser = jwtService.extractEmail(authToken);
-         } catch (JwtException e) {
-            authUser = null;
-         }
-      }
-      if (authUser != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-         UserDetails userDetails =
-            context.getBean(MyUserDetailsService.class).loadUserByUsername(authUser);
-         if (jwtService.validateToken(authToken, userDetails)) {
-            UsernamePasswordAuthenticationToken token =
-               new UsernamePasswordAuthenticationToken(
-                  userDetails,
-                  null,
-                  userDetails.getAuthorities()
+      String token = extractCookie(request, ACCESS_TOKEN_KEY_WORD);
+
+      if(token != null && SecurityContextHolder.getContext().getAuthentication() == null){
+         try{
+            String email = jwtService.extractEmail(token);
+
+            UserDetails userDetails =
+               context.getBean(MyUserDetailsService.class)
+                  .loadUserByUsername(email);
+
+            if(jwtService.validateToken(token, userDetails)){
+
+               UsernamePasswordAuthenticationToken authToken =
+                  new UsernamePasswordAuthenticationToken(
+                     userDetails,
+                     null,
+                     userDetails.getAuthorities()
+                  );
+
+               authToken.setDetails(
+                  new WebAuthenticationDetailsSource().buildDetails(request)
                );
-            token.setDetails(
-               new WebAuthenticationDetailsSource().buildDetails(request)
-            );
-            SecurityContextHolder.getContext().setAuthentication(token);
+
+               SecurityContextHolder.getContext().setAuthentication(authToken);
+            }
+
+         } catch(JwtException ignored){
          }
       }
-
       filterChain.doFilter(request, response);
+   }
+
+   private String extractCookie(HttpServletRequest request, String name){
+      if(request.getCookies() == null) return null;
+
+      for(Cookie cookie : request.getCookies()){
+         if(cookie.getName().equals(name)){
+            return cookie.getValue();
+         }
+      }
+      return null;
    }
 }

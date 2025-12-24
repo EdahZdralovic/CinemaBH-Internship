@@ -1,5 +1,6 @@
 package com.edahzdralovic.cinemabh.security;
 
+import com.edahzdralovic.cinemabh.model.enums.UserRoleEnum;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
@@ -13,6 +14,7 @@ import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
@@ -23,16 +25,18 @@ public class JWTService {
    private static final long ACCESS_TOKEN_VALIDITY = 10 * 60 * 1000;
    private static final long REFRESH_TOKEN_VALIDITY = 30 * 24 * 60 * 60 * 1000;
 
-   @Value ("${jwt.secret}")
+   @Value ("${JWT_SECRET}")
    private String secretKey;
 
    private SecretKey getSigningKey() {
       return Keys.hmacShaKeyFor(secretKey.getBytes(StandardCharsets.UTF_8));
    }
 
-   public String generateAccessToken(String email) {
+   public String generateAccessToken(String email, UserRoleEnum role) {
       Map <String, Object> claims = new HashMap <>();
       claims.put(TYPE, ACCESS);
+      claims.put("role", role.name());
+
       return Jwts.builder()
          .claims()
          .add(claims)
