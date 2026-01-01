@@ -1,6 +1,6 @@
 package com.edahzdralovic.cinemabh.mapper;
 
-import com.edahzdralovic.cinemabh.dto.MovieDto;
+import com.edahzdralovic.cinemabh.dto.moviesDto.MovieDto;
 import com.edahzdralovic.cinemabh.model.Movie;
 import com.edahzdralovic.cinemabh.model.MovieGenre;
 import com.edahzdralovic.cinemabh.model.Projection;

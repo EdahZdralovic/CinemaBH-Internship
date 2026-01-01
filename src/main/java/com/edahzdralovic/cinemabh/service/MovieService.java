@@ -1,8 +1,8 @@
 package com.edahzdralovic.cinemabh.service;
 
-import com.edahzdralovic.cinemabh.dto.MovieDetailsDto;
-import com.edahzdralovic.cinemabh.dto.MovieDto;
-import com.edahzdralovic.cinemabh.dto.MovieFilterParams;
+import com.edahzdralovic.cinemabh.dto.moviesDto.MovieDetailsDto;
+import com.edahzdralovic.cinemabh.dto.moviesDto.MovieDto;
+import com.edahzdralovic.cinemabh.dto.moviesDto.MovieFilterParams;
 import com.edahzdralovic.cinemabh.exception.notfound.MovieNotFoundException;
 import com.edahzdralovic.cinemabh.mapper.MovieDetailsMapper;
 import com.edahzdralovic.cinemabh.mapper.MovieMapper;

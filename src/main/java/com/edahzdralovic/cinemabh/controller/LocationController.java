@@ -1,6 +1,6 @@
 package com.edahzdralovic.cinemabh.controller;
 
-import com.edahzdralovic.cinemabh.dto.LocationDto;
+import com.edahzdralovic.cinemabh.dto.venuesDto.LocationDto;
 import com.edahzdralovic.cinemabh.service.LocationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;

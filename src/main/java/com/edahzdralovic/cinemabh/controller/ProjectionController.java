@@ -1,10 +1,13 @@
 package com.edahzdralovic.cinemabh.controller;
 
-import com.edahzdralovic.cinemabh.dto.ProjectionDto;
-import com.edahzdralovic.cinemabh.dto.ProjectionSeatLayoutDto;
+import com.edahzdralovic.cinemabh.dto.projectionDto.ProjectionDto;
+import com.edahzdralovic.cinemabh.dto.projectionDto.ProjectionSeatLayoutDto;
+import com.edahzdralovic.cinemabh.security.UserPrincipal;
 import com.edahzdralovic.cinemabh.service.ProjectionSeatService;
 import com.edahzdralovic.cinemabh.service.ProjectionService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -51,6 +54,22 @@ public class ProjectionController{
       @PathVariable Long projectionId
    ) {
       return projectionSeatService.getSeatLayoutForProjection(projectionId);
+   }
+
+
+   @PostMapping("/{projectionId}/seats/reserve")
+   public ResponseEntity<Long> reserveSeats(
+      @PathVariable Long projectionId,
+      @RequestBody List<Long> seatIds,
+      @AuthenticationPrincipal UserPrincipal principal
+   ) {
+      Long bookingId = projectionSeatService.reserveSeats(
+         projectionId,
+         seatIds,
+         principal.getId()
+      );
+
+      return ResponseEntity.ok(bookingId);
    }
 
 }

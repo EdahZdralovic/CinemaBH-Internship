@@ -3,6 +3,7 @@ package com.edahzdralovic.cinemabh.model;
 import com.edahzdralovic.cinemabh.model.enums.BookingStatusEnum;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.Getter;
 
 import java.sql.Timestamp;
 import java.util.List;
@@ -10,6 +11,7 @@ import java.util.List;
 @Data
 @Entity
 @Table (name = "bookings")
+@Getter
 public class Booking {
     @Id
     @GeneratedValue (strategy = GenerationType.IDENTITY)
@@ -29,6 +31,8 @@ public class Booking {
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
-    @OneToMany (mappedBy = "booking")
-    private List <Ticket> tickets;
+   @OneToMany(mappedBy = "booking")
+   private List<Ticket> tickets;
+
+
 }

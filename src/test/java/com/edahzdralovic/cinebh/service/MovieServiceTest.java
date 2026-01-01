@@ -1,7 +1,7 @@
 package com.edahzdralovic.cinemabh.service;
 
-import com.edahzdralovic.cinemabh.dto.MovieDto;
-import com.edahzdralovic.cinemabh.dto.MovieFilterParams;
+import com.edahzdralovic.cinemabh.dto.moviesDto.MovieDto;
+import com.edahzdralovic.cinemabh.dto.moviesDto.MovieFilterParams;
 import com.edahzdralovic.cinemabh.mapper.MovieMapper;
 import com.edahzdralovic.cinemabh.model.Movie;
 import com.edahzdralovic.cinemabh.repository.MovieRepository;

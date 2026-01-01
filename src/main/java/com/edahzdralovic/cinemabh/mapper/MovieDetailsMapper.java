@@ -1,7 +1,7 @@
 package com.edahzdralovic.cinemabh.mapper;
 
-import com.edahzdralovic.cinemabh.dto.MovieCrewDto;
-import com.edahzdralovic.cinemabh.dto.MovieDetailsDto;
+import com.edahzdralovic.cinemabh.dto.moviesDto.MovieCrewDto;
+import com.edahzdralovic.cinemabh.dto.moviesDto.MovieDetailsDto;
 import com.edahzdralovic.cinemabh.model.Movie;
 import com.edahzdralovic.cinemabh.model.MovieCrew;
 import com.edahzdralovic.cinemabh.model.MovieGenre;

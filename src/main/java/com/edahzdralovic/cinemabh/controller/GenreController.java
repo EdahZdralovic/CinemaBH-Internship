@@ -1,6 +1,6 @@
 package com.edahzdralovic.cinemabh.controller;
 
-import com.edahzdralovic.cinemabh.dto.GenreDto;
+import com.edahzdralovic.cinemabh.dto.moviesDto.GenreDto;
 import com.edahzdralovic.cinemabh.service.GenreService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;

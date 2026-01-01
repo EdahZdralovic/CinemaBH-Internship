@@ -1,12 +1,10 @@
 package com.edahzdralovic.cinemabh.controller;
 
-import com.edahzdralovic.cinemabh.dto.AuthRequestDto;
-import com.edahzdralovic.cinemabh.dto.ResetPasswordDto;
-import com.edahzdralovic.cinemabh.dto.UserResponseDto;
-import com.edahzdralovic.cinemabh.dto.VerifyDto;
-import com.edahzdralovic.cinemabh.exception.notfound.UserNotFoundException;
+import com.edahzdralovic.cinemabh.dto.authDto.AuthRequestDto;
+import com.edahzdralovic.cinemabh.dto.authDto.ResetPasswordDto;
+import com.edahzdralovic.cinemabh.dto.userDto.UserResponseDto;
+import com.edahzdralovic.cinemabh.dto.paymentDto.VerifyDto;
 import com.edahzdralovic.cinemabh.exception.unauthorized.SessionExpiredException;
-import com.edahzdralovic.cinemabh.model.User;
 import com.edahzdralovic.cinemabh.repository.UserRepository;
 import com.edahzdralovic.cinemabh.service.AuthService;
 import com.edahzdralovic.cinemabh.service.VerificationService;
@@ -18,7 +16,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;

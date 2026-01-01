@@ -1,8 +1,8 @@
 package com.edahzdralovic.cinemabh.controller;
 
-import com.edahzdralovic.cinemabh.dto.MovieDetailsDto;
-import com.edahzdralovic.cinemabh.dto.MovieDto;
-import com.edahzdralovic.cinemabh.dto.MovieFilterParams;
+import com.edahzdralovic.cinemabh.dto.moviesDto.MovieDetailsDto;
+import com.edahzdralovic.cinemabh.dto.moviesDto.MovieDto;
+import com.edahzdralovic.cinemabh.dto.moviesDto.MovieFilterParams;
 import com.edahzdralovic.cinemabh.service.MovieService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;

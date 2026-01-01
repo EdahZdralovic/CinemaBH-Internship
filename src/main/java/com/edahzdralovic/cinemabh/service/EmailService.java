@@ -56,6 +56,60 @@ public class EmailService{
          .block();
    }
 
+   public void sendPaymentSuccessEmail(
+      String to,
+      String fullName,
+      Long bookingId,
+      String movieTitle,
+      long amountKM
+   ){
+      String subject = "Payment successful 🎉";
 
+      String textMessage = """
+         Hi %s,
+         
+         Your payment was successful.
+         
+         Booking ID: %d
+         Movie: %s
+         Total paid: %d KM
+         
+         Thank you for using CineBH 🎬
+         """
+         .formatted(fullName, bookingId, movieTitle, amountKM);
+
+      String html = """
+         <h2>Payment successful 🎉</h2>
+         <p>Hi <b>%s</b>,</p>
+         <p>Your payment has been completed successfully.</p>
+         <ul>
+            <li><b>Booking ID:</b> %d</li>
+            <li><b>Movie:</b> %s</li>
+            <li><b>Total paid:</b> %d KM</li>
+         </ul>
+         <p>Enjoy the movie 🍿</p>
+         <p><b>CineBH</b></p>
+         """
+         .formatted(fullName, bookingId, movieTitle, amountKM);
+
+      Map <String, Object> body = Map.of(
+         "from", EMAIL_FROM,
+         "to", to,
+         "subject", subject,
+         "text", textMessage,
+         "html", html
+      );
+
+      webClient.post()
+         .uri(EMAIL_URL)
+         .bodyValue(body)
+         .retrieve()
+         .onStatus(status -> status.isError(), response ->
+            response.bodyToMono(String.class)
+               .map(msg -> new RuntimeException("EMAIL ERROR: " + msg))
+         )
+         .bodyToMono(String.class)
+         .block();
+   }
 
 }

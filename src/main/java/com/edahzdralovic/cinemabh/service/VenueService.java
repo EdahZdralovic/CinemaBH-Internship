@@ -1,8 +1,8 @@
 package com.edahzdralovic.cinemabh.service;
 
 
-import com.edahzdralovic.cinemabh.dto.VenueCardDto;
-import com.edahzdralovic.cinemabh.dto.VenueDto;
+import com.edahzdralovic.cinemabh.dto.venuesDto.VenueCardDto;
+import com.edahzdralovic.cinemabh.dto.venuesDto.VenueDto;
 import com.edahzdralovic.cinemabh.mapper.VenueMapper;
 import com.edahzdralovic.cinemabh.model.Venue;
 import com.edahzdralovic.cinemabh.repository.VenueRepository;

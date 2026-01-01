@@ -1,6 +1,6 @@
 package com.edahzdralovic.cinemabh.service;
 
-import com.edahzdralovic.cinemabh.dto.GenreDto;
+import com.edahzdralovic.cinemabh.dto.moviesDto.GenreDto;
 import com.edahzdralovic.cinemabh.mapper.GenreMapper;
 import com.edahzdralovic.cinemabh.repository.GenreRepository;
 import com.edahzdralovic.cinemabh.repository.specification.GenreSpecifications;

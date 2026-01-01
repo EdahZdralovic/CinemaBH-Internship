@@ -1,8 +1,8 @@
 package com.edahzdralovic.cinemabh.controller;
 
 
-import com.edahzdralovic.cinemabh.dto.VenueCardDto;
-import com.edahzdralovic.cinemabh.dto.VenueDto;
+import com.edahzdralovic.cinemabh.dto.venuesDto.VenueCardDto;
+import com.edahzdralovic.cinemabh.dto.venuesDto.VenueDto;
 import com.edahzdralovic.cinemabh.service.VenueService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageImpl;

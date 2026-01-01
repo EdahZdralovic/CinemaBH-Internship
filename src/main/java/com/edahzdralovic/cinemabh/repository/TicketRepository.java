@@ -10,4 +10,7 @@ import java.util.List;
 public interface TicketRepository extends JpaRepository <Ticket, Long>{
 
    List <Ticket> findByProjectionId(Long projectionId);
+
+   List<Ticket> findByProjectionIdAndSeatIdIn(Long projectionId, List<Long> seatIds);
+
 }

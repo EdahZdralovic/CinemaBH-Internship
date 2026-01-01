@@ -1,6 +1,6 @@
 package com.edahzdralovic.cinemabh.service;
 
-import com.edahzdralovic.cinemabh.dto.SeatStatusDto;
+import com.edahzdralovic.cinemabh.dto.projectionDto.SeatStatusDto;
 import com.edahzdralovic.cinemabh.mapper.SeatStatusMapper;
 import com.edahzdralovic.cinemabh.model.Projection;
 import com.edahzdralovic.cinemabh.model.Seat;
@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+
 @Service
 @RequiredArgsConstructor
 public class SeatService {
@@ -34,11 +35,9 @@ public class SeatService {
 
       List<Seat> seats = seatRepository.findByHallId(hallId);
 
-      List<Ticket> tickets =
-         ticketRepository.findByProjectionId(projectionId);
-
       Map<Long, BookingStatusEnum> seatStatusMap =
-         tickets.stream()
+         ticketRepository.findByProjectionId(projectionId)
+            .stream()
             .collect(Collectors.toMap(
                t -> t.getSeat().getId(),
                t -> t.getBooking().getStatus(),
@@ -48,17 +47,16 @@ public class SeatService {
       return seats.stream()
          .map(seat -> {
             BookingStatusEnum status = seatStatusMap.get(seat.getId());
-
-            SeatAvailability availability =
-               status == BookingStatusEnum.PAID
-                  ? SeatAvailability.SOLD
-                  : status == BookingStatusEnum.RESERVED
-                  ? SeatAvailability.RESERVED
-                  : SeatAvailability.FREE;
-
+            SeatAvailability availability = mapToAvailability(status);
             return seatStatusMapper.toDto(seat, availability);
          })
          .toList();
+   }
 
+   private SeatAvailability mapToAvailability(BookingStatusEnum status) {
+      if (status == null) return SeatAvailability.FREE;
+      if (status == BookingStatusEnum.PAID) return SeatAvailability.SOLD;
+      if (status == BookingStatusEnum.RESERVED) return SeatAvailability.RESERVED;
+      return SeatAvailability.FREE;
    }
 }

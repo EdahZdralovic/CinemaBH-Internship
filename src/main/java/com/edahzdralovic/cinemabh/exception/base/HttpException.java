@@ -1,9 +1,13 @@
 package com.edahzdralovic.cinemabh.exception.base;
 
+import lombok.Getter;
 import org.springframework.http.HttpStatus;
 
 public abstract class HttpException extends RuntimeException {
+
+   @Getter
    private final HttpStatus status;
+
    private final String message;
 
    protected HttpException(HttpStatus status, String message) {
@@ -11,7 +15,8 @@ public abstract class HttpException extends RuntimeException {
       this.status = status;
       this.message = message;
    }
-   public HttpStatus getStatus() { return status; }
-   @Override public String getMessage() { return message; }
+
+   @Override
+   public String getMessage() { return message; }
 }
 

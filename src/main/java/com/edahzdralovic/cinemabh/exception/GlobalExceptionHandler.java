@@ -6,6 +6,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.Map;
 
+import static com.edahzdralovic.cinemabh.util.StringConstants.INTERNAL_SERVER_ERROR;
+
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -21,6 +23,6 @@ public class GlobalExceptionHandler {
    public ResponseEntity<?> handleOther(Exception e) {
       return ResponseEntity
          .status(500)
-         .body(Map.of("message", "Internal server error"));
+         .body(Map.of("message", INTERNAL_SERVER_ERROR));
    }
 }

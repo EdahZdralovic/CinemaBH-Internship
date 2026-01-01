@@ -10,42 +10,49 @@ import java.util.Collections;
 
 import static com.edahzdralovic.cinemabh.util.StringConstants.COSTUMER;
 
-public class UserPrincipal implements UserDetails {
+public class UserPrincipal implements UserDetails{
    private final User user;
 
-   public UserPrincipal(User user) {
+   public UserPrincipal(User user){
       this.user = user;
    }
 
    @Override
-   public Collection <? extends GrantedAuthority> getAuthorities() {
+   public Collection <? extends GrantedAuthority> getAuthorities(){
       return Collections.singleton(new SimpleGrantedAuthority(COSTUMER));
    }
+
    @Override
-   public String getPassword() {
+   public String getPassword(){
       return user.getPasswordHash();
    }
 
+   public User getUser() {
+      return user;
+   }
+
    @Override
-   public String getUsername() {
+   public String getUsername(){
       return user.getEmail();
    }
 
+   public Long getId(){return user.getId();}
+
    @Override
-   public boolean isAccountNonExpired() {
+   public boolean isAccountNonExpired(){
       return true;
    }
 
-  @Override
-  public boolean isEnabled() {return user.isEmailVerified();}
-
-  @Override
-  public boolean isAccountNonLocked() {
-    return true;
-  }
+   @Override
+   public boolean isEnabled(){return user.isEmailVerified();}
 
    @Override
-   public boolean isCredentialsNonExpired() {
+   public boolean isAccountNonLocked(){
+      return true;
+   }
+
+   @Override
+   public boolean isCredentialsNonExpired(){
       return true;
    }
 }

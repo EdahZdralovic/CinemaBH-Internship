@@ -1,9 +1,9 @@
 package com.edahzdralovic.cinemabh.service;
 
-import com.edahzdralovic.cinemabh.dto.AuthRequestDto;
-import com.edahzdralovic.cinemabh.dto.AuthResponse;
-import com.edahzdralovic.cinemabh.dto.ResetPasswordDto;
-import com.edahzdralovic.cinemabh.dto.UserResponseDto;
+import com.edahzdralovic.cinemabh.dto.authDto.AuthRequestDto;
+import com.edahzdralovic.cinemabh.dto.authDto.AuthResponse;
+import com.edahzdralovic.cinemabh.dto.authDto.ResetPasswordDto;
+import com.edahzdralovic.cinemabh.dto.userDto.UserResponseDto;
 import com.edahzdralovic.cinemabh.exception.badrequest.InvalidCredentialsException;
 import com.edahzdralovic.cinemabh.exception.badrequest.InvalidEmailException;
 import com.edahzdralovic.cinemabh.exception.badrequest.InvalidPasswordException;

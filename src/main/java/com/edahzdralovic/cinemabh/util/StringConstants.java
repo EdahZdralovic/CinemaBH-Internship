@@ -24,6 +24,7 @@ public final class StringConstants{
       "and one uppercase letter.";
    public static final String MOVIE_NOT_FOUND = "This movie is not added yet, please try another movie.";
    public static final String PROJECTION_NOT_FOUND = "This projection does not exist.";
+   public static final String INTERNAL_SERVER_ERROR = "Internal Server Error";
    //REGEX
    public static final String EMAIL_REGEX = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
    public static final String PASSWORD_REGEX = "^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).{8,}$";
