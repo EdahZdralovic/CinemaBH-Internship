@@ -26,7 +26,7 @@ public class StripeWebhookService{
    private final BookingRepository bookingRepository;
    private final EmailService emailService;
 
-   @Value("${stripe.webhook-secret}")
+   @Value("${STRIPE_WEBHOOK_SECRET}")
    private String webhookSecret;
 
    public void handleWebhook(String payload, String signature) throws Exception{
