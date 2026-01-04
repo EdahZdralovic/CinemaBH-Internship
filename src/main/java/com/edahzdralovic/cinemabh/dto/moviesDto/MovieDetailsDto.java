@@ -15,13 +15,13 @@ public record MovieDetailsDto(
    String pgRating,
    BigDecimal imdbRating,
    BigDecimal rottenTomatoesRating,
-   List<String> genres,
-   List<String> mediaPhotoUrls,
+   List <String> genres,
+   List <String> mediaPhotoUrls,
    String mediaVideoUrl,
-   List<MovieCrewDto> crew,
+   List <MovieCrewDto> crew,
    List <LocalTime> projectionTimes,
    Date projectionStart,
    Date projectionEnd
-) {}
+){}
 
 

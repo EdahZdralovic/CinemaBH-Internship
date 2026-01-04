@@ -28,7 +28,7 @@ public class PaymentService{
 
    private static long applyAsLong(Ticket t){return t.getSeat().getSeatType().getPrice().longValue();}
 
-   public String createPaymentIntent(Long bookingId) throws StripeException{
+   public String createPaymentIntent(Long bookingId, Long userId) throws StripeException{
 
       Booking booking = bookingRepository.findById(bookingId)
          .orElseThrow(() -> new IllegalStateException("Booking not found"));
@@ -78,19 +78,19 @@ public class PaymentService{
 
       return customer.getId();
    }
-   public List<CardDto> getSavedCards(User user) throws StripeException {
 
-      if (user.getStripeCustomerId() == null) {
+   public List<CardDto> getSavedCards(Long userId) throws StripeException {
+      User user = userRepository.findById(userId)
+         .orElseThrow(() -> new RuntimeException("User not found"));
+
+      String customerId = user.getStripeCustomerId();
+      if (customerId == null || customerId.isBlank()) {
          return List.of();
       }
 
-      PaymentMethodCollection methods =
-         PaymentMethod.list(
-            Map.of(
-               "customer", user.getStripeCustomerId(),
-               "type", "card"
-            )
-         );
+      PaymentMethodCollection methods = PaymentMethod.list(
+         Map.of("customer", customerId, "type", "card")
+      );
 
       return methods.getData().stream()
          .map(pm -> new CardDto(
@@ -102,5 +102,4 @@ public class PaymentService{
          ))
          .toList();
    }
-
 }

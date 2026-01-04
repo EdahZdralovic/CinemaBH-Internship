@@ -1,5 +1,7 @@
 package com.edahzdralovic.cinemabh.service;
 
+import com.edahzdralovic.cinemabh.exception.badrequest.BookingNotPayable;
+import com.edahzdralovic.cinemabh.exception.notfound.BookingNotFound;
 import com.edahzdralovic.cinemabh.model.Booking;
 import com.edahzdralovic.cinemabh.model.Ticket;
 import com.edahzdralovic.cinemabh.model.enums.BookingStatusEnum;
@@ -12,6 +14,10 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.sql.Timestamp;
+import java.util.List;
+
+import static com.edahzdralovic.cinemabh.util.StringConstants.BOOKING_ID;
+import static com.edahzdralovic.cinemabh.util.StringConstants.STRIPE_PAYMENT_INTEND_SUCCEEDED;
 
 @Service
 @RequiredArgsConstructor
@@ -20,7 +26,7 @@ public class StripeWebhookService{
    private final BookingRepository bookingRepository;
    private final EmailService emailService;
 
-   @Value("${stripe.webhook-secret:}")
+   @Value("${stripe.webhook-secret}")
    private String webhookSecret;
 
    public void handleWebhook(String payload, String signature) throws Exception{
@@ -31,7 +37,7 @@ public class StripeWebhookService{
          webhookSecret
       );
 
-      if("payment_intent.succeeded".equals(event.getType())){
+      if (STRIPE_PAYMENT_INTEND_SUCCEEDED.equals(event.getType())) {
 
          PaymentIntent intent =
             (PaymentIntent) event.getDataObjectDeserializer()
@@ -39,17 +45,35 @@ public class StripeWebhookService{
                .orElseThrow();
 
          Long bookingId =
-            Long.valueOf(intent.getMetadata().get("bookingId"));
+            Long.valueOf(intent.getMetadata().get(BOOKING_ID));
 
          Booking booking = bookingRepository.findById(bookingId)
-            .orElseThrow(() -> new IllegalStateException("Booking not found"));
+            .orElseThrow(BookingNotFound::new);
 
          Ticket firstTicket = booking.getTickets().stream()
             .findFirst()
-            .orElseThrow(() -> new IllegalStateException("No tickets in booking"));
+            .orElseThrow(BookingNotPayable::new);
+
+         var projection = firstTicket.getProjection();
 
          String movieTitle =
-            firstTicket.getProjection().getMovie().getTitle();
+            projection.getMovie().getTitle();
+
+         String venueName =
+            projection.getCinemaHall().getVenue().getName();
+
+         String hallName =
+            projection.getCinemaHall().getName();
+
+         String projectionDate =
+            projection.getDateOfProjection().toLocalDate().toString();
+
+         String projectionTime =
+            projection.getTimeOfProjection().toLocalTime().toString();
+
+         List <String> seats = booking.getTickets().stream()
+            .map(t -> t.getSeat().getSeatRow() + t.getSeat().getSeatColumn())
+            .toList();
 
          long totalPriceKM = booking.getTickets().stream()
             .mapToLong(t -> t.getSeat().getSeatType().getPrice().longValue())
@@ -64,8 +88,14 @@ public class StripeWebhookService{
             booking.getUser().getFullName(),
             booking.getId(),
             movieTitle,
+            venueName,
+            hallName,
+            projectionDate,
+            projectionTime,
+            seats,
             totalPriceKM
          );
       }
+
    }
 }

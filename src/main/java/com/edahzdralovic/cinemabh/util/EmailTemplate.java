@@ -2,6 +2,8 @@ package com.edahzdralovic.cinemabh.util;
 
 import com.edahzdralovic.cinemabh.model.enums.VerificationType;
 
+import java.util.List;
+
 public class EmailTemplate{
 
    public String buildHtml(String code, VerificationType type){
@@ -120,4 +122,81 @@ public class EmailTemplate{
          year
       );
    }
+
+   public String buildPaymentSuccessHtml(
+      String fullName,
+      Long bookingId,
+      String movieTitle,
+      String venueName,
+      String hallName,
+      String projectionDate,
+      String projectionTime,
+      List <String> seats,
+      long amountKM
+   ){
+      int year = java.time.Year.now().getValue();
+
+      String seatsHtml = seats.stream()
+         .map(seat -> "<span style=\"display:inline-block;background:#111827;color:#fff;"
+            + "padding:4px 8px;border-radius:8px;font-size:12px;margin-left:4px;\">"
+            + seat + "</span>")
+         .reduce("", String::concat);
+
+      return """
+         <!doctype html>
+         <html lang="en">
+         <head>
+           <meta charset="utf-8" />
+           <title>Payment successful</title>
+         </head>
+         
+         <body style="margin:0;font-family:Arial;background:#f6f7fb;">
+           <table width="100%%" cellpadding="0" cellspacing="0">
+             <tr>
+               <td align="center" style="padding:32px;">
+                 <table width="600" style="background:#fff;border-radius:16px;">
+                   <tr>
+                     <td style="padding:24px;background:#0b1220;">
+                       <img src="https://cinebh.vercel.app/assets/logos/Logo.png" width="120"/>
+                     </td>
+                   </tr>
+         
+                   <tr>
+                     <td style="padding:28px;">
+                       <h2>Payment successful 🎉</h2>
+                       <p>Hi <b>%s</b>, your ticket is confirmed.</p>
+         
+                       <table width="100%%" style="background:#f3f4f6;border-radius:12px;padding:16px;">
+                         <tr><td>Movie</td><td align="right"><b>%s</b></td></tr>
+                         <tr><td>Cinema</td><td align="right">%s</td></tr>
+                         <tr><td>Hall</td><td align="right">%s</td></tr>
+                         <tr><td>Date</td><td align="right">%s</td></tr>
+                         <tr><td>Time</td><td align="right">%s</td></tr>
+                         <tr><td>Seats</td><td align="right">%s</td></tr>
+                         <tr><td>Total</td><td align="right"><b>%d KM</b></td></tr>
+                         <tr><td>Booking</td><td align="right">#%d</td></tr>
+                       </table>
+         
+                       <p style="margin-top:16px;">Enjoy the movie 🍿</p>
+                     </td>
+                   </tr>
+         
+                   <tr>
+                     <td style="padding:16px;text-align:center;font-size:12px;color:#6b7280;">
+                       © %d CineBH
+                     </td>
+                   </tr>
+                 </table>
+               </td>
+             </tr>
+           </table>
+         </body>
+         </html>
+         """
+         .formatted(fullName, movieTitle, venueName, hallName, projectionDate, projectionTime, seatsHtml, amountKM,
+            bookingId, year);
+   }
+
 }
+
+

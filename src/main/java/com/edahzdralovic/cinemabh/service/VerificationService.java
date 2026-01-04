@@ -1,7 +1,7 @@
 package com.edahzdralovic.cinemabh.service;
 
 import com.edahzdralovic.cinemabh.dto.authDto.AuthResponse;
-import com.edahzdralovic.cinemabh.dto.paymentDto.VerifyDto;
+import com.edahzdralovic.cinemabh.dto.authDto.VerifyDto;
 import com.edahzdralovic.cinemabh.exception.badrequest.InvalidCodeException;
 import com.edahzdralovic.cinemabh.exception.internal.MailSendFailedException;
 import com.edahzdralovic.cinemabh.exception.notfound.CodeNotFoundException;

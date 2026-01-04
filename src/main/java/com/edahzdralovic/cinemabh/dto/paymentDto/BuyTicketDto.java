@@ -6,12 +6,14 @@ import com.edahzdralovic.cinemabh.dto.projectionDto.SeatStatusDto;
 import com.edahzdralovic.cinemabh.dto.venuesDto.CinemaHallDto;
 
 import java.util.List;
+import java.util.UUID;
 
 public record BuyTicketDto(
+   Long bookingId,
+   UUID sessionId,
+   Long sessionExpiresAt,
    MovieDto movie,
    ProjectionInfoDto projection,
    CinemaHallDto hall,
-   List <SeatStatusDto> seats
+   List<SeatStatusDto> seats
 ) {}
-
-

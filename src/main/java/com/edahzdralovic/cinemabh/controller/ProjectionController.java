@@ -1,5 +1,6 @@
 package com.edahzdralovic.cinemabh.controller;
 
+import com.edahzdralovic.cinemabh.dto.projectionDto.SeatReservationRequest;
 import com.edahzdralovic.cinemabh.dto.projectionDto.ProjectionDto;
 import com.edahzdralovic.cinemabh.dto.projectionDto.ProjectionSeatLayoutDto;
 import com.edahzdralovic.cinemabh.security.UserPrincipal;
@@ -60,16 +61,16 @@ public class ProjectionController{
    @PostMapping("/{projectionId}/seats/reserve")
    public ResponseEntity<Long> reserveSeats(
       @PathVariable Long projectionId,
-      @RequestBody List<Long> seatIds,
+      @RequestBody SeatReservationRequest req,
       @AuthenticationPrincipal UserPrincipal principal
    ) {
       Long bookingId = projectionSeatService.reserveSeats(
          projectionId,
-         seatIds,
-         principal.getId()
+         req.seatIds(),
+         principal.getId(),
+         req.mode(),
+         req.sessionId()
       );
-
       return ResponseEntity.ok(bookingId);
    }
-
 }

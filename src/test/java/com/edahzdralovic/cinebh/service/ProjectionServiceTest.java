@@ -41,7 +41,7 @@ public class ProjectionServiceTest {
                 .thenReturn(projections);
 
         ProjectionDto dto1 = new ProjectionDto(0L, "08:00");
-        ProjectionDto dto2 = new ProjectionDto(1L, "08:00"); // duplicate name
+        ProjectionDto dto2 = new ProjectionDto(1L, "08:00");
         ProjectionDto dto3 = new ProjectionDto(2L, "21:00");
 
         Mockito.when(projectionMapper.toDto(Mockito.any()))

@@ -1,13 +1,16 @@
 package com.edahzdralovic.cinemabh.service;
 
-import com.edahzdralovic.cinemabh.dto.projectionDto.MovieSeatDto;
+import com.edahzdralovic.cinemabh.dto.moviesDto.MovieSeatDto;
 import com.edahzdralovic.cinemabh.dto.projectionDto.ProjectionSeatLayoutDto;
 import com.edahzdralovic.cinemabh.dto.projectionDto.SeatStatusDto;
 import com.edahzdralovic.cinemabh.dto.venuesDto.CinemaHallSeatDto;
 import com.edahzdralovic.cinemabh.dto.venuesDto.VenueSeatDto;
+import com.edahzdralovic.cinemabh.exception.badrequest.SeatAlreadyReserved;
 import com.edahzdralovic.cinemabh.exception.notfound.ProjectionNotFoundException;
+import com.edahzdralovic.cinemabh.exception.notfound.UserNotFoundException;
 import com.edahzdralovic.cinemabh.model.*;
 import com.edahzdralovic.cinemabh.model.enums.BookingStatusEnum;
+import com.edahzdralovic.cinemabh.model.enums.ReservationModeEnum;
 import com.edahzdralovic.cinemabh.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -16,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 
 @Service
@@ -27,7 +31,7 @@ public class ProjectionSeatService{
    private final TicketRepository ticketRepository;
    private final UserRepository userRepository;
    private final BookingRepository bookingRepository;
-
+   private final SeatSessionService seatSessionService;
    private final SeatService seatService;
 
    public ProjectionSeatLayoutDto getSeatLayoutForProjection(Long projectionId){
@@ -67,41 +71,58 @@ public class ProjectionSeatService{
    }
 
    @Transactional
-   public Long reserveSeats(Long projectionId, List <Long> seatIds, Long userId){
-
+   public Long reserveSeats(
+      Long projectionId,
+      List<Long> seatIds,
+      Long userId,
+      ReservationModeEnum mode,
+      UUID sessionId
+   ) {
       Projection projection = projectionRepository.findById(projectionId)
          .orElseThrow(ProjectionNotFoundException::new);
 
-      List <Ticket> existingTickets =
-         ticketRepository.findByProjectionIdAndSeatIdIn(projectionId, seatIds);
+      SeatSession seatSession = null;
 
-      if(!existingTickets.isEmpty()){
-         throw new IllegalStateException("Some seats are already reserved or sold");
+      if (mode == ReservationModeEnum.PAYMENT) {
+         if (sessionId == null) {
+            throw new IllegalStateException("Missing sessionId");
+         }
+         seatSession = seatSessionService.requireValid(sessionId, userId, projectionId);
       }
 
+      List<Ticket> existing =
+         ticketRepository.findByProjectionIdAndSeatIdIn(projectionId, seatIds);
+
+      if (!existing.isEmpty()) throw new SeatAlreadyReserved();
+
       User user = userRepository.findById(userId)
-         .orElseThrow(() -> new IllegalStateException("User not found"));
+         .orElseThrow(UserNotFoundException::new);
 
       Booking booking = new Booking();
       booking.setStatus(BookingStatusEnum.RESERVED);
       booking.setUser(user);
       booking.setCreatedAt(new Timestamp(System.currentTimeMillis()));
 
-      LocalDateTime projectionDateTime =
-         LocalDateTime.of(
+      if (mode == ReservationModeEnum.HOLD) {
+         LocalDateTime projectionDateTime = LocalDateTime.of(
             projection.getDateOfProjection().toLocalDate(),
             projection.getTimeOfProjection().toLocalTime()
          );
+         booking.setReservedUntil(Timestamp.valueOf(projectionDateTime.minusMinutes(60)));
+         booking.setPaymentUntil(null);
+         booking.setSeatSession(null);
+      } else {
+         booking.setPaymentUntil(seatSession.getExpiresAt());
+         booking.setReservedUntil(null);
 
-      booking.setReservedUntil(
-         Timestamp.valueOf(projectionDateTime.minusMinutes(60))
-      );
+         booking.setSeatSession(seatSession);
+      }
 
       bookingRepository.saveAndFlush(booking);
 
-      List <Seat> seats = seatRepository.findAllById(seatIds);
+      List<Seat> seats = seatRepository.findAllById(seatIds);
 
-      List <Ticket> tickets = seats.stream().map(seat -> {
+      List<Ticket> tickets = seats.stream().map(seat -> {
          Ticket t = new Ticket();
          t.setSeat(seat);
          t.setProjection(projection);
@@ -114,4 +135,6 @@ public class ProjectionSeatService{
 
       return booking.getId();
    }
+
+
 }

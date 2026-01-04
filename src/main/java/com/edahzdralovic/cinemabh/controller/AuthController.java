@@ -3,7 +3,7 @@ package com.edahzdralovic.cinemabh.controller;
 import com.edahzdralovic.cinemabh.dto.authDto.AuthRequestDto;
 import com.edahzdralovic.cinemabh.dto.authDto.ResetPasswordDto;
 import com.edahzdralovic.cinemabh.dto.userDto.UserResponseDto;
-import com.edahzdralovic.cinemabh.dto.paymentDto.VerifyDto;
+import com.edahzdralovic.cinemabh.dto.authDto.VerifyDto;
 import com.edahzdralovic.cinemabh.exception.unauthorized.SessionExpiredException;
 import com.edahzdralovic.cinemabh.repository.UserRepository;
 import com.edahzdralovic.cinemabh.service.AuthService;

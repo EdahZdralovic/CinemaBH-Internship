@@ -1,4 +1,4 @@
-package com.edahzdralovic.cinemabh.dto.projectionDto;
+package com.edahzdralovic.cinemabh.dto.moviesDto;
 
 import com.edahzdralovic.cinemabh.model.enums.PgRatingEnum;
 

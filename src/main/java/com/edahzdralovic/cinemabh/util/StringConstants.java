@@ -25,6 +25,15 @@ public final class StringConstants{
    public static final String MOVIE_NOT_FOUND = "This movie is not added yet, please try another movie.";
    public static final String PROJECTION_NOT_FOUND = "This projection does not exist.";
    public static final String INTERNAL_SERVER_ERROR = "Internal Server Error";
+   public static final String BOOKING_NOT_FOUND = "Booking not found. Please try again.";
+   public static final String BOOKING_HAS_NO_TICKETS = "Booking has no seats. Please select at least one seat. ";
+   public static final String NOT_SAME_USER_PAYMENT = "Your profile is not allowed here because this is not your " +
+      "booking. ";
+   public static final String BOOKING_NOT_PAYABLE = "Booking not payable. Please try with new booking.";
+   public static final String SEATS_ALREADY_RESERVED = "Some seats are already reserved or sold";
+   public static final String SESSION_USER_MISMATCH = "This session doesn't belong to this user.";
+   public static final String TICKET_GENERATOR_FAILED = "Failed to generate ticket PDF";
+
    //REGEX
    public static final String EMAIL_REGEX = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
    public static final String PASSWORD_REGEX = "^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).{8,}$";
@@ -34,8 +43,9 @@ public final class StringConstants{
    public static final String ACCESS_TOKEN_KEY_WORD = "access_token";
    public static final String EMAIL_KEY_WORD = "email";
    public static final String ROLE_KEY_WORD = "role";
-
-
+   public static final String STRIPE_PAYMENT_INTEND_SUCCEEDED = "payment_intent.succeeded";
+   public static final String BOOKING_ID = "bookingId"
+;
    //ROUTES
    public static final String AUTH_URL = "/api/auth";
    public static final String EMAIL_URL = "/emails";
@@ -59,7 +69,9 @@ public final class StringConstants{
    public static final String EMAIL_FROM = "CineBH <noreply@mail.edahzdralovic.life>";
    public static final String EMAIL_SUBJECT_VERIFY = "Verify your email";
    public static final String EMAIL_SUBJECT_RESET = "Reset your password";
+   public static final String WEB_PAGE_URL = "https://cinebh.vercel.app";
    public static String EMAIL_MESSAGE_VERIFY(String code){return "Welcome to CineBH. Your verification code is: " + code + ". Code is valid for next 10 minutes.";}
+
    public static String EMAIL_MESSAGE_RESET(String code){
       return "Your password reset code is: " + code + ". Code is " +
          "valid for next 10 minutes.";

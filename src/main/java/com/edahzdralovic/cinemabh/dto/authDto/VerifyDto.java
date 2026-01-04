@@ -1,4 +1,4 @@
-package com.edahzdralovic.cinemabh.dto.paymentDto;
+package com.edahzdralovic.cinemabh.dto.authDto;
 
 import com.edahzdralovic.cinemabh.model.enums.VerificationType;
 

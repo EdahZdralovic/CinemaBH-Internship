@@ -6,8 +6,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
+import java.util.List;
 import java.util.Map;
-
 import static com.edahzdralovic.cinemabh.util.StringConstants.*;
 
 @Service
@@ -61,8 +61,13 @@ public class EmailService{
       String fullName,
       Long bookingId,
       String movieTitle,
+      String venueName,
+      String hallName,
+      String projectionDate,
+      String projectionTime,
+      List <String> seats,
       long amountKM
-   ){
+   ) {
       String subject = "Payment successful 🎉";
 
       String textMessage = """
@@ -78,19 +83,18 @@ public class EmailService{
          """
          .formatted(fullName, bookingId, movieTitle, amountKM);
 
-      String html = """
-         <h2>Payment successful 🎉</h2>
-         <p>Hi <b>%s</b>,</p>
-         <p>Your payment has been completed successfully.</p>
-         <ul>
-            <li><b>Booking ID:</b> %d</li>
-            <li><b>Movie:</b> %s</li>
-            <li><b>Total paid:</b> %d KM</li>
-         </ul>
-         <p>Enjoy the movie 🍿</p>
-         <p><b>CineBH</b></p>
-         """
-         .formatted(fullName, bookingId, movieTitle, amountKM);
+      String html = emailTemplate.buildPaymentSuccessHtml(
+         fullName,
+         bookingId,
+         movieTitle,
+         venueName,
+         hallName,
+         projectionDate,
+         projectionTime,
+         seats,
+         amountKM
+      );
+
 
       Map <String, Object> body = Map.of(
          "from", EMAIL_FROM,
@@ -111,5 +115,7 @@ public class EmailService{
          .bodyToMono(String.class)
          .block();
    }
+
+
 
 }

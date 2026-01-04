@@ -1,6 +1,7 @@
 package com.edahzdralovic.cinemabh.dto.projectionDto;
 
 
+import com.edahzdralovic.cinemabh.dto.moviesDto.MovieSeatDto;
 import com.edahzdralovic.cinemabh.dto.venuesDto.CinemaHallSeatDto;
 import com.edahzdralovic.cinemabh.dto.venuesDto.VenueSeatDto;
 

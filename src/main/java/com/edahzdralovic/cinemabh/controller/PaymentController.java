@@ -3,6 +3,7 @@ package com.edahzdralovic.cinemabh.controller;
 import com.edahzdralovic.cinemabh.dto.paymentDto.CardDto;
 import com.edahzdralovic.cinemabh.dto.paymentDto.PaymentDto;
 import com.edahzdralovic.cinemabh.model.User;
+import com.edahzdralovic.cinemabh.security.UserPrincipal;
 import com.edahzdralovic.cinemabh.service.PaymentService;
 import com.stripe.exception.StripeException;
 import lombok.RequiredArgsConstructor;
@@ -36,18 +37,24 @@ public class PaymentController {
 
    @PostMapping("/intent/{bookingId}")
    public ResponseEntity<Map<String, String>> createPaymentIntent(
-      @PathVariable Long bookingId
+      @PathVariable Long bookingId,
+      @AuthenticationPrincipal UserPrincipal principal
    ) throws StripeException {
-      String clientSecret = paymentService.createPaymentIntent(bookingId);
+
+      if (principal == null) {
+         return ResponseEntity.status(401).build();
+      }
+
+      String clientSecret = paymentService.createPaymentIntent(bookingId, principal.getId());
       return ResponseEntity.ok(Map.of("clientSecret", clientSecret));
    }
 
+
    @GetMapping("/cards")
-   public ResponseEntity<List<CardDto>> getSavedCards(
-      @AuthenticationPrincipal User user
-   ) throws StripeException {
-      List<CardDto> cards = paymentService.getSavedCards(user);
-      return ResponseEntity.ok(cards);
+   public ResponseEntity<List<CardDto>> getSavedCards(@AuthenticationPrincipal UserPrincipal principal) throws StripeException {
+      if (principal == null) return ResponseEntity.status(401).build();
+
+      return ResponseEntity.ok(paymentService.getSavedCards(principal.getId()));
    }
 
    @GetMapping("/page/{bookingId}")

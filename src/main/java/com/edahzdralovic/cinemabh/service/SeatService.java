@@ -1,6 +1,7 @@
 package com.edahzdralovic.cinemabh.service;
 
 import com.edahzdralovic.cinemabh.dto.projectionDto.SeatStatusDto;
+import com.edahzdralovic.cinemabh.exception.notfound.ProjectionNotFoundException;
 import com.edahzdralovic.cinemabh.mapper.SeatStatusMapper;
 import com.edahzdralovic.cinemabh.model.Projection;
 import com.edahzdralovic.cinemabh.model.Seat;
@@ -29,7 +30,7 @@ public class SeatService {
    public List<SeatStatusDto> getSeatStatuses(Long projectionId) {
 
       Projection projection = projectionRepository.findById(projectionId)
-         .orElseThrow(() -> new RuntimeException("Projection not found"));
+         .orElseThrow(ProjectionNotFoundException::new);
 
       Long hallId = projection.getCinemaHall().getId();
 
