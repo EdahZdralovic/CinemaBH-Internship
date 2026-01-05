@@ -47,7 +47,7 @@ public class AuthController{
    public ResponseEntity <?> refresh(HttpServletRequest request){
       String refreshToken = extractCookie(request, REFRESH_TOKEN_KEY_WORD);
       if(refreshToken == null)
-         return ResponseEntity.status(401).build();
+         throw new SessionExpiredException();
       return authService.refresh(refreshToken);
    }
 
