@@ -1,12 +1,14 @@
 package com.edahzdralovic.cinemabh.service;
 
 import com.edahzdralovic.cinemabh.dto.projectionDto.SeatSessionDto;
-import com.edahzdralovic.cinemabh.exception.badrequest.SessionExpiredException;
 import com.edahzdralovic.cinemabh.exception.conflict.NotThisUserSession;
 import com.edahzdralovic.cinemabh.exception.forbidden.DifferentUserPayment;
+import com.edahzdralovic.cinemabh.exception.forbidden.ForbiddenException;
 import com.edahzdralovic.cinemabh.exception.notfound.BookingNotFound;
+import com.edahzdralovic.cinemabh.exception.unauthorized.SessionExpiredException;
 import com.edahzdralovic.cinemabh.model.SeatSession;
 import com.edahzdralovic.cinemabh.repository.SeatSessionRepository;
+import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -45,7 +47,11 @@ public class SeatSessionService{
 
       if(!s.getUserId().equals(userId))
          throw new NotThisUserSession();
-
+      if(!s.getProjectionId().equals(projectionId))
+         throw new SessionExpiredException();
+      if(s.getExpiresAt().before(new Timestamp(System.currentTimeMillis()))){
+         throw new SessionExpiredException();
+      }
       return s;
    }
 
