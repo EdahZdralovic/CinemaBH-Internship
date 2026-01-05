@@ -30,7 +30,7 @@ public class AuthController{
    private final AuthService authService;
    private final UserRepository userRepository;
    private final VerificationService verificationService;
-   @Value("${COOKIE_SECURE}")
+   @Value("${COOKIE_SECURE}") // for deployment this is true on local it is false
    private boolean cookieSecure;
 
    @PostMapping("/register")

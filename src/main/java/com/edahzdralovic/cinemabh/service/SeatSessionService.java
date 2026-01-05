@@ -45,11 +45,7 @@ public class SeatSessionService{
 
       if(!s.getUserId().equals(userId))
          throw new NotThisUserSession();
-      if(!s.getProjectionId().equals(projectionId))
-         throw new SessionExpiredException();
-      if(s.getExpiresAt().before(new Timestamp(System.currentTimeMillis()))){
-         throw new SessionExpiredException();
-      }
+
       return s;
    }
 
