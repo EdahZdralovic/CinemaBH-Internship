@@ -21,6 +21,7 @@ class MovieSpecificationTest {
     @Autowired
     MovieRepository movieRepository;
 
+
     @Test
     void should_filter_by_title() {
         Movie avatar = new Movie();
