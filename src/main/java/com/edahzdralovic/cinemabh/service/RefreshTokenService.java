@@ -1,6 +1,6 @@
 package com.edahzdralovic.cinemabh.service;
 
-import com.edahzdralovic.cinemabh.exception.unauthorized.SessionExpiredException;
+import com.edahzdralovic.cinemabh.exception.badrequest.SessionExpiredException;
 import com.edahzdralovic.cinemabh.model.RefreshToken;
 import com.edahzdralovic.cinemabh.model.User;
 import com.edahzdralovic.cinemabh.repository.RefreshTokenRepository;

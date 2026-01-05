@@ -1,14 +1,12 @@
 package com.edahzdralovic.cinemabh.service;
 
 import com.edahzdralovic.cinemabh.dto.projectionDto.SeatSessionDto;
+import com.edahzdralovic.cinemabh.exception.badrequest.SessionExpiredException;
 import com.edahzdralovic.cinemabh.exception.conflict.NotThisUserSession;
 import com.edahzdralovic.cinemabh.exception.forbidden.DifferentUserPayment;
-import com.edahzdralovic.cinemabh.exception.forbidden.ForbiddenException;
 import com.edahzdralovic.cinemabh.exception.notfound.BookingNotFound;
-import com.edahzdralovic.cinemabh.exception.unauthorized.SessionExpiredException;
 import com.edahzdralovic.cinemabh.model.SeatSession;
 import com.edahzdralovic.cinemabh.repository.SeatSessionRepository;
-import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

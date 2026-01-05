@@ -4,7 +4,7 @@ import com.edahzdralovic.cinemabh.dto.authDto.AuthRequestDto;
 import com.edahzdralovic.cinemabh.dto.authDto.ResetPasswordDto;
 import com.edahzdralovic.cinemabh.dto.userDto.UserResponseDto;
 import com.edahzdralovic.cinemabh.dto.authDto.VerifyDto;
-import com.edahzdralovic.cinemabh.exception.unauthorized.SessionExpiredException;
+import com.edahzdralovic.cinemabh.exception.badrequest.SessionExpiredException;
 import com.edahzdralovic.cinemabh.repository.UserRepository;
 import com.edahzdralovic.cinemabh.service.AuthService;
 import com.edahzdralovic.cinemabh.service.VerificationService;
@@ -30,7 +30,7 @@ public class AuthController{
    private final AuthService authService;
    private final UserRepository userRepository;
    private final VerificationService verificationService;
-   @Value("${COOKIE_SECURE}") // for deployment this is true on local it is false
+   @Value("${COOKIE_SECURE}")
    private boolean cookieSecure;
 
    @PostMapping("/register")
@@ -47,7 +47,7 @@ public class AuthController{
    public ResponseEntity <?> refresh(HttpServletRequest request){
       String refreshToken = extractCookie(request, REFRESH_TOKEN_KEY_WORD);
       if(refreshToken == null)
-         throw new SessionExpiredException();
+         return ResponseEntity.status(401).build();
       return authService.refresh(refreshToken);
    }
 
