@@ -43,7 +43,6 @@ public class BookingService{
       Booking booking = bookingRepository.findById(bookingId)
          .orElseThrow(BookingNotFound::new);
 
-
       if(!booking.getUser().getId().equals(userId)){
          throw new DifferentUserPayment();
       }
@@ -64,7 +63,6 @@ public class BookingService{
          ? seatSession.getExpiresAt().getTime()
          : null;
 
-
       return new BuyTicketDto(
          booking.getId(),
          sessionId,
@@ -83,25 +81,25 @@ public class BookingService{
    public PaymentDto getPaymentPage(Long bookingId, Long userId) throws StripeException{
       BuyTicketDto ticket = getBookingForPayment(bookingId, userId);
 
-       bookingRepository.findById(bookingId)
+      bookingRepository.findById(bookingId)
          .orElseThrow(BookingNotFound::new);
 
-      List<CardDto> cards = paymentService.getSavedCards(userId);
+      List <CardDto> cards = paymentService.getSavedCards(userId);
       String clientSecret = paymentService.createPaymentIntent(bookingId, userId);
 
       return new PaymentDto(ticket, cards, clientSecret);
    }
 
    @Transactional
-   public void expireBooking(Long bookingId, Long userId) {
+   public void expireBooking(Long bookingId, Long userId){
       Booking booking = bookingRepository.findById(bookingId)
          .orElse(null);
 
-      if (booking == null) return;
-      if (booking.getStatus() != BookingStatusEnum.RESERVED) return;
+      if(booking == null) return;
+      if(booking.getStatus() != BookingStatusEnum.RESERVED) return;
 
-      if (userId != null && booking.getUser() != null) {
-         if (!booking.getUser().getId().equals(userId)) return;
+      if(userId != null && booking.getUser() != null){
+         if(!booking.getUser().getId().equals(userId)) return;
       }
 
       booking.getTickets().clear(); // orphanRemoval = true
@@ -112,26 +110,27 @@ public class BookingService{
    }
 
    @Transactional
-   public byte[] getTicketPdf(Long bookingId, Long userId) {
-      Booking booking = bookingRepository.findById(bookingId)
+   public byte[] getTicketPdf(Long bookingId, Long userId){
+      Booking booking = bookingRepository.findForTicketPdf(bookingId)
          .orElseThrow(BookingNotFound::new);
 
-      if (!booking.getUser().getId().equals(userId)) throw new DifferentUserPayment();
-
-      if (booking.getStatus() != BookingStatusEnum.PAID) {
+      if(!booking.getUser().getId().equals(userId)){
+         throw new DifferentUserPayment();
+      }
+      if(booking.getStatus() != BookingStatusEnum.PAID){
          throw new BookingNotPayable();
+      }
+      if(booking.getTickets().isEmpty()){
+         throw new BookingHasNoTickets();
       }
 
       var projection = booking.getTickets().get(0).getProjection();
-
-      String fullName = booking.getUser().getFullName();
-
       var seats = booking.getTickets().stream()
          .map(t -> t.getSeat().getSeatRow() + "-" + t.getSeat().getSeatColumn())
          .toList();
 
       return ticketService.buildTicketPdf(
-         fullName,
+         booking.getUser().getFullName(),
          booking.getId(),
          projection.getMovie().getTitle(),
          projection.getCinemaHall().getVenue().getName(),
@@ -142,4 +141,5 @@ public class BookingService{
          booking.getPrice().longValue()
       );
    }
+
 }

@@ -9,6 +9,7 @@ import org.springframework.stereotype.Repository;
 
 import java.sql.Timestamp;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface BookingRepository extends JpaRepository <Booking, Long>{
@@ -30,5 +31,18 @@ public interface BookingRepository extends JpaRepository <Booking, Long>{
          )
       """)
    List <Booking> findExpiredReservedBookings(@Param("now") Timestamp now);
+
+   @Query("""
+         select b from Booking b
+         join fetch b.user
+         join fetch b.tickets t
+         join fetch t.seat
+         join fetch t.projection p
+         join fetch p.movie
+         join fetch p.cinemaHall h
+         join fetch h.venue
+         where b.id = :bookingId
+      """)
+   Optional <Booking> findForTicketPdf(@Param("bookingId") Long bookingId);
 
 }
