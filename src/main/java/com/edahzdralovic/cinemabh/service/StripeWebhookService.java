@@ -21,7 +21,7 @@ import static com.edahzdralovic.cinemabh.util.StringConstants.STRIPE_PAYMENT_INT
 
 @Service
 @RequiredArgsConstructor
-public class StripeWebhookService{
+public class StripeWebhookService {
 
    private final BookingRepository bookingRepository;
    private final EmailService emailService;
@@ -29,26 +29,47 @@ public class StripeWebhookService{
    @Value("${STRIPE_WEBHOOK_SECRET}")
    private String webhookSecret;
 
-   public void handleWebhook(String payload, String signature) throws Exception{
+   public void handleWebhook(String payload, String signature) {
 
-      Event event = Webhook.constructEvent(
-         payload,
-         signature,
-         webhookSecret
-      );
-      System.out.println("STRIPE WEBHOOK HIT");
-      if (STRIPE_PAYMENT_INTEND_SUCCEEDED.equals(event.getType())) {
+      Event event;
 
+      try {
+         event = Webhook.constructEvent(payload, signature, webhookSecret);
+      } catch (Exception e) {
+
+         System.err.println(" Invalid Stripe signature");
+         return;
+      }
+
+      System.out.println(" Stripe event received: " + event.getType());
+
+
+      if (!STRIPE_PAYMENT_INTEND_SUCCEEDED.equals(event.getType())) {
+         return;
+      }
+
+
+      try {
          PaymentIntent intent =
             (PaymentIntent) event.getDataObjectDeserializer()
                .getObject()
-               .orElseThrow();
+               .orElseThrow(() -> new IllegalStateException("PaymentIntent missing"));
 
-         Long bookingId =
-            Long.valueOf(intent.getMetadata().get(BOOKING_ID));
+         String bookingIdRaw = intent.getMetadata().get(BOOKING_ID);
+         if (bookingIdRaw == null) {
+            throw new IllegalStateException("Missing bookingId in metadata");
+         }
+
+         Long bookingId = Long.valueOf(bookingIdRaw);
 
          Booking booking = bookingRepository.findById(bookingId)
             .orElseThrow(BookingNotFound::new);
+
+
+         if (booking.getStatus() == BookingStatusEnum.PAID) {
+            System.out.println(" Booking already PAID, ignoring duplicate webhook");
+            return;
+         }
 
          Ticket firstTicket = booking.getTickets().stream()
             .findFirst()
@@ -56,22 +77,13 @@ public class StripeWebhookService{
 
          var projection = firstTicket.getProjection();
 
-         String movieTitle =
-            projection.getMovie().getTitle();
+         String movieTitle = projection.getMovie().getTitle();
+         String venueName = projection.getCinemaHall().getVenue().getName();
+         String hallName = projection.getCinemaHall().getName();
+         String projectionDate = projection.getDateOfProjection().toLocalDate().toString();
+         String projectionTime = projection.getTimeOfProjection().toLocalTime().toString();
 
-         String venueName =
-            projection.getCinemaHall().getVenue().getName();
-
-         String hallName =
-            projection.getCinemaHall().getName();
-
-         String projectionDate =
-            projection.getDateOfProjection().toLocalDate().toString();
-
-         String projectionTime =
-            projection.getTimeOfProjection().toLocalTime().toString();
-
-         List <String> seats = booking.getTickets().stream()
+         List<String> seats = booking.getTickets().stream()
             .map(t -> t.getSeat().getSeatRow() + t.getSeat().getSeatColumn())
             .toList();
 
@@ -83,19 +95,28 @@ public class StripeWebhookService{
          booking.setPaidAt(new Timestamp(System.currentTimeMillis()));
          bookingRepository.save(booking);
 
-         emailService.sendPaymentSuccessEmail(
-            booking.getUser().getEmail(),
-            booking.getUser().getFullName(),
-            booking.getId(),
-            movieTitle,
-            venueName,
-            hallName,
-            projectionDate,
-            projectionTime,
-            seats,
-            totalPriceKM
-         );
-      }
+         try {
+            emailService.sendPaymentSuccessEmail(
+               booking.getUser().getEmail(),
+               booking.getUser().getFullName(),
+               booking.getId(),
+               movieTitle,
+               venueName,
+               hallName,
+               projectionDate,
+               projectionTime,
+               seats,
+               totalPriceKM
+            );
+         } catch (Exception mailEx) {
+            System.err.println(" Email failed but payment is confirmed");
+            mailEx.printStackTrace();
+         }
 
+      } catch (Exception e) {
+
+         System.err.println("Error while processing Stripe webhook");
+         e.printStackTrace();
+      }
    }
 }
