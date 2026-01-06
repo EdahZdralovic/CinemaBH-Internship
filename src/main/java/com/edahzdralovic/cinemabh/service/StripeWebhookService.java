@@ -66,8 +66,8 @@ public class StripeWebhookService {
             .orElseThrow(BookingNotFound::new);
 
 
-         if (booking.getStatus() == BookingStatusEnum.PAID) {
-            System.out.println(" Booking already PAID, ignoring duplicate webhook");
+         if (booking.getStatus() != BookingStatusEnum.RESERVED) {
+            System.err.println("Booking expired before webhook arrived");
             return;
          }
 
