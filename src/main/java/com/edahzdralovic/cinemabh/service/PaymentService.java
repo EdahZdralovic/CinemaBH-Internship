@@ -51,7 +51,7 @@ public class PaymentService{
          PaymentIntentCreateParams.builder()
             .setCustomer(customerId)
             .setAmount(amountInFening)
-            .setCurrency("bam")
+            .setCurrency("eur")
             .putMetadata("bookingId", booking.getId().toString())
             .build();
 

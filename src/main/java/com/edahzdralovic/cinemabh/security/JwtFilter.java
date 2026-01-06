@@ -35,6 +35,13 @@ public class JwtFilter extends OncePerRequestFilter{
                                    FilterChain filterChain)
       throws ServletException, IOException{
 
+      String path = request.getServletPath();
+
+      if (path.equals("/api/payments/webhook")) {
+         filterChain.doFilter(request, response);
+         return;
+      }
+
       if(request.getServletPath().startsWith(AUTH_URL)){
          filterChain.doFilter(request, response);
          return;

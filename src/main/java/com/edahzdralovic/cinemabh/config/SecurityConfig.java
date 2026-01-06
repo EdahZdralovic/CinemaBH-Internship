@@ -51,9 +51,12 @@ public class SecurityConfig {
             .requestMatchers(HttpMethod.GET, "/api/venues/**").permitAll()
             .requestMatchers(HttpMethod.GET, "/api/locations/**").permitAll()
             .requestMatchers(HttpMethod.GET, "/api/users/**").permitAll()
+            .requestMatchers(HttpMethod.POST, "/api/payments/webhook").permitAll()
             .requestMatchers("/api/payments/**").authenticated()
+
             .anyRequest().authenticated()
          )
+
          .sessionManagement(session ->
             session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
          )

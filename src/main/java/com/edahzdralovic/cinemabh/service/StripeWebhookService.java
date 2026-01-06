@@ -36,7 +36,7 @@ public class StripeWebhookService{
          signature,
          webhookSecret
       );
-
+      System.out.println("STRIPE WEBHOOK HIT");
       if (STRIPE_PAYMENT_INTEND_SUCCEEDED.equals(event.getType())) {
 
          PaymentIntent intent =

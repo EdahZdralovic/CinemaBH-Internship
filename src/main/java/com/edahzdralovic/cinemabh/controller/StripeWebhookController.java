@@ -4,9 +4,7 @@ import com.edahzdralovic.cinemabh.service.StripeWebhookService;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.stream.Collectors;
 
@@ -17,16 +15,13 @@ public class StripeWebhookController {
    private final StripeWebhookService webhookService;
 
    @PostMapping("/webhook")
-   public ResponseEntity <Void> handleStripeWebhook(
-      HttpServletRequest request
+   public ResponseEntity<Void> handleStripeWebhook(
+      @RequestBody String payload,
+      @RequestHeader("Stripe-Signature") String signature
    ) throws Exception {
 
-      String payload =
-         request.getReader().lines().collect(Collectors.joining());
-
-      String signature =
-         request.getHeader("Stripe-Signature");
       webhookService.handleWebhook(payload, signature);
       return ResponseEntity.ok().build();
    }
+
 }
