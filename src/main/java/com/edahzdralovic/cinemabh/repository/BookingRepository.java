@@ -18,7 +18,6 @@ public interface BookingRepository extends JpaRepository <Booking, Long>{
 
    List <Booking> findByStatusAndPaymentUntilBefore(BookingStatusEnum status, Timestamp time);
 
-
    List <Booking> findByUserId(Long userId);
 
    @Query("""
