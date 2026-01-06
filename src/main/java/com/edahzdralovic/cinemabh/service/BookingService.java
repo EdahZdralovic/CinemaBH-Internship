@@ -120,6 +120,7 @@ public class BookingService{
       if(booking.getStatus() != BookingStatusEnum.PAID){
          throw new BookingNotPayable();
       }
+
       if(booking.getTickets().isEmpty()){
          throw new BookingHasNoTickets();
       }
