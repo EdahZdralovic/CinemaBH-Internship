@@ -12,7 +12,8 @@ import com.stripe.net.Webhook;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-
+import com.google.gson.JsonParser;
+import com.google.gson.JsonObject;
 import java.sql.Timestamp;
 import java.util.List;
 
@@ -21,7 +22,7 @@ import static com.edahzdralovic.cinemabh.util.StringConstants.STRIPE_PAYMENT_INT
 
 @Service
 @RequiredArgsConstructor
-public class StripeWebhookService {
+public class StripeWebhookService{
 
    private final BookingRepository bookingRepository;
    private final EmailService emailService;
@@ -29,35 +30,42 @@ public class StripeWebhookService {
    @Value("${STRIPE_WEBHOOK_SECRET}")
    private String webhookSecret;
 
-   public void handleWebhook(String payload, String signature) {
+   public void handleWebhook(String payload, String signature){
 
       Event event;
 
-      try {
+      try{
          event = Webhook.constructEvent(payload, signature, webhookSecret);
-      } catch (Exception e) {
-
-         System.err.println(" Invalid Stripe signature");
+      } catch(Exception e){
          return;
       }
 
-      System.out.println(" Stripe event received: " + event.getType());
-
-
-      if (!STRIPE_PAYMENT_INTEND_SUCCEEDED.equals(event.getType())) {
+      if(!STRIPE_PAYMENT_INTEND_SUCCEEDED.equals(event.getType())){
          return;
       }
 
+      try{
+         String rawJsonString =
+            event.getDataObjectDeserializer().getRawJson();
 
-      try {
-         PaymentIntent intent =
-            (PaymentIntent) event.getDataObjectDeserializer()
-               .getObject()
-               .orElseThrow(() -> new IllegalStateException("PaymentIntent missing"));
+         if (rawJsonString == null) {
+            return;
+         }
+
+         JsonObject rawJson =
+            JsonParser.parseString(rawJsonString).getAsJsonObject();
+
+         if (!rawJson.has("id")) {
+            return;
+         }
+
+         String paymentIntentId = rawJson.get("id").getAsString();
+
+         PaymentIntent intent = PaymentIntent.retrieve(paymentIntentId);
 
          String bookingIdRaw = intent.getMetadata().get(BOOKING_ID);
-         if (bookingIdRaw == null) {
-            throw new IllegalStateException("Missing bookingId in metadata");
+         if(bookingIdRaw == null){
+            throw new BookingNotFound();
          }
 
          Long bookingId = Long.valueOf(bookingIdRaw);
@@ -65,8 +73,7 @@ public class StripeWebhookService {
          Booking booking = bookingRepository.findById(bookingId)
             .orElseThrow(BookingNotFound::new);
 
-
-         if (booking.getStatus() != BookingStatusEnum.RESERVED) {
+         if(booking.getStatus() != BookingStatusEnum.RESERVED){
             System.err.println("Booking expired before webhook arrived");
             return;
          }
@@ -83,7 +90,7 @@ public class StripeWebhookService {
          String projectionDate = projection.getDateOfProjection().toLocalDate().toString();
          String projectionTime = projection.getTimeOfProjection().toLocalTime().toString();
 
-         List<String> seats = booking.getTickets().stream()
+         List <String> seats = booking.getTickets().stream()
             .map(t -> t.getSeat().getSeatRow() + t.getSeat().getSeatColumn())
             .toList();
 
@@ -95,7 +102,7 @@ public class StripeWebhookService {
          booking.setPaidAt(new Timestamp(System.currentTimeMillis()));
          bookingRepository.save(booking);
 
-         try {
+         try{
             emailService.sendPaymentSuccessEmail(
                booking.getUser().getEmail(),
                booking.getUser().getFullName(),
@@ -108,14 +115,12 @@ public class StripeWebhookService {
                seats,
                totalPriceKM
             );
-         } catch (Exception mailEx) {
-            System.err.println(" Email failed but payment is confirmed");
+         } catch(Exception mailEx){
             mailEx.printStackTrace();
          }
 
-      } catch (Exception e) {
+      } catch(Exception e){
 
-         System.err.println("Error while processing Stripe webhook");
          e.printStackTrace();
       }
    }
