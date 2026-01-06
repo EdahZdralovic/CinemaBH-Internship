@@ -46,10 +46,13 @@ public final class StringConstants{
    public static final String STRIPE_PAYMENT_INTEND_SUCCEEDED = "payment_intent.succeeded";
    public static final String BOOKING_ID = "bookingId"
 ;
+
    //ROUTES
    public static final String AUTH_URL = "/api/auth";
    public static final String EMAIL_URL = "/emails";
    public static final String RESEND_URL = "https://api.resend.com";
+
+
    //SINGLE WORDS
    public static final String TIMESTAMP = "timestamp";
    public static final String ERROR = "error";
